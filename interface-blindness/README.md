@@ -1,10 +1,10 @@
 # interface-blindness
 
 *The Interface Cannot See the Substrate: information-theoretic blindness and
-leakage in capacity-bounded recursive hypergraphs* — draft v0.2, November
-2026 (v0.1 same day; two reviews folded, withdrawn claims listed in paper §10). **Not yet submitted anywhere; treat as a working draft. This note makes
+leakage in capacity-bounded recursive hypergraphs* — draft v0.2.1, November
+2026 (v0.1 same day; three review passes folded; withdrawn claims listed in paper §10). **Not yet submitted anywhere; treat as a working draft. This note makes
 no claim that the recursive hypergraph is or is not information theory; it
-claims only that two of its invariant statements, the span bound and T3, admit
+claims only that two of its statements, the span bound and T3, admit
 exact information-theoretic readings under a stated mapping, and that under those
 readings the form carries substrate information only through its parameter
 values. This is a reading of the program's invariants, not a refutation; it
@@ -30,12 +30,13 @@ Headline results:
   enters only through those argument values: I1 and I2 read literally.
 - **Theorem 4 (cascades and refinability).** Two depth edges describing one
   source can both be rate–distortion optimal iff Equitz–Cover's Markov
-  compatibility holds; a counterexample exists; every finite-alphabet
-  Hamming problem is refinable, so the condition cannot bind in the program's
-  own typed model and is a substrate-indexed leak elsewhere. Conditional
+  compatibility holds; a counterexample exists; every i.i.d.
+  finite-alphabet 0–1-distortion problem is refinable, so under that choice of
+  distortion the condition cannot bind in the program's typed model; under
+  other distortions it is a substrate-indexed leak. Conditional
   statement about I1 ∧ (I3 read as RD optimality) ∧ zero loss; retracts
   nothing.
-- **Proposition 5 (horizon count).** r = ⌊log_w(1 + (w−1)B/c_min)⌋ − 1;
+- **Proposition 5 (horizon count).** r ≤ ⌊log_w(1 + (w−1)B/c_min)⌋ − 1, with log_w(B/c_min) − 2 < r ≤ log_w(B/c_min);
   water-filling stated in standard form with the hop mapping marked as ours.
 - **Leakage ledger.** Hypotheses holding; parameter values; the ceiling (an
   empirical ratio, outside the theorems); formalization cost; distortion axis;
