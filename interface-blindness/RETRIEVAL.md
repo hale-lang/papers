@@ -14,6 +14,8 @@ draft" includes the originating program's session of the same week.
 | alemi2018 | ABSTRACT | "derive variational lower and upper bounds on the mutual information … and use these bounds to derive a rate-distortion curve" — cited for the RD reading of the VAE only |
 | higgins2017 | FLAG | the β-weighted objective, named only |
 | chen2026 | FULL (195 pp., text extracted in the originating session) | §2.4, §3.2 ELBO forms; the trigger |
+| xu2020 | ABSTRACT | predictive V-information under a predictive family V; "in violation of the data processing inequality" |
+| voitatitov2020 | FULL (PDF extracted) | online (prequential) code, eq. (4); timesteps 0.1–100 % of the dataset |
 | alonyahav2021 | ABSTRACT | "exponentially growing information" compressed "into fixed-size vectors" |
 | topping2022 | ABSTRACT | "negatively curved edges are responsible for the over-squashing issue" |
 | thorupzwick2001 | SUMMARY | stretch 3 with Õ(n^{1/2})-bit tables |

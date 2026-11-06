@@ -298,17 +298,7 @@ measurement programme on B, c, σ, φ at some locus, not a derivation."
 
 Theorem 4's substrate fact is measurable where the program has instruments.
 The convergence paper in this repository probes four open-weight
-transformers layer by layer [@rook2026convergence]. A layer stack is Markov
-by construction, so the question is not Markovity but whether each layer's
-representation is rate–distortion optimal for a fixed target, and whether the
-stack is successively refinable for it. Minimum-description-length probing
-gives a code length per layer for a fixed target, which is a proxy for, not
-equal to, the representation's R(D). Before any run the following are to be
-locked: the target family and a demonstration that the verdict is invariant
-over it or a per-target report; a shuffle-null for every code-length norm;
-component-level resolvability for any difference of estimators; and the
-typing of layer index as tower depth, which is itself a claim. Nothing in
-this note depends on the outcome.
+transformers layer by layer [@rook2026convergence]. The full sequence of layer states is Markov by construction, but the saved last-token states are not a cascade, since attention mixes positions, so the stack question needs new all-position forward passes and is deferred. What the saved states support is a within-layer analogue: whether the best rank-k linear description of the target extends to the best rank-k′ one without loss, an analogue of the Markov condition under a stated description class, not a consequence of Equitz–Cover's theorem. Ranks must satisfy k < k′ < C−1, since a softmax head has effective rank at most C−1 and larger ranks are the full class, which forces the answer. Held-out cross-entropy under the rank-constrained class (the V-information form of Xu et al. 2020, which can violate data processing and so must carry its class in its name) is the primary readout, with minimum-description-length probing (Voita and Titov 2020) secondary since it adds learnability to distortion. Before any run the following are to be locked: the target family with a per-target report; a decodability gate from label permutation and a floor from planted nested and non-nested controls with stated power; paired resolvability for every difference; two-sided classes including an instrument-failure class; and the typing of layer index as tower depth, which is itself a claim. The design draft lives in the originating program. Nothing in this note depends on the outcome, and the refinable verdict is the uninformative one.
 
 ## 9. What this does not claim
 
