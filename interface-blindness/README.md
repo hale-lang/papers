@@ -1,11 +1,15 @@
 # interface-blindness
 
 *The Interface Cannot See the Substrate: information-theoretic blindness and
-leakage in capacity-bounded recursive hypergraphs* — draft v0.1, November
-2026. **Not yet submitted anywhere; treat as a working draft. This note makes
+leakage in capacity-bounded recursive hypergraphs* — draft v0.2, November
+2026 (v0.1 same day; two reviews folded, withdrawn claims listed in paper §10). **Not yet submitted anywhere; treat as a working draft. This note makes
 no claim that the recursive hypergraph is or is not information theory; it
-claims only that its invariant part is, and that this part is blind to the
-substrates it is invariant over. Everything classical is cited as such.**
+claims only that two of its invariant statements, the span bound and T3, admit
+exact information-theoretic readings under a stated mapping, and that under those
+readings the form carries substrate information only through its parameter
+values. This is a reading of the program's invariants, not a refutation; it
+retracts nothing. No claim about any substrate is made. Everything classical is
+cited as such.**
 
 Sibling in register to `residue-ledger/` and `prime-torus/`: blindness
 statements plus a leakage ledger.
@@ -15,29 +19,30 @@ Headline results:
 - **Theorem 1 (achievability).** The span bound k_max = B/[(1−φ)c + φσ] is a
   time-sharing achievability theorem of rate–distortion theory: c and σ are
   two points on one source's R(D) curve, φ a chord position, and the bound a
-  *lower* bound on the rate–distortion-optimal span at interior φ. Verified
-  in the originating program by two blind classifications of a
-  pre-registered derivation.
-- **Theorem 2 (T3 is data processing).** Cross-depth couplings factoring
-  through the exposed interface is the data-processing inequality; invariance
-  under internal automorphisms is the Markov statement; the depth edge has a
-  rate and the parent's knowledge of the child is bounded by it.
-- **Theorem 3 (universality is blindness).** Any readout that factors through
-  the interface layer has no substrate content; "the same equation at every
-  substrate" is a theorem about the interface layer.
-- **Theorem 4 (nested interfaces are successive refinement; no-go).** By
-  Equitz–Cover, per-depth rate–distortion optimality and free refinement
-  coexist iff the Markov condition holds; a counterexample exists; so form
-  invariance and per-depth optimality cannot both hold unconditionally, and
-  the program's residual cross-depth cost is the refinement loss.
-- **Proposition 5 (horizon = water level).** A bounded node's depth horizon
-  is where reverse water-filling cuts off; its optimal frame measures the
-  environment's doubling constant and correlation length.
-- **Leakage ledger.** Parameter values, the ceiling, the formalization cost,
-  the distortion axis, the refinement loss, refinability, the horizon depth.
-- **Pre-registered test (declared, not locked).** Layer-stack refinability on
-  the convergence paper's four models via MDL probing.
+  *lower* bound on the rate–distortion-optimal span at interior φ. Classified
+  blind twice in the originating program; N+1 on the form only.
+- **Theorem 2 (T3 is a Markov statement).** With X the joint content the
+  parent reads, T3(a) and T3(b) are equivalent and give X → E(X) → g(X); the
+  parent's information about the children is bounded by the entropy of their
+  interfaces.
+- **Theorem 3 (form vs parameter values).** A readout is a uniform function
+  of the form with parameters as arguments iff its substrate dependence
+  enters only through those argument values: I1 and I2 read literally.
+- **Theorem 4 (cascades and refinability).** Two depth edges describing one
+  source can both be rate–distortion optimal iff Equitz–Cover's Markov
+  compatibility holds; a counterexample exists; every finite-alphabet
+  Hamming problem is refinable, so the condition cannot bind in the program's
+  own typed model and is a substrate-indexed leak elsewhere. Conditional
+  statement about I1 ∧ (I3 read as RD optimality) ∧ zero loss; retracts
+  nothing.
+- **Proposition 5 (horizon count).** r = ⌊log_w(1 + (w−1)B/c_min)⌋ − 1;
+  water-filling stated in standard form with the hop mapping marked as ours.
+- **Leakage ledger.** Hypotheses holding; parameter values; the ceiling (an
+  empirical ratio, outside the theorems); formalization cost; distortion axis;
+  refinement loss; refinability; horizon count.
+- **Declared test (to be pre-registered).** Layer-stack refinability on the
+  convergence paper's four models via MDL probing, with its caveats listed.
 
-Files: `paper.md` (source), `references.bib`, `RETRIEVAL.md` (what was read;
-FLAG rows are cited by name only), `build.sh` (pandoc + xelatex; untested on
+Files: `paper.md` (source; §10 lists what v0.1 withdrew), `references.bib`,
+`RETRIEVAL.md` (what was read; FLAG rows are cited by name only), `build.sh` (pandoc + xelatex; untested on
 the authoring machine, which lacks both).

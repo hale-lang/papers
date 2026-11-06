@@ -139,15 +139,16 @@ v0 drafts, 2026-05-16.
 
 ## interface-blindness/
 
-*The Interface Cannot See the Substrate* (draft v0.1, November 2026, not
+*The Interface Cannot See the Substrate* (draft v0.2, November 2026, not
 submitted). Third sibling in the blindness-and-ledger register: the
 capacity-allocation span bound is a time-sharing achievability theorem of
 rate–distortion theory; the universality of cross-depth couplings is the
-data-processing inequality; hence every readout that factors through the
-exposed interface is substrate-independent because it is substrate-free;
-and, by Equitz–Cover, nested interfaces are a successive-refinement code
-whose optimality is not universal, so form invariance and per-depth
-optimality cannot both hold unconditionally. A leakage ledger lists where
+data-processing inequality; hence a readout computed through the form carries
+substrate information only through its parameter values (I1 and I2 read
+literally); and, by Equitz–Cover, a cascade of depth edges can be
+rate–distortion optimal at both stages only under Markov compatibility, a
+property of the substrate's distortion that holds for every finite-alphabet
+Hamming problem (the program's own typed model) and can fail elsewhere. A leakage ledger lists where
 the interface does see the substrate; a layer-stack refinability test is
 declared for pre-registration. See `interface-blindness/README.md`.
 
