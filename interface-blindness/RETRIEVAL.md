@@ -9,8 +9,8 @@ draft" includes the originating program's session of the same week.
 | key | grade | statement used |
 |---|---|---|
 | equitzcover1991 | FULL (Stanford ISL PDF, text extracted) | abstract verbatim (§5); Theorem 2 as paraphrased (chain X → X̂₂ → X̂₁, D₁ ≥ D₂); §IV counterexample: alphabet {1,2,3}, p_X = ((1−p)/2, p, (1−p)/2), d = |x − x̂|, p < 3 − 2√2 in the sketched instance, "X̂₂ has only two states"; their Theorem 3 for the class; §V.B finite alphabet with Hamming distortion refinable; chain-rule eqs. (23)–(29); Yamamoto cited as their ref. [12] |
-| rimoldi1994 | SUMMARY (EPFL Infoscience record 96048; DOI 10.1109/18.272493; the record page rate-limited the fetch) | characterizes achievable rate pairs; multi-stage citation |
-| yamamoto1981 | FLAG | cascade source coding, named only |
+| rimoldi1994 | SUMMARY (EPFL Infoscience record 96048; DOI 10.1109/18.272493; fetches of Infoscience, IEEE Xplore and Semantic Scholar all failed or rate-limited on 2026-11-06; retrieval owed) | characterizes achievable rate pairs; multi-stage citation |
+| yamamoto1981 | FLAG (IEEE Xplore and Semantic Scholar fetches failed 2026-11-06; retrieval owed) | cascade source coding, named only |
 | alemi2018 | ABSTRACT | "derive variational lower and upper bounds on the mutual information … and use these bounds to derive a rate-distortion curve" — cited for the RD reading of the VAE only |
 | higgins2017 | FLAG | the β-weighted objective, named only |
 | chen2026 | FULL (195 pp., text extracted in the originating session) | §2.4, §3.2 ELBO forms; the trigger |

@@ -42,7 +42,9 @@ Headline results:
   empirical ratio, outside the theorems); formalization cost; distortion axis;
   refinement loss; refinability; horizon count.
 - **Declared test (to be pre-registered).** Layer-stack refinability on the
-  convergence paper's four models via MDL probing, with its caveats listed.
+  convergence paper's four models via MDL probing, with its caveats listed;
+  design draft (not locked) in the originating program at
+  `papers/capacity_allocation/experiments/layer_refinability/PRE_REGISTRATION_DRAFT.md`.
 
 Files: `paper.md` (source; §10 lists what v0.1 withdrew), `references.bib`,
 `RETRIEVAL.md` (what was read; FLAG rows are cited by name only), `build.sh` (pandoc + xelatex; untested on
