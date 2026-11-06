@@ -1,7 +1,8 @@
 # Papers
 
-Two papers on capacity-allocation bounds in coordinated systems, and
-two standalone mathematics papers.
+Two papers on capacity-allocation bounds in coordinated systems, two
+standalone mathematics papers, and one information-theoretic note on the
+hypergraph form the first two rest on.
 
 **Author.** Riley Rook <rileyrook@gmail.com>
 
@@ -135,3 +136,18 @@ its license (Apache 2.0).
 ## Status
 
 v0 drafts, 2026-05-16.
+
+## interface-blindness/
+
+*The Interface Cannot See the Substrate* (draft v0.1, November 2026, not
+submitted). Third sibling in the blindness-and-ledger register: the
+capacity-allocation span bound is a time-sharing achievability theorem of
+rate–distortion theory; the universality of cross-depth couplings is the
+data-processing inequality; hence every readout that factors through the
+exposed interface is substrate-independent because it is substrate-free;
+and, by Equitz–Cover, nested interfaces are a successive-refinement code
+whose optimality is not universal, so form invariance and per-depth
+optimality cannot both hold unconditionally. A leakage ledger lists where
+the interface does see the substrate; a layer-stack refinability test is
+declared for pre-registration. See `interface-blindness/README.md`.
+
