@@ -6,8 +6,9 @@ leakage in capacity-bounded recursive hypergraphs* — draft v0.2.1, November
 no claim that the recursive hypergraph is or is not information theory; it
 claims only that two of its statements, the span bound and T3, admit
 exact information-theoretic readings under a stated mapping, and that under those
-readings the form carries substrate information only through its parameter
-values. This is a reading of the program's invariants, not a refutation; it
+readings a readout computed through the form carries substrate information
+only through its parameter values and through the hypotheses holding there.
+This is a reading of the program's invariants, not a refutation; it
 retracts nothing. No claim about any substrate is made. Everything classical is
 cited as such.**
 
@@ -41,9 +42,13 @@ Headline results:
 - **Leakage ledger.** Hypotheses holding; parameter values; the ceiling (an
   empirical ratio, outside the theorems); formalization cost; distortion axis;
   refinement loss; refinability; horizon count.
-- **Declared test (to be pre-registered).** Layer-stack refinability on the
-  convergence paper's four models via MDL probing, with its caveats listed;
-  design draft (not locked) in the originating program at
+- **Declared test (to be pre-registered).** A within-layer refinability
+  analogue on the convergence paper's four models: whether the best rank-k
+  linear description of a target extends to the best rank-k′ one without
+  loss (k < k′ < C−1), read out by held-out cross-entropy under the
+  rank-constrained class, with MDL probing secondary and the caveats listed.
+  The layer-stack question is deferred: the saved last-token states are not
+  a cascade. Design draft (not locked) in the originating program at
   `papers/capacity_allocation/experiments/layer_refinability/PRE_REGISTRATION_DRAFT.md`.
 
 Files: `paper.md` (source; §10 lists what v0.1 withdrew), `references.bib`,

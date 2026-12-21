@@ -1,4 +1,4 @@
-# RETRIEVAL — what was read for this draft (v0.2, 2026-11-06)
+# RETRIEVAL — what was read for this draft (v0.2.1, 2026-11-06)
 
 Grades: FULL = full text read (PDF extracted); ABSTRACT = the abstract itself
 read; SUMMARY = a search engine's summary of the abstract read, cited by name

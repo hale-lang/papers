@@ -143,13 +143,13 @@ v0 drafts, 2026-05-16.
 submitted). Third sibling in the blindness-and-ledger register: the
 capacity-allocation span bound is a time-sharing achievability theorem of
 rate–distortion theory; the universality of cross-depth couplings is the
-data-processing inequality; hence a readout computed through the form carries
-substrate information only through its parameter values (I1 and I2 read
-literally); and, by Equitz–Cover, a cascade of depth edges can be
+data-processing inequality; a readout computed through the form carries
+substrate information only through its parameter values and through the
+hypotheses holding there (I1 and I2 read literally); and, by Equitz–Cover, a cascade of depth edges can be
 rate–distortion optimal at both stages only under Markov compatibility, a
 property of the source, the distortion in force and the operating point that
 holds for every finite-alphabet 0–1-distortion problem (one natural choice for
 the program's typed model) and can fail for non-0–1 distortions. A leakage ledger lists where
-the interface does see the substrate; a layer-stack refinability test is
-declared for pre-registration. See `interface-blindness/README.md`.
+the interface does see the substrate; a within-layer refinability test is
+declared for pre-registration, the layer-stack version deferred. See `interface-blindness/README.md`.
 
