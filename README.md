@@ -95,9 +95,9 @@ four extensions of the bound: three-mechanism taxonomy
 (mechanism-1 / mechanism-2 / mechanism-3, with mechanism-1 as the
 terminal-depth special case of mechanism-3); projection-class
 taxonomy (P_3-rich / P_3-chunked / P_3-recognition); per-direction
-multi-channel generalization with the φ-bimodality theorem;
-cross-depth propagation form with three continuity constraints; the
-architectural lever; a 20-row cross-mechanism table.
+multi-channel generalization with the φ-bimodality theorem; and a
+cross-depth propagation form with three continuity constraints.
+Adds the architectural lever and a 20-row cross-mechanism table.
 
 ## interface-blindness/
 
@@ -130,10 +130,10 @@ the other where appropriate but does not require it.
 All papers are authored in Markdown. To build PDFs:
 
 ```
-./build.sh                       # builds the convergence and framework papers
-./convergence/build.sh           # builds the convergence paper only
-./framework/build.sh             # builds the framework paper only
-./residue-ledger/build.sh        # each of the other papers has its own script
+./build.sh                       # builds all five papers
+./convergence/build.sh           # builds one paper; likewise for
+./framework/build.sh             # each of the others
+./residue-ledger/build.sh
 ./prime-torus/build.sh
 ./interface-blindness/build.sh
 ```
@@ -167,3 +167,6 @@ These papers are released under the Apache License 2.0; see
 - `residue-ledger/`: draft v0.16, August 2026.
 - `prime-torus/`: draft v0.3, August 2026.
 - `interface-blindness/`: draft v0.2.1, November 2026.
+
+All five were revised in a consistency pass on 2026-12-21 without a
+version change; each paper's README records what changed.
