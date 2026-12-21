@@ -686,7 +686,7 @@ and indeed fails for one of the lattices below.
 so strong approximation holds [@platonovrapinchuk1994] and, by Lemma
 L6, the class set of the genus is parametrized by the determinant
 double coset
-$X = U^1(K)\backslash U^1(\mathbb{A}_f)/\prod_p \det U(L_{c,p})$. Because
+$X = U^1(\mathbb{Q})\backslash U^1(\mathbb{A}_f)/\prod_p \det U(L_{c,p})$. Because
 the forms are *diagonal*, $\mathrm{diag}(u, 1, \ldots, 1)$ with
 $u\bar u = 1$ lies in $U(L_c)$ at every place, so each local determinant
 image is the full norm-one unit group; by Hilbert 90 (every norm-one
@@ -708,7 +708,8 @@ $\mathrm{Nm}$ on the units of $\mathbb{Z}[i]/3$ takes only the values
 $\{1, 2\}$ (finite check); the difference argument extends this to
 vectors primitive in an isotropic plane, so all cusp data at $3$ reduces
 to the unimodular block, whose residue space is the nondegenerate
-hermitian $4$-space over $\mathbb{F}_9$ — certified at the point-count
+hermitian $5$-space over $\mathbb{F}_9$ (projective dimension $4$) —
+certified at the point-count
 level: the enumerated isotropic quadric has exactly
 $(3^5+1)(3^4-1)/(3^2-1) = 2440$ projective points, matching the
 Hermitian-variety formula (the count is a substrate check, not itself an
@@ -1124,7 +1125,7 @@ provisional on two grounds: Zink's full text (Math. Nachr. 89 (1979)
 315–320) is still unobtained, and Stover's bibliography surfaces a
 second, possibly closer prior work — Zeltinger, *Spitzenanzahlen und
 Volumina Picardscher Modulvarietäten* (Bonner Math. Schriften 136,
-1981) — unobtained as well. A specialist in hermitian lattices may
+1981) [@zeltinger1981] — unobtained as well. A specialist in hermitian lattices may
 also recognize the classification as a specialization of a general
 orbit theorem; this is where expert literature review has the highest
 value, and the novelty claim for the spectra stays explicitly
@@ -1231,7 +1232,9 @@ companion essay develops the frame; nothing in §§1–7 depends on it.
 
 *Reproducibility.* All proof-critical identities are exact (SymPy
 rationals; floats appear only in the numerical verification of one
-asymptotic and in the K3 page's plotting data) and accompany this draft
+asymptotic, in one optional non-asserted polarization-existence search
+(`two_meters.py` [E]), and in the K3 page's plotting data) and
+accompany this draft
 in `code/` — run `python3 verify_all.py` there for the full suite with
 per-leg grading (PROVED-BY-CODE / PROVED-IN-TEXT / CITED / CONDITIONAL): `two_meters.py`, `two_meters_generic.py`, `two_meters_vgeneral.py`,
 `two_meters_polarized.py`, `two_meters_polarized_full.py`,
@@ -1243,7 +1246,7 @@ Every
 load-bearing identity is asserted identically in parameters or verified at
 exact points, with semicontinuity/homogeneity closing the gap; the split
 form's $K$-isotropic 3-space is asserted exactly. Companions in
-`supplements/`: the essay *The Ledger Reading* and the interactive
+`supplements/`: the essay *Zero-Mode Shadows* and the interactive
 instrument *The K3 Residue Angle*. Attributions verified against sources,
 August 2026, including the five references added in the v0.15 prior-art
 pass ([@koike2004; @movasativillaflor; @duquefrancovillaflor;
@@ -1251,4 +1254,4 @@ pass ([@koike2004; @movasativillaflor; @duquefrancovillaflor;
 records; Koike's discriminant convention was reconciled against the
 original paper.
 
-# References
+# References {-}

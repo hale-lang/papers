@@ -88,7 +88,8 @@ discriminant-blindness computation, and the observable layer.
 - `paper.md`, `references.bib`, `build.sh` — the paper (pandoc →
   `paper.pdf`, gitignored; build as for the sibling papers).
 - `code/` — the exact computations (Python 3, `sympy`; `numpy` only for
-  one numerical check of an asymptotic):
+  one numerical check of an asymptotic and one optional, non-asserted
+  polarization search):
   - `two_meters.py` — fourfold setup: the two commuting complex
     structures, the Weil plane as an eigenpair of the arithmetic meter,
     balanced-vs-detuned signature, split-point ledger.
@@ -99,7 +100,8 @@ discriminant-blindness computation, and the observable layer.
     failures kept deliberately: rational conjugation is an isogeny;
     the audit needs a fixed polarization).
   - `resonance_excess.py` — the first-order excess invariant e(γ),
-    calibration table, and the exact attainment leg of Theorem A.
+    calibration table, and the exact fourfold attainment leg of
+    Theorems 1 and 2.
   - `sixfold_rig.py` — Theorem 2: both discriminant classes, sparse
     924-dimensional machinery, the form-side convention lemma,
     split/nonsplit certification.
@@ -136,15 +138,14 @@ discriminant-blindness computation, and the observable layer.
   distinguishes PROVED-BY-CODE / PROVED-IN-TEXT / CITED / CONDITIONAL.
   Run `python3 verify_all.py` from inside `code/` for the full suite;
   `requirements.txt` pins the environment. A GitHub Actions workflow
-  (`.github/workflows/residue-ledger-verify.yml`) is configured to run
-  the suite on every push touching this directory, but at the time of
-  writing hosted runners have not picked up any run (an
-  infrastructure-side issue), so there is NO independently green CI
-  certificate yet: the verification of record is the local suite run
-  reported in each version's commit message (last full pass: v0.12,
-  15/15, 252s; code unchanged since). Floats appear only in one numerical
-  asymptotic check and in the K3 page's plotting data — every
-  proof-critical identity is exact.
+  (`.github/workflows/residue-ledger-verify.yml`) runs the suite on
+  every push touching this directory; its runs for the v0.14, v0.15
+  and v0.16 pushes were green. The last local full pass was 15/15 in
+  548s (December 2026), after a pass that changed docstrings and
+  printed labels only; no computation has changed since v0.12. Floats
+  appear only in one numerical asymptotic check, one optional
+  non-asserted polarization search (`two_meters.py` [E]), and the K3
+  page's plotting data — every proof-critical identity is exact.
 - `supplements/` — self-contained HTML companions: `ledger-essay.html`
   (*Zero-Mode Shadows*, the interpretive essay, including its own
   post-instrument corrections) and `k3-residue-angle.html` (the

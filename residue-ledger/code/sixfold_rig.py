@@ -1,7 +1,8 @@
 r"""
 sixfold_rig.py — the residue-ledger instruments on abelian SIXFOLDS of Weil
-type with K = Q(i): the territory left open by Markman (arXiv:2502.03415:
-sixfolds of discriminant -1 proved; other discriminants open).
+type with K = Q(i): the territory left open by Koike (2004, for K = Q(i))
+and Markman (arXiv:2502.03415, uniformly in K): sixfolds of the split
+discriminant class proved; other discriminants open.
 
 Setup: V = Q^12 = K^6; J_K = arithmetic i (six R-blocks); split point
 J_A = diag(R,R,R,-R,-R,-R) (CM signature (3,3)); detuned J_B has signature
@@ -11,12 +12,12 @@ Lambda^6 V (dim_C Lambda^6 = C(12,6) = 924); dim_Q W = 2 by the a-grading
 
 TWO polarizations, straddling the solved/open boundary:
     h_c = diag(1,1,1,-1,-1,-c),   E_c = blockdiag(-R,-R,-R,R,R,cR),
-c = 1 (det h = -1, the discriminant class Markman solved) and c = 3
+c = 1 (det h = -1, the solved split discriminant class) and c = 3
 (det h = -3; 3 is not a norm from Q(i), so this is a DIFFERENT discriminant
-class — the open territory). [Convention caveat: which normalized value
-("discriminant") the literature assigns to det h = -1 vs -3 needs pinning
-before citing which family is which; the two ARE inequivalent classes under
-any convention, so at most one is solved.]
+class — the open territory). [Convention, settled in the paper's
+introduction: Koike's discriminant delta is stated modulo squares, and his
+delta = 1 Gaussian component is the split class det h = -1 here; the two
+classes are inequivalent under any convention.]
 
 Numerology (weight 6, p = 3): h^{2,4} = C(6,2)C(6,4) = 225; dim_C A_6 = 21;
 kappa_exp = min(21, 225) = 21; U(3,3) cell = 9 complex = 18 real; predicted

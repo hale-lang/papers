@@ -29,7 +29,7 @@ SCRIPTS = [
     ("conjugacy_theorem.py",        "Theorem 3: real conjugacy over Q(sqrt 3)"),
     ("arithmetic_quotient.py",      "Theorem 4: Witt indices, local separation at {2,3}"),
     ("cusp_class_numbers.py",       "Theorem 5 part 1: class numbers, odd-place analysis"),
-    ("dyadic_types.py",             "Theorem 5 part 2: dyadic types, predicted spectra"),
+    ("dyadic_types.py",             "Theorem 5 part 2: dyadic types (bounds, exclusion, forcing)"),
     ("theorem5_legs.py",            "Theorem 5b: corank-1 unconditional (four-lemma repair)"),
     ("corank23_lemmas.py",          "Theorem 5c: coranks 2-3 unconditional (full spectra)"),
     ("k3_residue_angle.py",         "Proposition 6: K3 loop incl. rational-Picard calibration"),

@@ -4,7 +4,8 @@ at the minimal open frontier of the Hodge conjecture (Weil classes on abelian
 fourfolds with multiplication by Q(i)).
 
 Everything is exact (sympy Rational / Gaussian rationals). No floats except in
-the Tier-1 near-miss check, which is a numerical verification of an asymptotic.
+the Tier-1 near-miss check, which is a numerical verification of an asymptotic,
+and in the optional, non-asserted polarization-existence search [E].
 
 Objects
 -------

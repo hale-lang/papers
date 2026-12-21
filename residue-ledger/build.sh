@@ -25,6 +25,7 @@ pandoc paper.md \
   --variable=urlcolor:NavyBlue \
   --variable=citecolor:NavyBlue \
   --toc \
+  --number-sections \
   --toc-depth=1 \
   --metadata title='The Tangent Space Cannot See the Discriminant' \
   --metadata author='Riley Rook' \

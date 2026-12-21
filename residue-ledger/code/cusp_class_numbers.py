@@ -1,8 +1,8 @@
 r"""
 cusp_class_numbers.py — certificates for Theorem 5, part 1: genus class
 numbers and the odd-place cusp analysis. (See dyadic_types.py for the
-dyadic type invariant and theorem5_legs.py for the corank-1 exact
-counts; coranks 2, 3 exactness remains conditional.)
+dyadic type invariant, theorem5_legs.py for the corank-1 exact
+counts, and corank23_lemmas.py for coranks 2 and 3.)
 
 For L_c = Z[i]^6 with h_c = diag(1,1,1,-1,-1,-c), c in {1,3}:
 
@@ -117,7 +117,7 @@ def main():
     print(f"[N5] isotropic projective points of diag(1,1,1,-1,-1) over F_9:")
     print(f"     enumerated {proj}, Hermitian-variety formula gives {expected} —")
     print("     exact match; the residue space is the nondegenerate hermitian")
-    print("     4-space, where Witt's theorem gives transitivity on isotropic")
+    print("     5-space, where Witt's theorem gives transitivity on isotropic")
     print("     subspaces; Hensel lifts it to Z_3[i].")
 
     # ---- conclusion ----------------------------------------------------------
