@@ -12,14 +12,15 @@ For L_c = Z[i]^6 with h_c = diag(1,1,1,-1,-1,-c), c in {1,3}:
   genus, NOT about topological connectedness of Gamma\Omega, which is
   automatic). Argument: SU(3,3) is simply connected and
   R-isotropic, so strong approximation holds (Kneser/Platonov); the class
-  set then maps to the determinant double-coset
-  X = U^1(K) \ U^1(A_f) / prod_p det U(L_p). Because the forms are
+  set is then parametrized by the determinant double-coset
+  X = U^1(Q) \ U^1(A_f) / prod_p det U(L_p). Because the forms are
   DIAGONAL, det U(L_p) contains every local norm-one unit at every p
   ([N1] below), so X is a quotient of the norm-one-torus class group,
   which is trivial by Hilbert 90 + Cl(Q(i)) = 1 ([N2]).
 
-  CUSP COUNTS. With X trivial, Gamma_c-orbits of primitive isotropic
-  sublattices of rank r biject with products of local orbits. At every
+  CUSP COUNTS. With X trivial, genus-level transitivity holds; the
+  passage from local orbit data to global cusp orbits is not used
+  (Theorems 5b and 5c argue globally). At every
   odd p the local count is 1: primitive isotropic vectors are forced into
   unimodular position at p = 3 ([N3], the new finite certificate), and
   Witt's theorem for the residue hermitian space (verified at the point-
@@ -60,7 +61,7 @@ def main():
     # ---- [N2] the idele computation -----------------------------------------
     print("[N2] class-set computation: strong approximation for SU(3,3) (simply")
     print("     connected, R-isotropic) reduces the class set to the det double")
-    print("     coset X = U^1(K)\\U^1(A_f)/prod det U(L_p). By [N1] the local")
+    print("     coset X = U^1(Q)\\U^1(A_f)/prod det U(L_p). By [N1] the local")
     print("     groups are the full norm-one units; by Hilbert 90 every local")
     print("     and global norm-one element is y/conj(y); pulling back along")
     print("     a |-> a/conj(a), X is a quotient of A_{K,f}^x/(K^x O-hat^x) =")

@@ -2,7 +2,7 @@
 title: "The Tangent Space Cannot See the Discriminant"
 subtitle: "Local rigidity and arithmetic boundary separation for Weil classes"
 author: Riley Rook
-date: "Draft v0.16 — August 2026"
+date: "Draft v0.16 — August 2026, revised December 2026"
 ---
 
 **Abstract.** We study exact infinitesimal Hodge-obstruction maps for
@@ -458,7 +458,8 @@ across that family one finds isotropic, root, and positive-square lifts
 $(1,0,0)$ contains isotropic and root lifts but no positive-square
 lift).
 
-All parts elementary and verified in exact arithmetic; offered as an
+All parts are elementary, and the finite clauses are verified in
+exact arithmetic; offered as an
 instrument, not as new K3 theory (§§6, 8). Extremal Picard behavior
 along explicit one-dimensional K3 families is a going concern of the
 recent literature: Carini–Viganò [@carinivigano] show every Picard
@@ -486,7 +487,7 @@ the fourfold family (split point; exact):
 
 | class | $\mathrm{rank}_{\mathbb{C}}\mu$ | $e$ | kernel certificate |
 |---|---|---|---|
-| each Weil entry, and the plane jointly | 6 | $4 = \dim\mathcal{W}$ | the $K$-action: kernel $=$ cell tangent exactly |
+| each Weil entry, and the plane jointly | 6 | $4 = \dim\Omega_{K,h}$ | the $K$-action: kernel $=$ cell tangent exactly |
 | $\theta^2$ (polarization square) | 0 | 10 | inheritance: $E$ polarizes the family |
 | generic divisor product $\omega\wedge\omega'$ | 10 (max) | 0 | — |
 | random rational Hodge classes | 10 (max) | 0 | — |
@@ -614,7 +615,9 @@ statements and their consequences can skip this section; nothing after
 it depends on its internals. The proofs are written self-contained —
 each re-derives its local fact where it is used — so the toolkit below
 serves as the formal index of what the arguments consume, each lemma
-tagged with its machine certificate.
+tagged with its machine certificate (tags [N·] are asserted in
+`cusp_class_numbers.py`, [D·] in `dyadic_types.py`, [B·] in
+`theorem5_legs.py`, and [E·] in `corank23_lemmas.py`).
 
 ## The local toolkit
 
@@ -1053,7 +1056,8 @@ atypicality [@baldi2021]; the algebraicity results [@schoen1988;
 Lefschetz (1,1) and the K3 facts under Proposition 6, with the
 Picard-number behavior of explicit one-parameter K3 families an active
 modern topic [@carinivigano; @vigano2024]; the boundary results
-framing the audit reading [@atiyah1962; @kollar1992; @voisin2002]. The
+framing the companion essay's audit reading [@atiyah1962; @kollar1992;
+@voisin2002]. The
 representation-theoretic decomposition behind Theorem 1 is elementary and
 surely known in spirit.
 
@@ -1248,10 +1252,11 @@ exact points, with semicontinuity/homogeneity closing the gap; the split
 form's $K$-isotropic 3-space is asserted exactly. Companions in
 `supplements/`: the essay *Zero-Mode Shadows* and the interactive
 instrument *The K3 Residue Angle*. Attributions verified against sources,
-August 2026, including the five references added in the v0.15 prior-art
-pass ([@koike2004; @movasativillaflor; @duquefrancovillaflor;
+August 2026, including five of the seven references added in the v0.15
+prior-art pass ([@koike2004; @movasativillaflor; @duquefrancovillaflor;
 @carinivigano; @vigano2024]), checked against arXiv and the publishers'
-records; Koike's discriminant convention was reconciled against the
+records (the other two are Stover's paper and Zink's, whose full
+text remains unobtained); Koike's discriminant convention was reconciled against the
 original paper.
 
 # References {-}

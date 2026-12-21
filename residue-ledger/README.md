@@ -141,7 +141,7 @@ discriminant-blindness computation, and the observable layer.
   (`.github/workflows/residue-ledger-verify.yml`) runs the suite on
   every push touching this directory; its runs for the v0.14, v0.15
   and v0.16 pushes were green. The last local full pass was 15/15 in
-  548s (December 2026), after a pass that changed docstrings and
+  851s (December 2026), after a pass that changed docstrings and
   printed labels only; no computation has changed since v0.12. Floats
   appear only in one numerical asymptotic check, one optional
   non-asserted polarization search (`two_meters.py` [E]), and the K3
@@ -156,6 +156,16 @@ the technical paper is *The Tangent Space Cannot See the Discriminant*;
 the companion essay is *Zero-Mode Shadows*.
 
 ## Status and honesty notes
+
+Consistency pass, December 2026 (still v0.16; no theorem or
+computation changed): sections are numbered in the build so the
+§ references resolve; the residue space at 3 is the hermitian 5-space
+over F₉ (the text said 4-space; the count 2440 was always the rank-5
+count); Lemma L6's double coset is written U¹(Q) throughout; the float
+statement names the optional polarization search in `two_meters.py`;
+certificate tags are mapped to scripts; Zeltinger 1981 has a bib
+entry; docstrings that still called coranks 2–3 conditional were
+corrected. Suite: 15/15.
 
 Draft v0.16 (final pre-circulation bibliography pass: Zink 1979
 completed — Math. Nachr. 89, 315–320 — with partial content via
