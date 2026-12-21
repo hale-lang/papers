@@ -35,7 +35,8 @@ Channels (all exact, sympy):
   [T5] bookkeeping (statement-level): zeros(Q * A-hat) = quadruple
        (in-strip, off-line) UNION zeros(A-hat) (on-line, Thm 4.61);
        trivial-zero pattern untouched (Q has no zeros at 0, -2, ...);
-       counting law shifted by exactly 4 => same (T/2pi) log T
+       counting law shifted by exactly 2 in the positive-ordinate
+       count (4 two-sided) => same two-term (T/2pi) log T
        asymptotic; parity and property S preserved by E (Def 4.26 +
        [T2] locality + supp(ED) subset supp(D)).
 """

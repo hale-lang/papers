@@ -50,7 +50,7 @@ Archimedean ordering — and the finite Möbius inverse defect
 $1 - \zeta V_{N,w}$ has an exact leakage ledger: hard windows push the
 defect past the boundary; polynomial windows redistribute it into the
 generalized von Mangoldt tower, with the linear taper (the
-Bettin–Conrey–Farmer window) producing $\Lambda(m)/\log N$ and the
+Bettin–Conrey–Farmer window) producing $-\Lambda(m)/\log N$ and the
 quadratic taper producing Selberg's $\Lambda_2$ — the first explicit
 two-prime convolution channel appearing at degree two. Every finite identity is
 machine-certified in exact arithmetic (no floating point in any
@@ -58,8 +58,9 @@ proof-critical channel). The claims are deliberately modest: nearly
 every ingredient is classical and cited as such; what is ours is the
 paired-channel architecture (the torus channel forgets the zeros; the
 FE channel forgets the arithmetic; RH lives in the marked coupling),
-the class-relative indeterminacy formalization, the window-tower
-packaging, and the certificate suite.
+the class-relative indeterminacy formalization, the located-boundary
+framing of the short-interval channel, the window-tower packaging,
+and the certificate suite.
 
 # Results
 
@@ -288,7 +289,8 @@ failing the leading order; the Davenport–Heilbronn function
 [@davenportheilbronn1936] sits at conductor 5; Epstein zeta functions
 gave the first printed "a functional equation of the usual type is not
 sufficient" [@pottertitchmarsh1935; cf. @bombierighosh2011, §2.1]; and
-Nakamura's own on-line and off-line examples differ in the linear
+Nakamura's own on-line and off-line examples [@nakamura2023;
+@nakamura2025] differ in the linear
 term ($r_j \in \{2,3,6\}$ versus $\zeta$'s constant). The pair
 $\{F, Q\!\cdot\!F\}$ shares both unbounded terms and the remainder
 class — that agreement, and the instrument-relative formulation, are
@@ -307,7 +309,8 @@ separated: the ordinary Dirichlet-frequency expansion is already a
 substantial marking (it is what Hamburger consumes; no Euler product
 is required), and the Euler product is a further, strictly stronger
 multiplicative marking. The witnesses above live outside the first
-layer already (for Nakamura's $Q(s,a)$-type functions he states this
+layer already (for Nakamura's $Q(s,a)$-type functions
+[@nakamura2025] he states this
 explicitly; for $R_j$ it follows from the $s$-prefactor and shifts;
 $Q \cdot F$ is likewise not an ordinary Dirichlet series). The
 no-go's precise content is therefore: **the FE multiplier plus coarse
@@ -325,7 +328,7 @@ $f: \mathbb{N} \to \mathbb{C}$.
 (a) *The discrepancy channel factors through the pretentious
 projection, hence is blind to strip zero placement.* By the
 Matomäki–Radziwiłł theorem [@matomakiradziwill2016] in the complex
-form of Matomäki–Radziwiłł–Tao [@mrt2015, Thm. A.1 — cite the arXiv
+form of Matomäki–Radziwiłł–Tao [@mrt2015, Thm. A.1 in the arXiv
 version, which carries a recorded correction to the published proof
 of its Prop. A.3]: for every $f \in \mathcal{C}$ and
 $X \ge h \ge 10$,
@@ -433,7 +436,8 @@ Nearly everything above is classical in substance: the Bohr/$H^2$
 correspondence and the squarefree energy (Theorem 1's computation);
 Helson's twists and the modern zero-realization theorems (Theorem 2's
 inputs); Littlewood's criterion (Theorem 3's core); the linear-taper
-window and its Nyman–Beurling optimality (Bettin–Conrey–Farmer);
+window and its conditional Nyman–Beurling optimality
+(Bettin–Conrey–Farmer);
 Selberg's identity; Nakamura's witnesses; Burnol's operator machinery;
 Hamburger's rigidity; the 1927/1935/1936 blindness lineage
 (Pólya; Potter–Titchmarsh; Davenport–Heilbronn). The nearest published
@@ -461,10 +465,14 @@ published witness pair), the witness pair differing by an
 FE-symmetric quartic, and the class-relative consequence about proof
 channels; (2) the **window tower** of
 Proposition 4 — the observation that the taper degree walks
-$\Lambda_j = \mu * \log^j$, placing the parity barrier at degree two
-of the leakage geometry; (3) the assembled **two-sided blindness
-architecture** (Theorems 2 and 5 as symmetric panels, Theorem 3 as
-the coupling statement) with its exact certificate suite. Each is
+$\Lambda_j = \mu * \log^j$, placing the first two-prime convolution
+channel at degree two of the leakage geometry; (3) the assembled
+**two-sided blindness architecture** (Theorems 2 and 5 as symmetric
+panels, Theorem 3 as
+the coupling statement) with its exact certificate suite; (4) the
+**located boundary** of Theorem 6 — the factorization observation,
+the located framing, and the pairing of witnesses, over cited
+inputs. Each is
 stated with an explicit invitation to correction; none is a claim of
 progress on RH itself.
 
@@ -507,7 +515,8 @@ progress on RH itself.
 rational, cyclotomic, or symbolic; the one exploratory lab flags its
 floating-point channels loudly) and accompany this draft in `code/`:
 `prime_cascade.py`, `inverse_defect.py`, `fe_indeterminacy.py`,
-`dh_pencil.py`, `marked_lab.py`; run `python3 verify_all.py` for the
+`dh_pencil.py`, `interval_rigging.py`, `marked_lab.py`; run
+`python3 verify_all.py` for the
 suite with per-result grading. A companion paper in this collection
 (*The Tangent Space Cannot See the Discriminant*) develops the same
 blindness-and-coupling architecture at a Hodge-theoretic substrate;

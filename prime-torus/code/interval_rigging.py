@@ -34,7 +34,7 @@ Channels:
        below private-prime scale is adversarially riggable for the
        1-bounded completely multiplicative class; the almost-all
        channel (MR's theorem) survives precisely because rigged
-       the almost-all channel survives; paper, Theorem 6.
+       windows are rare; paper, Theorem 6.
 All exact: integer factorization and sign bookkeeping only.
 """
 

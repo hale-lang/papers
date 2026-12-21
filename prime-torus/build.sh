@@ -26,7 +26,7 @@ pandoc paper.md \
   --variable=citecolor:NavyBlue \
   --toc \
   --toc-depth=1 \
-  --metadata title='The Tangent Space Cannot See the Discriminant' \
+  --metadata title='The Prime Torus Cannot See the Critical Line' \
   --metadata author='Riley Rook' \
   --metadata date="$DRAFT_DATE"
 

@@ -55,7 +55,7 @@ Grading: [W1] classical (Mobius); [W2] classical in substance (the
 BCF window; the identity -sum mu(d) log d = Lambda is textbook);
 [W3]/[W4] elementary consequences of Selberg's identity — the
 observation that the window-degree ladder IS the Lambda_j tower, with
-degree 2 = the parity-breaking channel, is (to our current knowledge)
+degree 2 = the first two-prime convolution channel, is (to our current knowledge)
 this paper's addition; stated with an explicit invitation to
 correction in the literature section.
 """

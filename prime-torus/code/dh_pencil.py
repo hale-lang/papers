@@ -21,9 +21,11 @@ scalar-self-dual members form a single REAL RAY, cut out by
 conj(A) = A epsilon(chi) — and the Davenport-Heilbronn function IS
 that ray. DH provably violates RH (zeros in sigma > 1 and off the
 line in the strip; 1936; Balanzario-Sanchez-Ortiz 2007). The honest
-blindness sentence: V is an FE-closed family with constant FE data;
-moving from an Euler-product corner to the self-dual ray flips RH's
-truth value while leaving all FE data fixed.
+blindness sentence: V is an FE-closed family sharing the matrix FE;
+moving from an Euler-product corner to the scalar-self-dual ray
+produces a known RH violator while retaining the ambient matrix FE
+data. The corners' GRH remains conjectural, and only the tuned ray
+satisfies the scalar self-dual equation.
 
 WHAT IS CERTIFIED HERE (the pencil's exact substrate):
   [P0] the Q(zeta_20) arithmetic itself: zeta^20 = 1, zeta^10 = -1,
@@ -185,17 +187,15 @@ def main():
     print("     real, and the 5-periodic Dirichlet pattern (1, xi, -xi, -1, 0)")
     print("     is recovered exactly (division-free certification).")
 
-    print("\nDH PENCIL CERTIFIED (the blindness theorem's exact substrate):")
-    print("  a one-real-parameter family sharing ALL functional-equation data")
-    print("  (degree 1, conductor 5, Gamma((s+1)/2), the matrix FE), whose")
+    print("\nDH PENCIL CERTIFIED (the historical panel's exact substrate):")
+    print("  a one-real-parameter family sharing the matrix functional-")
+    print("  equation data (degree 1, conductor 5, Gamma((s+1)/2)), whose")
     print("  endpoints are the Euler-product L-functions and whose exactly-")
     print("  tuned interior point is Davenport-Heilbronn — the provable")
     print("  RH-violator (1936: zeros in sigma > 1; off-line strip zeros).")
-    print("  Target #1 is now a definability-and-invariance problem ON this")
-    print("  family: define the instrument class I, prove I constant along")
-    print("  the pencil — then no RH argument factoring through I alone can")
-    print("  exist, unconditionally, because it would apply verbatim to the")
-    print("  interior point. The theorem is NOT claimed here; its substrate is.")
+    print("  The corners' GRH is conjectural, so this family is the paper's")
+    print("  historical panel, not Theorem 5's witness pair: the class-")
+    print("  relative theorem uses Nakamura's functions (fe_indeterminacy.py).")
 
 if __name__ == "__main__":
     main()

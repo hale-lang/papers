@@ -30,10 +30,11 @@ Channels:
        to 0, the marked reading hovers near a nonzero value
        (1/zeta(3/4) < 0 under continuation). Observation only.
   [X4] TWIST SEPARATION, EXACT at sigma = 1: the Liouville twist
-       chi(p) = -1 for all p (completely multiplicative, unimodular:
-       the marked reading becomes sum lambda(n)/n, whose limit is
-       zeta(2)/zeta(1)-type, i.e. 0 too, but with the OPPOSITE-SIGN
-       early behavior) vs the Mobius reading — the MARKED readings
+       chi(p) = -1 for all p (completely multiplicative, unimodular).
+       The twisted field F_chi (paper, Theorem 2) has coefficients
+       mu(n) chi(n) = mu(n) lambda(n) = mu(n)^2, so its marked
+       reading is sum mu(n)^2/n, which grows like (6/pi^2) log x,
+       vs the Mobius reading sum mu(n)/n -> 0 — the MARKED readings
        separate the twists (exact partial sums printed) while the
        unmarked energy is twist-blind ([C9]): the marking sees,
        the torus does not. The lab's cleanest structural fact.
@@ -108,7 +109,7 @@ def main():
     for p in primes:
         boxs *= 1 - p ** (-sig)
     print(f"\n[X3] STRIP OBSERVATION (floats, observation-only) sigma = {sig}, x = {N}:")
-    print(f"     marked reading R_sigma(x) = {Rs:+.6f}   (continuation target 1/zeta(3/4) ~ -0.3813)")
+    print(f"     marked reading R_sigma(x) = {Rs:+.6f}   (continuation target 1/zeta(3/4) ~ -0.2906)")
     print(f"     box product to same cutoff = {boxs:+.2e}  (marches to 0)")
     print("     THE TWO GEOMETRIES SEPARATE IN THE STRIP — the paper's main")
     print("     conceptual output, made visible. Not evidence; illustration.")
@@ -124,15 +125,18 @@ def main():
     for n in range(2, N + 1):
         lam[n] = -lam[n // spf[n]]
     Rmu = Fr(0)
-    Rlam = Fr(0)
+    Rtw = Fr(0)
     for n in range(1, 3001):
         if mu[n]:
             Rmu += Fr(mu[n], n)
-        Rlam += Fr(lam[n], n)
+            Rtw += Fr(mu[n] * lam[n], n)    # mu(n) chi(n), chi = lambda
     assert lam[2] == -1 and lam[4] == 1 and lam[12] == -1     # lambda checks
+    assert all(mu[n] * lam[n] == mu[n] ** 2 for n in range(1, 3001))
+    assert Rtw > 1 > abs(Rmu)               # the readings separate
     print("\n[X4] twist separation, exact (x = 3000, sigma = 1):")
-    print(f"     Mobius reading    sum mu(n)/n     = {float(Rmu):+.6f}")
-    print(f"     Liouville reading sum lambda(n)/n = {float(Rlam):+.6f}")
+    print(f"     Mobius reading          sum mu(n)/n          = {float(Rmu):+.6f}")
+    print(f"     Liouville-twist reading sum mu(n)lambda(n)/n = {float(Rtw):+.6f}")
+    print("     (= sum mu(n)^2/n, growing like (6/pi^2) log x)")
     print("     The MARKED readings separate the twists; the unmarked torus")
     print("     energy cannot ([C9]) — the marking sees, the torus is blind.")
 
