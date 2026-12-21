@@ -2,7 +2,7 @@
 
 *A Capacity-Allocation Framework for Coordinated Systems*
 
-**Status:** v0 draft, 2026-05-16
+**Status:** v0 draft, 2026-05-16; revised 2026-12-21 (see the revision note below)
 **Length:** long-form; unconstrained
 **Target:** arXiv preprint, or journal (*Behavioral and Brain
 Sciences* / *Cognitive Systems Research* / *Journal of Artificial
@@ -40,3 +40,14 @@ per-direction generalization, and the cross-depth propagation
 form. The two papers are decoupled: the convergence paper stands
 alone with the empirical core; the framework paper stands alone
 with the structural extensions.
+
+## Revision note, 2026-12-21
+
+A consistency pass changed the following in `paper.md`: §6.3's B/h
+ratio for the P_3-rich band (4–10) and the budget the recognition
+band requires (roughly 660–4,500 bits); Dunbar's 150 and 500 rings
+are recognition-class throughout; band edges unified at 4–10 and
+10–30; the bimodality theorem's tie case; the table counted as 20
+rows; §8.2 reconciled with L4; gossip removed from the linear-scaling
+consensus lists; the cross-reference to the convergence paper's §2.4.
+The reference list now prints `references.bib` in full.

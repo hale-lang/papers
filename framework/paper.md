@@ -6,7 +6,7 @@ nocite: |
 # A Capacity-Allocation Framework for Coordinated Systems
 
 **Author:** Riley Rook (rileyrook@gmail.com)
-**Status:** v0 draft (2026-05-16)
+**Status:** v0 draft (2026-05-16; revised 2026-12-21)
 
 ---
 
@@ -276,7 +276,8 @@ The bound derives from three assumptions, all made explicit.
 locus's per-attachment cost is approximately additive at the
 structurally-local resolution: total cost ≈ Σᵢ cost(attachment_i).
 A1 holds asymptotically in the rich-state regime where
-per-coordinatee state cost h(d-1) dominates the
+per-coordinatee state cost h(d-1) (defined in Section 6.1)
+dominates the
 identity-discrimination term log₂(k_max). Boundary cases where
 additivity fails strongly — gossip protocols whose pairwise
 overhead grows quadratically; group dynamics where each
@@ -289,8 +290,9 @@ interpolates linearly between c and σ. This is a modeling choice.
 In practice, partial interface formalization may not yield linear
 cost reduction — half-formalized interfaces sometimes inherit the
 worse of both worlds. The empirical observation that φ is
-near-bimodal across coordination contexts suggests this
-nonlinearity is real (Section 4).
+near-bimodal across coordination contexts is consistent with this;
+Section 4 derives the bimodality from a fixed implementation cost
+alone, without requiring the nonlinearity.
 
 **(A3) Capacity bound.** Total cost is bounded above by the
 locus's capacity B. When total cost exceeds B, the locus enters a
@@ -312,8 +314,9 @@ The maximum stable span is given by equality, yielding (1).
 
 The bound (1) holds in coordination contexts where a "locus with
 capacity" exists. The contexts of interest in this paper fall
-into three structurally distinct families that we call
-*mechanisms*. The mechanism distinction concerns *what kind of
+into three families that we call *mechanisms* (mechanism 1 turns
+out to be a limiting case of mechanism 3; see below). The mechanism
+distinction concerns *what kind of
 entity is the locus and how its capacity arises*.
 
 ### 3.1 The taxonomy
@@ -464,8 +467,8 @@ unidirectional channel* — each channel independently chooses
 This recovers an important distinction: *asymmetric formalization
 across channels* (φ_f = 1, φ_r = 0, for instance) does not inherit
 the worst-of-both penalty. Each channel is committed to its own
-regime; the per-channel scaling holds; the binding constraint is
-whichever channel has the higher per-direction cost. Well-designed
+regime; the per-channel scaling holds; the dominant term is the
+channel with the higher per-direction cost. Well-designed
 interfaces routinely formalize the high-cost direction while
 leaving the low-cost direction informal, and they do not suffer
 the half-formalization penalty.
@@ -1052,7 +1055,7 @@ ratios — is what makes the cross-domain unification non-trivial.
 | 1 | Carbon-shell chemistry | atom | 4 valence e⁻ | 1 e⁻ / bond (carbon's contribution) | n/a | n/a | 4 | 4 | 1 |
 | 2 | Lanthanide coordination | atom | ~14 (orbital + size) | 1 / ligand | n/a | n/a | ~14 | 12–14 | 1 |
 | 3 | 4D Standard Model vertex | Lagrangian operator | 4 (mass dim.) | 1.0 / scalar; 1.5 / fermion | n/a | n/a | 4 (scalar) / 2–3 (fermion) | 4 / 3 | 1 |
-| 4 | Enzyme active site | binding pocket | ~3–4 substrate slots | 1 / substrate | n/a | n/a | 2–4 | 2–3 (often 4) | 1 |
+| 4 | Enzyme active site | binding pocket | ~3–4 substrate slots | 1 / substrate | n/a | n/a | 3–4 | 2–3 (often 4) | 1 |
 | 5 | Cortical microcircuit | canonical motif | 3–4 cell-type pop. budget | 1 / cell type | n/a | n/a | 3–4 | 3–4 | 1 |
 | 5b | Genetic code (codon length) | codon | log₄(21) ≈ 2.196 | 1 nucleotide / codon position | n/a | n/a | 3 (smallest integer ≥ 2.196) | 3 (universal) | 1 |
 | 6 | Software function call | call frame | call-stack budget | per-callee state | function signature | ~1 | scales with B | scales (no per-call k bound) | 2 |
@@ -1145,10 +1148,11 @@ variation.
 ### 8.4 Boundary cases: instability promotes to a containing locus
 
 Two contexts initially appear to violate the framework's
-applicability. On closer inspection, both are cases where the
-local locus has *failed* to resolve coordination at its level and
-the error propagates outward in dimensionality until a containing
-locus absorbs it.
+applicability. On closer inspection, neither does. In the first,
+the local locus has *failed* to resolve coordination at its level
+and the error propagates outward in dimensionality until a
+containing locus absorbs it; in the second, the framework applies
+at the pairwise level and no locus fails.
 
 **Phase transitions / critical phenomena.** At criticality,
 correlations diverge across all length scales; the local order
@@ -1229,8 +1233,7 @@ require explicit modeling of the cross-coordinatee
 mutual-information term. The LLM-orchestration regime admits a
 quadratic correction κ · k² from per-direction cross-agent
 coordination cost, yielding the sub-linear saturation form
-k_sat ≈ √(B/κ) that matches observed scaling across model
-generations. Other contexts may have similar non-additive
+k_sat ≈ √(B/κ). Other contexts may have similar non-additive
 corrections that (1) does not capture.
 
 **(L3) The φ parameter is treated as continuous in the model but
