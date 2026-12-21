@@ -10,18 +10,23 @@ Section 4 of the convergence paper.
 - `ADDENDUM_001.md` — pre-data operational change: dataset switch
   FLORES-200 → FLORES+, and the consequent reduction in
   examples-per-language.
-- `ADDENDUM_002.md` — pre-data operational change: probe
-  convergence fix (`StandardScaler` + `max_iter = 5000`).
+- `ADDENDUM_002.md` — mid-run operational change (applied during
+  the first pipeline run, before evaluation): probe convergence fix
+  (`StandardScaler` + `max_iter = 5000`).
 - `ADDENDUM_003.md` — post-data interpretive disclosure: the
   registered 4.5.1 magnitude band [2, 4] was literature-anchored,
-  not framework-derived. Equation (1′) admits symmetric per-direction
+  not framework-derived. Equation (1′) of the framework paper admits
+  symmetric per-direction
   costs as a special case; the registered band excluded it. The
   registered criteria are honored in evaluation; the framework's
   actual claim is wider than what was registered.
 - `EVALUATION_REPORT.md` — auto-generated evaluation against the
   registered criteria. Aggregate verdict: FALSIFICATION (5/13
-  sub-evaluations confirm) per the pre-registered aggregation
-  rule. The underlying picture: 4.5.3 (concept-probe middle peak)
+  sub-evaluations confirm) per the evaluation script, which counts
+  the cross-model prediction 4.5.2 once; the registration text
+  counts 16 evaluations (4 × 4), under which the degenerate 4.5.2
+  confirmation counted per model gives 8/16, the registered "mixed
+  results" band. The underlying picture: 4.5.3 (concept-probe middle peak)
   confirms cleanly at 4/4 models; 4.5.1 is scope-bounded
   falsified; 4.5.4 is falsified at the operationalization (a
   single transformer block drives language identity to saturation
@@ -40,7 +45,7 @@ for the heavy caches:
 - `experiment_source_README.md` — the experiment's
   source-side README (preserved for context).
 - `src/` — extraction, probing, and analysis scripts (15 numbered
-  Python scripts, `01_*.py` through `14_effective_rank_m2.py`).
+  Python scripts, `00_*.py` through `14_effective_rank_m2.py`).
 - `configs/` — probe configuration, model list, dataset splits.
 - `data/processed/` — processed parquets and per-language
   splits.
@@ -54,21 +59,24 @@ for the heavy caches:
 
 **Not staged (regenerate locally):**
 - `data/cache/` — downloaded raw FLORES+ and XNLI data (~110G).
-  Re-download via `setup.sh install-python` + `run.sh --steps
-  download`; the FLORES+ + XNLI URLs and licenses are in
+  Re-download via `setup.sh --install-python` + `run.sh --steps
+  01`; the FLORES+ + XNLI URLs and licenses are in
   `configs/`.
 - `results/activations/` — intermediate hidden-state extractions
-  (~16G). Regenerate via `run.sh --steps extract` after
+  (~16G). Regenerate via `run.sh --steps 02` after
   re-downloading data.
 - `venv/` — Python virtualenv. Recreate via `setup.sh
-  install-python`.
+  --install-python`.
 
 ## Pre-registration commit
 
 `708f13fdc673edff3acf632fb14f46c66f7c0477`
 
 The commit predates data collection. Modifications captured in
-the three ADDENDA. The git history is the audit trail.
+the three ADDENDA. The hash refers to the experiment's source
+repository, whose git history is the audit trail; this repository's
+history begins when the papers were staged here, so the commit does
+not resolve from it.
 
 ## Headline findings
 
@@ -87,7 +95,7 @@ Substantive findings beyond the registered verdict:
    every subsequent layer preserves it.
 2. Concept-level (XNLI label) structure peaks in middle layers
    at normalized depth 0.41–0.61, 4/4 models.
-3. Four orthogonal geometric measurements (probe accuracy
+3. Four geometric measurements (probe accuracy
    uniformity, cluster NMI, participation ratio, effective rank
    at variance thresholds) all replicate 4/4 and converge on
    the same picture: language identity is uniformly recoverable

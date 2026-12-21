@@ -1,3 +1,8 @@
+---
+nocite: |
+  @*
+---
+
 # Capacity-Allocation Predicts a Coordination Ceiling at k ≈ 7 ± 2
 
 **Author:** Riley Rook (rileyrook@gmail.com)
@@ -15,13 +20,15 @@ transition between *format-specific* perimeter layers and a
 uniformity (language linearly recoverable from layer 1 onwards);
 (b) cluster-NMI inverted-U (language identity is the dominant
 clustering axis only at the perimeter; 0.11–0.22 absolute NMI drop
-in the middle); (c) participation ratio inverted-U (middle 3–4×
+in the middle); (c) participation ratio inverted-U (middle 2.7–4×
 late effective dimensionality, peak at normalized depth 0.28–0.43);
-(d) effective rank at variance thresholds (M2; per-model peak-middle
-layer needs 5.7×–65× more PCA components than late at 90% variance;
-cosine and raw within 5%, so the inversion is direction-count-driven
-not magnitude-driven). The pre-registered concept probe also peaks
-in the middle in 4/4 models (registration commit `708f13f`).
+(d) effective rank at variance thresholds (M2; a middle layer per
+model needs 5.7×–65× more PCA components than the final layer at
+90% variance, ~2× on middle-third versus late-third means; cosine
+and raw third-mean ratios agree within 5%, so the inversion is
+direction-count-driven not magnitude-driven). The pre-registered
+concept probe also peaks in the middle in 4/4 models (registration
+commit `708f13f` in the experiment's source repository).
 
 A capacity-allocation model k_max = B / [(1−φ)c + φσ] predicts the
 transition as a mechanism-3 (open-interface, perimeter) /
@@ -245,8 +252,8 @@ For working-memory-class effective B ≈ 15–25 bits (Cowan 2001
 working memory ≈ 4 chunks × ~4 bits/chunk for distinguishability;
 Miller 1956 ≈ 7 chunks × ~3 bits/chunk for chunked binding —
 both bits-per-chunk values are substrate-calibration estimates,
-not standard literature numbers), K_max lands in the 5–9 range,
-recovering the cross-substrate cluster.
+not standard literature numbers), K_max lands in the 5–8 range
+(9 at B = 30), recovering the cross-substrate cluster.
 
 **What this establishes:**
 - The K log₂(K) growth form is substrate-invariant for any
@@ -255,7 +262,7 @@ recovering the cross-substrate cluster.
 - The 4–10 numerical band emerges from the form combined with
   any working-memory-class B.
 - The cross-substrate cluster at k ≈ 7 ± 2 has a structural
-  explanation: same form + similar B/h_eff ratios across rich-state
+  explanation: same form + similar B/h_task ratios across rich-state
   coordinators.
 
 **What it does not establish:**
@@ -265,8 +272,8 @@ recovering the cross-substrate cluster.
 - The argument assumes h_task is bounded and additive across
   coordinatees (per A1). Domains with strongly non-additive
   coordination cost (gossip protocols; large-group dynamics)
-  require a cross-coordinatee mutual-information correction, with
-  k_sat ≈ √(B/κ) sub-linear scaling.
+  require a cross-coordinatee mutual-information correction; a
+  quadratic cost term κ·k² gives k_sat ≈ √(B/κ) sub-linear scaling.
 - The claim that "effective B clusters at working-memory-class
   across substrates" is itself a calibration, not a derivation.
   Why biological and artificial coordinators share this scale is
@@ -291,7 +298,7 @@ This is testable in three regimes:
 
 1. **Near-term.** Frontier LLMs with very large context windows
    (10M+ tokens) in role-based orchestration should saturate at
-   K_orch ∈ [4, 12] — *not* at the linear-extrapolation
+   K_orch ∈ [4, 10] — *not* at the linear-extrapolation
    K_max ≈ 333 a simple B/c form would give at 10M context.
 2. **Mid-term.** Any new multi-agent platform that emerges in
    production with informal sub-agent communication will hit the
@@ -378,7 +385,9 @@ correspondingly larger k.
 Eight substrates spanning chemistry-free biology, neural systems,
 human cognition, organizational management, modern ML architecture,
 multi-agent AI, social anthropology, and decision-making groups
-all cluster at k ∈ [4, 10] when the projection class is
+all cluster in or adjacent to k ∈ [4, 10] (the cortical
+microcircuit at 3–4 and MoE active experts at 1–8 extend below it)
+when the projection class is
 *open-interface coordinator with rich-state coordinatees*. The
 substrate-specific B and c values differ by orders of magnitude
 (working-memory chunks vs. context-window tokens vs. metabolic
@@ -396,7 +405,7 @@ Table 1 summarizes:
 | Cortical microcircuit | metabolic / signaling budget | per-cell-type contribution | 3–4 | Douglas & Martin 1991; Bastos 2012 |
 | Decision-making group | collective-attention budget | per-participant state | 4–8 | Hackman & Vidmar 1970 |
 | MoE active experts | routing budget | per-expert integration | 1–8 | Fedus 2022; Jiang 2024 |
-| OR team | coordinator attention | per-member state | 5–10 | Loft 2007 (review) |
+| OR team | coordinator attention | per-member state | 5–10 | cross-study (Anchor 7; no single source cited) |
 | Dunbar intimate ring | neocortex social-tracking | per-relationship state | 5 | Hill & Dunbar 2003 |
 
 ### 3.3 Sub-class extension (briefly)
@@ -409,8 +418,9 @@ individual maintains relationships at five binding strengths,
 each with progressively smaller c per relationship, each giving
 progressively larger k_max under (1). ATC controllers manage
 10–25 aircraft with chunked per-aircraft state (call-sign +
-altitude + heading + intent + conflict candidates), well above
-the rich-state band. The full projection-class taxonomy
+altitude + heading + intent + conflict candidates; Loft et al.
+2007 review en route controller workload), well above the
+rich-state band. The full projection-class taxonomy
 (P_3-rich at 4–10; P_3-chunked at 10–30; P_3-recognition at
 100–500) is developed in this paper's framework sibling. We
 report the rich-state band here because it carries the strongest
@@ -449,7 +459,8 @@ It does not support:
 The convergence in Section 3 is recovery + unification of
 established results. Section 4 reports own-collected forward
 content: a pre-registered cross-architecture probing experiment
-designed before data collection (registration commit `708f13f`),
+designed before data collection (registration commit `708f13f`
+in the experiment's source repository),
 evaluating four sub-predictions about within-model coordination
 structure. The experiment confirms one prediction cleanly across
 four architectures, falsifies a literature-anchored magnitude
@@ -478,7 +489,8 @@ layer resolution.
 
 ### 4.2 Pre-registered sub-predictions
 
-Four sub-predictions were registered at commit `708f13f` before
+Four sub-predictions were registered at commit `708f13f` (source
+repository; see `experiment/README.md`) before
 data collection, with three documented addenda
 (ADDENDUM_001/002/003) capturing operational changes and a
 post-data interpretive disclosure:
@@ -503,7 +515,8 @@ audit-trail entries reference the same names.
 literature-anchored, not framework-derived.** The band was anchored
 to prior empirical findings in the language-pivoting literature
 (Wendler et al. 2024 ratio ≈ 4.0 in Llama-2-70B; Dumas et al. 2024
-≈ 2.7 in Llama-2-7B), not derived from (1) directly. Equation (1)
+≈ 2.7 in Llama-2-7B), not derived from (1) directly. The
+per-direction form of (1) (eq. (1′) of the framework sibling)
 admits symmetric encoding/decoding widths (φ_E = φ_D) as a special
 case; the registered band excluded it. ADDENDUM_003 documents this
 disclosure in the experiment's record. We honor the registered
@@ -523,7 +536,7 @@ Llama-3.2-3B, Mistral-7B-v0.3, Qwen2.5-7B, Llama-3.1-8B.
 
 ### 4.4 Results
 
-| Model | n_layers | w_E | w_D | ratio | concept peak (norm.) |
+| Model | hidden states (n_layers + 1) | w_E | w_D | ratio | concept peak (norm.) |
 |---|---|---|---|---|---|
 | Llama-3.2-3B | 29 | 29 | 28 | 1.04 | 0.43 |
 | Mistral-7B-v0.3 | 33 | 33 | 32 | 1.03 | 0.44 |
@@ -556,18 +569,25 @@ Llama-3.2-3B, Mistral-7B-v0.3, Qwen2.5-7B, Llama-3.1-8B.
   of every model from layer 1 onwards. Layer 0 (raw token
   embeddings) is partial: 0.37–0.48 across the four models, well
   above the 1/6 ≈ 0.167 random baseline but not saturated. The
-  first transformer block then drives accuracy to ~0.99, and no
-  subsequent layer compresses the signal back. There is no
-  middle dip in the language-probe curve past layer 1.
+  first transformer block then drives accuracy to ≥ 0.96 (≥ 0.99
+  from layer 2), and no subsequent layer compresses the signal
+  back. There is no middle dip in the language-probe curve past
+  layer 1.
 
-Aggregate verdict per the auto-generated evaluation report under
-the pre-registered aggregation rule: **FALSIFICATION**
-(5/13 sub-evaluations confirm; below the 50% threshold). The
-underlying picture is more nuanced — 4.5.3 confirms cleanly at 4/4,
-4.5.1 is scope-bounded falsified, 4.5.4 is falsified at the
-operationalization, and 4.5.2 is degenerate. We report the aggregate
-verdict as the rule outputs it; the substantive contributions
-stand independent of the aggregate label.
+Aggregate verdict per the auto-generated evaluation report:
+**FALSIFICATION** (5/13 sub-evaluations confirm; below its 50%
+threshold). The report scores 13 sub-evaluations because 4.5.2 is a
+single cross-model statistic and is counted once. The registration
+text itself counts 16 evaluations (4 predictions × 4 models) and
+places falsification at fewer than 8 of 16; counting the degenerate
+4.5.2 confirmation once per model gives 8/16, the lower edge of the
+registered "mixed results" band. The aggregate label therefore
+depends on how the degenerate prediction is counted, and we report
+the stricter of the two. The underlying picture is more nuanced —
+4.5.3 confirms cleanly at 4/4, 4.5.1 is scope-bounded falsified,
+4.5.4 is falsified at the operationalization, and 4.5.2 is
+degenerate. The substantive contributions stand independent of the
+aggregate label.
 
 ### 4.5 Substantive empirical contributions
 
@@ -610,8 +630,9 @@ of the registered-prediction verdict:
 
 ### 4.6 Cross-architecture geometric follow-ups (exploratory)
 
-Four non-pre-registered measurements on the extracted activations
-all replicate 4/4 across the four models and converge on the same
+Four measurements on the extracted activations — the pre-registered
+language-probe curve and three non-pre-registered follow-ups — all
+replicate 4/4 across the four models and converge on the same
 picture: language identity is uniformly linearly recoverable but
 the *dominant organizing axis* of the middle is something else,
 with the middle's representational manifold spanning many more
@@ -623,23 +644,32 @@ participation ratio (effective dimensionality), and (iv)
 effective rank at variance thresholds (M2 — finer-grained
 refinement of (iii)).
 
-The M2 result deserves separate mention. At 90% variance, the
-*peak middle layer* per model needs 5.7×–65× more PCA components
-than the late layers (per-model peaks: 5.7×, 8.8×, 65×, 7.9×);
-averaging over the entire middle third of layers and across
-models gives a milder mean ratio of ~2.0× at 90% variance,
-narrowing to ~1.3× at 99%. Cosine and raw geometries agree
-within 5% — the inversion is about *direction count*, not
+The M2 result deserves separate mention. At 90% variance, a
+*middle layer* per model needs 5.7×–65× more PCA components than
+the *final* layer (per-model: 5.7×, 8.8×, 65×, 7.9×, at layers 8,
+12, 12, 12; the per-model maxima, at layers 9–11, are 5.9×–67×).
+The final layer is unusually low-rank, so this is the extreme
+contrast: averaging over the entire middle third of layers and
+across models gives a milder mean ratio of ~2.0× against the late
+third at 90% variance, narrowing to ~1.3× at 99%. Cosine and raw
+geometries agree within 5% on these third-mean ratios (the
+final-layer contrast is less stable: Qwen's maximum is 67× raw and
+52× cosine) — the inversion is about *direction count*, not
 magnitude. Cosine-and-raw agreement establishes that the
 inversion is direction-count-driven rather than magnitude-driven;
 participation ratio alone cannot determine that.
 
-All five follow-ups (four geometric + a concept-based bundle-width
-re-operationalization that gives w_D > w_E in 3 of 4 models, mean
-ratio 0.82, opposite to the literature-anchored magnitude claim)
-are hypothesis-generating in the strict pre-registration sense
-(the operationalizations were chosen after seeing the
-pre-registered result). The cross-model 4/4 uniformity motivates
+All four non-pre-registered follow-ups (three geometric + a
+concept-based bundle-width re-operationalization that gives
+w_D > w_E in 3 of 4 models, mean ratio 0.82, opposite to the
+literature-anchored magnitude claim) are hypothesis-generating in
+the strict pre-registration sense (the operationalizations were
+chosen after seeing the pre-registered result). A further
+exploratory test, an optimal-cluster-count comparison, returned
+k* = 6 in every layer third of every model and is recorded as a
+method calibration rather than a result
+(`experiment/results/OPTIMAL_K_REPORT.md`). The cross-model 4/4
+uniformity motivates
 concrete pre-registered predictions for a v2 round on held-out
 models — for example, *PR-peak normalized depth < 0.50 with peak
 PR ≥ 1.5× both early and late thirds*.
@@ -676,7 +706,8 @@ operationalizations.
 Three items beyond per-domain restatement:
 
 1. **A cross-substrate convergence with a structural argument.**
-   Section 3's eight substrates cluster within k ∈ [4, 10];
+   Section 3's eight substrates cluster in or adjacent to
+   k ∈ [4, 10];
    Section 2.4's K log₂(K) argument explains why diverse
    substrates with otherwise unrelated B units converge on the
    same dimensionless band. The argument predicts the
@@ -815,8 +846,9 @@ of a K log₂(K) entropy argument combined with working-memory-class
 effective B. Eight substrates — human working memory at two
 binding strengths, span-of-control, multi-agent LLM orchestration,
 cortical microcircuit, decision-making groups, MoE active experts,
-surgical OR teams, Dunbar's intimate ring — all cluster in this
-band. An own-collected cross-architecture probing experiment
+surgical OR teams, Dunbar's intimate ring — all cluster in or
+adjacent to this band. An own-collected cross-architecture probing
+experiment
 across four open-weight LLMs confirms the framework's within-model
 prediction of a format-agnostic middle in 4/4 models, surfaces a
 structural finding about hidden-state language preservation, and
@@ -835,5 +867,3 @@ only descriptive value.
 ---
 
 ## References
-
-(See `references.bib`.)
