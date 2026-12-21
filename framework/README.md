@@ -11,7 +11,6 @@ Intelligence Research* / similar)
 ## Contents
 
 - `paper.md` — the paper
-- `figures/` — figures (none load-bearing in current draft)
 - `references.bib` — BibTeX references
 
 ## Single claim
@@ -23,7 +22,7 @@ sub-dividing mechanism-3 by per-coordinatee state dimensionality,
 a per-direction multi-channel generalization with a
 φ-bimodality theorem, a cross-depth propagation form coupling
 neighboring tower depths, an architectural lever raising φ to
-replace c with σ, and a 19-row cross-mechanism table across
+replace c with σ, and a 20-row cross-mechanism table across
 chemistry, biology, neural systems, software, distributed
 systems, multi-agent AI, organizational management, macro policy,
 and modern ML architectures.

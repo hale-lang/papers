@@ -1,3 +1,8 @@
+---
+nocite: |
+  @*
+---
+
 # A Capacity-Allocation Framework for Coordinated Systems
 
 **Author:** Riley Rook (rileyrook@gmail.com)
@@ -34,7 +39,7 @@ constraints reducing per-sub-chain parameter count to ~3 effective
 parameters. The framework's *architectural lever* — raising φ to
 replace c with σ — is bimodal in practice under a stylized
 step-function formalization-cost model, predicting empirical
-clustering at φ ≈ 0 or φ ≈ 1 with rare intermediates. A 19-row
+clustering at φ ≈ 0 or φ ≈ 1 with rare intermediates. A 20-row
 cross-mechanism table demonstrates the framework's reach across
 chemistry, biology, neural systems, cognition, software,
 distributed systems, multi-agent AI, organizational management,
@@ -56,7 +61,8 @@ recovers a striking range of empirical regularities in coordinated
 systems: Miller's 7 ± 2 chunks of working memory, Cowan's 4 ± 1
 distinct items, the 5–9 span-of-control bound on direct reports,
 Dunbar's intimate-ring 5 (and his larger nested rings 15, 50,
-150, 500 under chunked per-relationship state), the canonical
+150, 500 under chunked or recognition-level per-relationship
+state), the canonical
 cortical microcircuit's 3–4 cell-type populations, mixture-of-
 experts active-expert counts (1–8), surgical OR team sizes (5–10),
 Paxos and Raft scaling theorems' linear N, and multi-agent LLM
@@ -125,7 +131,7 @@ the projection-class taxonomy with sub-classification by
 per-coordinatee state dimensionality and the structural argument
 for the rich-state ceiling. Section 6 develops the cross-depth
 propagation form. Section 7 develops the architectural lever.
-Section 8 presents a 19-row cross-mechanism table. Section 9
+Section 8 presents a 20-row cross-mechanism table. Section 9
 discusses limitations and future work.
 
 ---
@@ -322,7 +328,7 @@ entity is the locus and how its capacity arises*.
   state σ, which is small. The bound k_max = B / σ is large;
   mechanism-2 systems scale with system-level capacity rather
   than per-coordinatee cost. Recovered: linear scaling of
-  distributed-system consensus protocols (Paxos, Raft, gossip),
+  distributed-system consensus protocols (Paxos, Raft),
   the unbounded fan-out of software function-call graphs, and
   the polynomial scaling of graph-based LLM orchestration
   frameworks. The architectural commitment to formal interfaces
@@ -366,9 +372,10 @@ further to descend, and substrate physics directly sets c.
 
 For mechanism 1, the bound (1) recovers per-locus arity
 observations across physics, chemistry, and biology. Carbon's
-four valence electrons divided by one electron pair per bond
-yields k_max = 4. The 4D Standard Model Lagrangian's mass-dimension
-budget of 4 divided by per-field mass dimension of ~1.0–1.5
+four valence electrons divided by one electron per bond (carbon's
+contribution to each pair) yields k_max = 4. The 4D Standard Model
+Lagrangian's mass-dimension budget of 4 divided by per-field mass
+dimension of ~1.0–1.5
 yields k_max = 4 (for scalar field interactions) to 2–3 (for
 fermion interactions). Cortical canonical microcircuits support
 3–4 cell-type populations stably. The genetic code's triplet
@@ -432,7 +439,9 @@ Intermediate φ is strictly dominated whenever ι > 0:
   Both options pay ι; φ = 1 captures the full runtime savings
   k · (c − σ), while φ' < 1 captures only k · φ' · (c − σ).
 - *If formalization is not worth doing* — that is, if
-  k · (c − σ) ≤ ι — then φ = 0 strictly dominates any φ' > 0.
+  k · (c − σ) < ι — then φ = 0 strictly dominates any φ' > 0
+  (at equality φ = 1 ties with φ = 0, and every φ' ∈ (0, 1) is
+  still strictly dominated).
   Both options forgo or pay ι; φ = 0 avoids it entirely while
   φ' > 0 pays ι in full but captures only partial runtime savings.
 
@@ -549,13 +558,14 @@ The "rich-state" qualifier in projection class P_3 is doing real
 work. Some mechanism-3 contexts saturate at k > 10 — Dunbar's
 community ring (~150) and ATC sectors (10–25) — well above the
 4–10 band derived for rich-state coordinatees. The structural
-reason is that these contexts have *chunked* per-coordinatee
+reason is that these contexts have *compressed* per-coordinatee
 state: ATC tracks call-sign + altitude + heading + intent +
-conflict candidates per aircraft (a small fixed-format header),
-and Dunbar's community ring requires only recognition + minimal
-pragmatic context per relationship rather than full relational
-state. Lower h_task per coordinatee shifts the K log₂(K) bound
-upward, giving larger k_max under *the same equation*.
+conflict candidates per aircraft (a small fixed-format header:
+chunked state), and Dunbar's community ring requires only
+recognition + minimal pragmatic context per relationship
+(recognition state) rather than full relational state. Lower
+h_task per coordinatee shifts the K log₂(K) bound upward, giving
+larger k_max under *the same equation*.
 
 P_3 sub-divides by per-coordinatee state dimensionality:
 
@@ -570,8 +580,8 @@ P_3 sub-divides by per-coordinatee state dimensionality:
 - **P_3-chunked** (compressed / header state per coordinatee):
   k̄ ≈ 10–30. ATC aircraft tracking (~10–25 aircraft per
   controller), military squad-of-squads (~12–15), Dunbar's
-  sympathy / friendship ring (~15–50, depending on the specific
-  ring boundary).
+  sympathy ring (~15); the friendship ring (~50) falls between
+  this band and the next.
 - **P_3-recognition** (label / proxy state per coordinatee, e.g.
   recognition without active context): k̄ ≈ 100–500. Dunbar's
   community ring (150) and acquaintance ring (500).
@@ -587,7 +597,7 @@ substrate.
 
 ### 5.4 The structural argument for the P_3-rich ceiling
 
-Section 4 of the convergence paper develops the K log₂(K)
+Section 2.4 of the convergence paper develops the K log₂(K)
 entropy argument for the P_3-rich ceiling k̄ ∈ [4, 10] in detail.
 We summarize the result here so this paper stands alone.
 
@@ -615,8 +625,8 @@ calibration (so B is the residual discrimination budget after
 per-coordinatee state cost), and solving K · log₂(K) ≤ B
 numerically: B = 10 bits → K_max = 4; B = 20 → K_max = 7;
 B = 30 → K_max = 9; B = 50 → K_max = 13. For working-memory-class
-effective B ≈ 15–25 bits, K_max lands in the 5–9 range,
-recovering the cross-substrate cluster at k ≈ 7 ± 2.
+effective B ≈ 15–25 bits, K_max lands in the 5–8 range (9 at
+B = 30), recovering the cross-substrate cluster at k ≈ 7 ± 2.
 
 **What this establishes.** The K log₂(K) growth form is
 substrate-invariant for any coordinator distinguishing K
@@ -750,7 +760,7 @@ Three regimes of h(d-1):
   coordinatee). Dominates log₂(k_max(d)). The bound reduces to
   k_max(d) ≈ B(d) / h(d-1), with the substrate-invariant
   k̄ ≈ 4–10 emerging when the B / h ratio is class-conditioned in
-  working-memory units (≈ 3–6).
+  working-memory units (≈ 4–10).
 - **P_3-chunked** — h(d-1) is intermediate (compressed header
   state). The same form k_max(d) ≈ B(d) / h(d-1) lands in the
   10–30 range when h(d-1) is ≈ 1–3 bits and B is
@@ -759,8 +769,9 @@ Three regimes of h(d-1):
   ≈ 1 bit). The h(d-1) term becomes small compared to
   log₂(k_max(d)). The bound reduces to
   k_max(d) · log₂(k_max(d)) ≈ B(d), with
-  k_max(d) ≈ B(d) / log₂(B(d)), yielding 100–500 range for
-  working-memory-class B.
+  k_max(d) ≈ B(d) / log₂(B(d)), yielding the 100–500 range for
+  B(d) of roughly 660–4,500 bits — a far larger budget than the
+  working-memory-class B of the rich regime.
 
 The sub-class is determined by *what the depth-(d-1) locus
 exposes upward* — full state, chunked summary, or recognition
@@ -773,7 +784,7 @@ is invariant in absolute units but because the *ratio* B / h(d-1)
 is class-conditioned. A human manager's B (working-memory bits)
 and an LLM orchestrator's B (200K–1M tokens) differ by orders of
 magnitude in absolute terms, but their B / h(d-1) ratios are
-both ≈ 3–6 within P_3-rich because h(d-1) scales with B within
+both ≈ 4–10 within P_3-rich because h(d-1) scales with B within
 the substrate. The substrate-invariance is a ratio claim, not an
 absolute one.
 
@@ -898,8 +909,9 @@ the gap's nature:
 **(i) Engineering gaps.** Configurations the framework predicts
 should be stable but humans haven't yet engineered. Example: a
 hybrid LLM-orchestration-with-typed-protocol architecture is
-predicted to exhibit P_3-chunked saturation (k_orch ∈ [10, 40])
-when current architectures occupy only the P_3-rich band ([4, 8]);
+predicted to exhibit P_3-chunked saturation (k_orch ∈ [10, 30])
+when current architectures saturate inside the P_3-rich band
+(observed [4, 8]);
 cross-depth analysis from the single-agent depth and the
 agent-cluster depth places the typed-protocol regime in S(d) for
 the intermediate depth.
@@ -1000,8 +1012,8 @@ Empirically, the lever's effects are observable:
   open coordination within services. Knowledge-graph platforms
   that represent software systems as typed-edge knowledge graphs
   operationalize this prescription at production scale.
-- **Distributed-system consensus protocols** (Paxos / Raft /
-  gossip) — formal protocols achieving linear scaling with N
+- **Distributed-system consensus protocols** (Paxos / Raft) —
+  formal protocols achieving linear scaling with N
   through small σ per peer.
 - **Rules-based monetary regimes** with transparent reaction
   functions (Fed-style inflation-targeting; ECB-style forward
@@ -1018,8 +1030,8 @@ gives a unified rationale: each move is the same lever, raising
 
 ## 8. Cross-mechanism table
 
-This section reports nineteen coordination contexts (with codon
-as a mechanism-1 sub-row of cortical microcircuit, listed as 5b)
+This section reports twenty coordination contexts (rows 1–19, with
+the genetic code added as mechanism-1 row 5b)
 fitted to the capacity-allocation form (1). The contexts span
 chemistry, biology, neural systems, software, organizational
 management, distributed systems, multi-agent AI, macroeconomic
@@ -1050,7 +1062,7 @@ ratios — is what makes the cross-domain unification non-trivial.
 | 10 | LLM orchestrator (role-based) | orchestrator | 200K–1M tokens | 10–50K tokens / agent | (not formal) | ~0 | 4–100 (B-dependent) | 4–8 (saturation) | 3 |
 | 11 | Decision-making group | participant | ~7 chunks | 1 / other participant | n/a | ~0 | ~7 | 4–8 (canonical 5–7) | 3 |
 | 12 | Monetary policy regime | regime | reserves + tools + credibility | 1 / objective | n/a | ~0 (discretionary) / ~1 (rules-based) | 2 / 3+ | varies | 2/3 |
-| 13 | Stable social relationships (Dunbar) | individual | neocortex social-tracking budget | 1 / relationship (chunked) | n/a | ~0 | ~150 (community ring) | 150 (Hill & Dunbar 2003); nested rings 5/15/50/150/500 | 3 |
+| 13 | Stable social relationships (Dunbar) | individual | neocortex social-tracking budget | 1 / relationship (recognition) | n/a | ~0 | ~150 (community ring) | 150 (Hill & Dunbar 2003); nested rings 5/15/50/150/500 | 3 (P_3-recognition) |
 | 14 | Working memory (Miller / Cowan) | cognitive locus | discriminability budget | high (tight) / low (chunked) per item | n/a | ~0 (both regimes) | 4 ± 1 / 7 ± 2 | 4 ± 1 (Cowan); 7 ± 2 (Miller) | 3 (P_3-rich) |
 | 15 | Firm boundary (Coase) | firm-vs-market boundary | internal coord. capacity | mech-3 internal (high) | mech-2 market (low) + ι | varies | varies by industry | Coase 1937; Williamson 1975 | 2/3 boundary |
 | 16 | Collective action (Olson) | group | mutual-monitoring budget | k² monitoring cost (small group) | per-member contribution-tracking (large group) | ~0 (small) / ~1 (formal) | ≤7 (small) / ≥50 (large) | Olson 1965; Ostrom 1990 | 3 → 2 |
@@ -1062,10 +1074,13 @@ ratios — is what makes the cross-domain unification non-trivial.
 
 **Mechanism 1 (rows 1–5b).** B and c are independently measurable
 in domain-native units. Predicted k matches observed k within
-~10% across all rows; the framework recovers known results
-without fitting parameters. The genetic-code row (5b) is the
-cleanest: k = 3 follows from log₄(21) ≈ 2.196 with no domain-
-specific parameters. Carbon's k = 4 follows from the octet rule.
+~15% across all rows; with B and c taken from domain physics,
+form (1) reproduces the known values without fitting parameters
+(it does not derive those inputs; see L4). The genetic-code row
+(5b) is the cleanest: k = 3 follows from log₄(21) ≈ 2.196 with no
+domain-specific parameters, read as a covering requirement (the
+smallest integer k with 4^k ≥ 21) rather than a capacity ceiling.
+Carbon's k = 4 follows from the octet rule.
 The canonical microcircuit's k = 3–4 follows from local
 metabolic and signaling balance.
 
@@ -1083,7 +1098,7 @@ derived from first principles; for LLM orchestration B is the
 orchestrator's context window, which is independently measurable.
 c is estimated from per-coordinatee state. The K log₂(K)
 derivation of Section 5.4 explains the substrate-invariant
-clustering at k ≈ 4–9 across rich-state contexts.
+clustering at k ≈ 4–10 across rich-state contexts.
 
 **Mixed and architecture-conditional rows (12, 15, 16, 19).**
 Row 12 (monetary policy regime) sits in the mixed region: a
@@ -1105,8 +1120,9 @@ mechanism-2 through typed APIs.
 
 **(O1) Mechanism distinctions are real, not artifactual.** The
 three mechanisms produce empirically distinct k_max ranges
-(roughly 2–4 for mechanism-1, B/σ-scaling for mechanism-2, and
-4–9 for mechanism-3 in the P_3-rich regime). If the model were
+(roughly 2–4 for mechanism-1, lanthanide coordination at 12–14
+excepted; B/σ-scaling for mechanism-2; and 4–10 for mechanism-3
+in the P_3-rich regime). If the model were
 trivially restating per-domain known bounds without
 mechanism-discriminating content, we would not see three
 distinct k clusters reflecting φ differences.
@@ -1119,7 +1135,7 @@ having φ fixed by physics. The bimodality theorem of Section 4
 predicts this; the table empirically confirms it.
 
 **(O3) The same mechanism distinction operates at multiple
-resolutions.** LLM orchestration rows (10) and within-model
+resolutions.** LLM orchestration (row 10) and within-model
 layer-organization observations (Wendler et al. 2024; Ng 2026)
 report the *same* three-way mechanism distinction at *different*
 scales. The framework predicts this convergence as a
@@ -1275,7 +1291,7 @@ measurably lower h_task cluster at correspondingly higher k_max.
 
 **(F3) Per-direction operationalization across the cross-mechanism
 table.** The per-direction multi-channel form (1′) is invoked in
-Sections 4 and 7 where it produces structurally distinct
+Sections 3, 4, and 7 where it produces structurally distinct
 predictions, but Section 8's table reports a single (c, σ, φ)
 triple per row. A more systematic treatment would identify
 forward and reverse channels for every coordination context in
@@ -1328,7 +1344,7 @@ per-direction multi-channel generalization licensing asymmetric
 formalization without a half-formalization penalty; a cross-depth
 propagation form coupling the bound at one depth to the bound at
 the next depth down through the locus tower; an architectural
-lever that raises φ to replace c with σ; and a 19-row cross-
+lever that raises φ to replace c with σ; and a 20-row cross-
 mechanism table demonstrating the framework's reach across
 chemistry, biology, neural systems, cognition, software,
 distributed systems, multi-agent AI, organizational management,
@@ -1352,5 +1368,3 @@ in the unification and the structure of the framework.
 ---
 
 ## References
-
-(See `references.bib`.)
