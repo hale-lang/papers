@@ -19,8 +19,8 @@ Channels (all exact):
   [W1] HARD CUTOFF w = 1: for every m <= N, c(m) = sum_{d|m} mu(d)
        = delta_{m,1} — no interior leakage; the whole defect is pushed
        beyond the Archimedean boundary. (Certified m <= 300, N = 300.)
-  [W2] LINEAR TAPER w(u) = 1 - u (the Bettin-Conrey-Farmer window;
-       Bettin-Conrey-Farmer): for 2 <= m <= N,
+  [W2] LINEAR TAPER w(u) = 1 - u (the Bettin-Conrey-Farmer window):
+       for 2 <= m <= N,
            log N * c(m) = -sum_{d|m} mu(d) log d = Lambda(m)
        as vectors over {log p} — the boundary defect is redistributed
        into the CANONICAL PRIME HARMONIC Lambda(m)/log N. (Certified

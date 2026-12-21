@@ -104,6 +104,16 @@ Headline results:
 
 ## Status and honesty notes
 
+Consistency pass, December 2026 (still v0.3; no theorem changed): the
+"new here" and classical-ingredients lists were brought in line with
+the v0.2 correction (two-prime convolution channel at degree two;
+conditional BCF optimality) and extended with Theorem 6's
+contributions; `marked_lab.py` [X4] now computes the twisted field's
+own reading Σμ(n)²/n (it had summed λ(n)/n, the Helson zeta's
+reading); `nakamura2025` is cited; Bochkov–Romanov is updated to its
+journal publication; stale docstrings and one printed constant were
+corrected. Suite: 6/6.
+
 Draft v0.3 — Theorem 6 added (the located-boundary panel), completing
 the triptych: torus channel blind (Thm 2), FE channel blind
 class-relatively (Thm 5), short-interval channel blind with a located

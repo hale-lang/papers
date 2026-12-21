@@ -5,10 +5,9 @@ Mobius prime field for increasing height, hunting identities and
 behavioral separations.
 
 GRADING: EXPLORATORY LAB. Exact channels are asserted; the sigma-in-
-the-strip channels use certified-precision arithmetic (mpmath-free
-here: high-precision Fraction approximants are avoided; instead the
-strip channels use Python floats and are LOUDLY flagged as
-observation-only, never proof-critical, per the NF ground rules).
+the-strip channels use Python floats (no mpmath, no high-precision
+Fraction approximants) and are LOUDLY flagged as observation-only,
+never proof-critical.
 The purpose is NOT numerical evidence for RH — it is to search for
 an identity, monotonicity law, or low-rank update present for the
 arithmetic marking and absent under blindness controls.
@@ -156,8 +155,7 @@ def main():
     print("  the marking separates twists that the torus cannot; the two")
     print("  truncation geometries separate in the strip; the discarded")
     print("  over-height mass is the continuation's home. Next: hunt a")
-    print("  low-rank update law for R_sigma under x -> x' (target B),")
-    print("  with escape_blindness bounding what it cannot be.")
+    print("  low-rank update law for R_sigma under x -> x'.")
 
 if __name__ == "__main__":
     main()

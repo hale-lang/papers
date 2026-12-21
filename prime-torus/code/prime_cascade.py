@@ -48,6 +48,13 @@ Channels (all exact):
        Fourier coefficient of the subset-sum threshold (certified at
        x = 30 over all 1024 subsets). RH = a parity/restriction
        estimate: the marked restriction problem.
+  [C8] THE ENERGY CLOSED FORM: (1 + p^{-2s}) = (1 - p^{-4s})/
+       (1 - p^{-2s}) per prime, symbolically (p <= 7) — whence the
+       H^2 energy of the full free field is zeta(2s)/zeta(4s) (Euler;
+       cited), finite iff s > 1/2 (paper, Theorem 1).
+  [C9] TWIST-ENERGY INVARIANCE, EXACT: with |chi(p)|^2 = 1 the
+       coefficient energy prod(1 + |chi(p)|^2 p^{-2s}) is
+       chi-independent (symbolic; no floats).
 
 Honest grading: every identity here is classical in substance (the
 parity barrier is Friedlander-Iwaniec territory; the Mertens-energy
@@ -161,7 +168,7 @@ def main():
     print("     IDENTICAL across all unimodular twists, while Helson zetas")
     print("     realize radically different zero sets (Helson; Seip;")
     print("     Bochkov-Romanov). The")
-    print("     torus channel is blind: panel two of the two-sided no-go.")
+    print("     torus channel is blind: one panel of the two-sided no-go.")
 
     # ---- [C7] Boolean-cube form ---------------------------------------------
     from itertools import combinations
@@ -219,10 +226,11 @@ def main():
 
     print("\nSIGNED CASCADE CERTIFIED: the free field is critical at 1/2 by")
     print("  energy; the resolved front is Mertens; contraction fails; the")
-    print("  torus channel is Helson-blind and the FE channel is DH/Burnol-")
-    print("  blind (fe_indeterminacy_draft.md) — a proof must couple the")
-    print("  arithmetic marking to the Archimedean reflection. RH restated:")
-    print("  the marked restriction introduces no anomalous exponent.")
+    print("  torus channel is Helson-blind and the FE channel is Nakamura/")
+    print("  Burnol-blind (paper, Theorem 5; fe_indeterminacy.py) — a proof")
+    print("  must couple the arithmetic marking to the Archimedean")
+    print("  reflection. RH restated: the marked restriction introduces no")
+    print("  anomalous exponent.")
 
 if __name__ == "__main__":
     main()

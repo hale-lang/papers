@@ -160,8 +160,8 @@ def main():
     rhs2 = cmul(cmul(QmiP, QmiP), taubar)
     o1, o2 = lhs == rhs, lhs2 == rhs2
     assert o1 != o2, "exactly one orientation must hold"
-    orient = "(Q+iP)^2 tau(chi-bar) = (Q-iP)^2 tau(chi)" if o1 else \
-             "(Q+iP)^2 tau(chi) = (Q-iP)^2 tau(chi-bar)"
+    orient = "(Q+i(P-2))^2 tau(chi-bar) = (Q-i(P-2))^2 tau(chi)" if o1 else \
+             "(Q+i(P-2))^2 tau(chi) = (Q-i(P-2))^2 tau(chi-bar)"
     print("[P2] SELF-DUALITY CERTIFIED, division-free, in the orientation")
     print(f"     {orient}:")
     print("     with xi = (sqrt(10-2 sqrt5) - 2)/(sqrt5 - 1) and")

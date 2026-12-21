@@ -113,7 +113,7 @@ def main():
     print("     of Matomäki-Radziwiłł's own introduction argument (Annals 183")
     print("     (2016); Jacobsthal/Rankin lengths asymptotically). The")
     print("     almost-all channel survives because rigged windows are rare;")
-    print("     the located-boundary draft states what the surviving channel")
+    print("     the paper's Theorem 6 states what the surviving channel")
     print("     can and cannot decide.")
 
 if __name__ == "__main__":

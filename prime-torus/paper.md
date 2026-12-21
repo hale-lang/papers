@@ -2,7 +2,7 @@
 title: "The Prime Torus Cannot See the Critical Line"
 subtitle: "Arithmetic blindness and marked-boundary leakage for the Riemann zeta function"
 author: Riley Rook
-date: "Draft v0.3 — August 2026"
+date: "Draft v0.3 — August 2026, revised December 2026"
 ---
 
 **Abstract.** We assemble an exact architecture for the Riemann
@@ -361,7 +361,8 @@ pretentious proof of $\zeta(1+it) \ne 0$
 [@granvillesoundararajan2008; @ghs2019; @koukoulopoulos2019] and
 Aymone's theorem [@aymone2022] — a completely multiplicative
 $f: \mathbb{N} \to [-1,1]$ with $\sum_{n \le x} f(n) \ll
-x^{1-\delta}$ for some $0 < \delta < 1/2$ *and* $F(1) = 0$ forces
+x^{1-\delta}$ for some $0 < \delta < 1/2$ *and* $F(1) = 0$, where
+$F(s) = \sum_n f(n) n^{-s}$, forces
 $\zeta$ zero-free in $\mathrm{Re}\, s > 1 - \delta$ — show that
 mean-value data of class members does constrain zeros at and near
 $\sigma = 1$.
