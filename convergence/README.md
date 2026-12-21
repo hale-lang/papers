@@ -2,7 +2,7 @@
 
 *Capacity-Allocation Predicts a Coordination Ceiling at k ≈ 7 ± 2*
 
-**Status:** v0 draft, 2026-05-16
+**Status:** v0 draft, 2026-05-16; revised 2026-12-21 (see the revision note below)
 **Length:** ~8 pp excluding references
 **Target:** NeurIPS / ICLR / ICML workshop venues
 
@@ -46,3 +46,16 @@ language preservation surfaces alongside.
 - Forward content: any newly-discovered coordination context with
   rich-state coordinatees and open-interface coordination should
   saturate in the same band.
+
+## Revision note, 2026-12-21
+
+A consistency pass against the committed experiment record changed
+the following in `paper.md`. The aggregate verdict now states both
+counts: 5/13 by the evaluation script, and 8/16 under the
+registration text's 16-evaluation count. The effective-rank contrast
+is described as a middle layer against the final layer, with the
+third-mean figures alongside. Participation-ratio middle/late is
+2.7–4×. The near-term orchestration test band is [4, 10]. K_max for
+B ≈ 15–25 bits is 5–8. Table 1's OR-team row no longer cites an
+air-traffic-control review and still needs a source. The experiment
+record itself (registration, addenda, reports, configs) is unchanged.

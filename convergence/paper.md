@@ -6,7 +6,7 @@ nocite: |
 # Capacity-Allocation Predicts a Coordination Ceiling at k ≈ 7 ± 2
 
 **Author:** Riley Rook (rileyrook@gmail.com)
-**Status:** v0 draft (2026-05-16)
+**Status:** v0 draft (2026-05-16; revised 2026-12-21)
 
 ---
 
@@ -327,7 +327,7 @@ varying with binding strength, (1) predicts the 4–9 band.
 
 **Anchor 2. Span-of-control (management science).** Graicunas (1933)
 and subsequent literature on direct-report span; modern surveys
-report median spans of 5–9 across industries. The manager is an
+report spans of 5–9 across industries (median 7–8). The manager is an
 open-interface coordinator (natural-language coordination with
 direct reports); per-report cost is large (open-ended context,
 relational state). (1) recovers the band.
@@ -382,9 +382,9 @@ correspondingly larger k.
 
 ### 3.2 The convergence
 
-Eight substrates spanning chemistry-free biology, neural systems,
-human cognition, organizational management, modern ML architecture,
-multi-agent AI, social anthropology, and decision-making groups
+Eight substrates spanning neural systems, human cognition,
+organizational management, modern ML architecture, multi-agent AI,
+surgical teams, social anthropology, and decision-making groups
 all cluster in or adjacent to k ∈ [4, 10] (the cortical
 microcircuit at 3–4 and MoE active experts at 1–8 extend below it)
 when the projection class is
@@ -597,7 +597,7 @@ of the registered-prediction verdict:
 1. **A single transformer block drives language identity to
    saturation, and every subsequent layer preserves it.** Across
    four open-weight LLMs spanning three vendors (Meta, Mistral,
-   Alibaba) and two scale tiers (3B / 7B / 8B), a linear probe on
+   Alibaba) and two scale tiers (3B; 7–8B), a linear probe on
    hidden-state geometry classifies six languages at 0.37–0.48
    from raw token embeddings (layer 0; well above 1/6 ≈ 0.167
    random baseline), transitions to ≥ 0.96 after the first
@@ -787,7 +787,8 @@ near-bimodal.** Across the substrates in Section 3, no substrate
 sits at intermediate φ; interfaces are either open (φ ≈ 0) or
 formal (φ ≈ 1) with rare transitions. This is itself a finding,
 and a stylized step-function formalization-cost model predicts
-it as a theorem; it means the bound's intermediate-φ predictions
+it as a theorem (the φ-bimodality theorem, §4 of the framework
+sibling); it means the bound's intermediate-φ predictions
 are extrapolated rather than empirically calibrated.
 
 **(L4) Forward-prediction track record.** The own-collected
