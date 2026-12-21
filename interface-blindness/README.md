@@ -2,7 +2,7 @@
 
 *The Interface Cannot See the Substrate: information-theoretic blindness and
 leakage in capacity-bounded recursive hypergraphs* — draft v0.2.1, November
-2026 (v0.1 same day; three review passes folded; withdrawn claims listed in paper §10). **Not yet submitted anywhere; treat as a working draft. This note makes
+2026 (v0.1 same day; three review passes folded; withdrawn claims listed in paper §10; §8 rewritten after the v0.2.1 fold and a consistency pass applied in December 2026). **Not yet submitted anywhere; treat as a working draft. This note makes
 no claim that the recursive hypergraph is or is not information theory; it
 claims only that two of its statements, the span bound and T3, admit
 exact information-theoretic readings under a stated mapping, and that under those

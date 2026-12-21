@@ -2,7 +2,7 @@
 title: "The Interface Cannot See the Substrate"
 subtitle: "Information-theoretic blindness and leakage in capacity-bounded recursive hypergraphs"
 author: Riley Rook
-date: "Draft v0.2.1 — November 2026"
+date: "Draft v0.2.1 — November 2026, revised December 2026"
 ---
 
 **Abstract.** A capacity-bounded recursive hypergraph is a tower of loci,
@@ -37,7 +37,7 @@ Everything classical is cited as such.
 
 Draft v0.2.1, not submitted. v0.1 (same day) was reviewed by two agents, a
 mathematics review returning 7 BLOCKER / 8 DENT / 11 NOTE and a methodology
-review returning 4 / 13 / 9; every item is folded here, a math re-check of v0.2 (1 / 9 / 13) is folded as v0.2.1, and the withdrawn claims are listed in §10. Sibling in register to *The Tangent Space Cannot
+review returning 4 / 13 / 9; every item is folded here, a math re-check of v0.2 (1 / 9 / 13) is folded as v0.2.1, and the withdrawn claims are listed in §10. After that fold §8 was rewritten (the layer-stack test deferred, a within-layer analogue declared) and a consistency pass was applied in December 2026. Sibling in register to *The Tangent Space Cannot
 See the Discriminant* and *The Prime Torus Cannot See the Critical Line* in
 this repository: blindness statements, a leakage ledger, an explicit "no
 claim" clause.
