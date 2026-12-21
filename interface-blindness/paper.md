@@ -27,7 +27,7 @@ rate–distortion optimal if and only if their optimal test channels are
 Markov-compatible, with an explicit counterexample; so *if* the program's
 per-depth stability tuple is read as rate–distortion optimality (an added
 assumption; the program's own Corollary 3.4 already shows the unconditional
-form is not derivable) *and* zero refinement loss is demanded, the combination fails at operating points from which refinement is not achievable. Equitz and Cover also proved every finite-alphabet source with 0–1 distortion successively refinable, which covers one natural choice of distortion for the program's typed-alphabet model, so under that choice the condition cannot bind there; where it binds depends on the distortion in force, and it is the leak §8 proposes to measure. The cascade form of the two-stage result is this note's transfer; the theorem is Equitz and Cover's. A fixed-cost horizon count
+form is not derivable) *and* zero refinement loss is demanded, the combination fails at operating points from which refinement is not achievable. Equitz and Cover also proved every finite-alphabet source with 0–1 distortion successively refinable, which covers one natural choice of distortion for the program's typed-alphabet model, so under that choice the condition cannot bind there; where it binds depends on the distortion in force; §8 declares a test of a within-layer analogue of this leak and defers the layer-stack measurement. The cascade form of the two-stage result is this note's transfer; the theorem is Equitz and Cover's. A fixed-cost horizon count
 closes the list, and a leakage ledger records where the interface does see
 the substrate. **This is a reading of the program's invariants, not a
 refutation; it retracts nothing. No claim about any substrate is made.**
@@ -105,7 +105,7 @@ resolution (D₀ = 0 for a discrete child state, D₀ > 0 for a continuous one);
 σ = n·R(D_f), the rate at the tolerated distortion of a summary, D₀ < D_f <
 D_max; φ is a time-sharing fraction, the share of the block coded at the
 (R(D_f), D_f) point. Who sets what: B and the source are substrate; D_f is the
-designer's tolerance; n and D₀ are the analyst's symbolization and resolution, i.e. instrumentation, and the ledger (§7) marks them so; the distortion measure d itself is set by whoever states the task, and the program's generator fixes none (D6 of the review; see §5).
+designer's tolerance; n and D₀ are the analyst's symbolization and resolution, i.e. instrumentation, and the ledger (§7) marks them so; the distortion measure d itself is set by whoever states the task, and the program's generator fixes none (see §5).
 
 ## 2. Theorem 1 — the span bound is time-sharing achievability
 
@@ -242,7 +242,7 @@ tuple as rate–distortion optimality of that depth's interface, an *added
 assumption*. Then: I1 together with that reading and with a demand for zero refinement loss fails at operating points from which refinement is not achievable. With nonzero loss permitted, I1 and the reading are compatible, and on this reading the loss contributes n·L per edge, summed over the Δd edges, to the residual term of the program's cross-depth cost, "log₂(\@spanMax(d)) + h_task(d−1) + residual_structural(Δd)" [@rook2026acframework];
 the originating derivation record typed that residual as "not RD content" and
 this reading extends, not replaces, that typing. Nothing here retracts a
-statement of paper 6 or the framework paper.
+statement of the formal working draft [@rook2026ahgr] or the framework paper.
 
 ## 6. Proposition 5 — the horizon count
 
@@ -286,7 +286,7 @@ Each row is a quantity whose substrate dependence does not sit in the form.
 | the formalization implementation cost | the program's bimodality argument | no rate–distortion counterpart (Theorem 1's residual) |
 | the distortion axis D, λ, d(·,·) | absent from the program's tuple | rate–distortion content the program is silent about (Theorem 1's residual, other direction) |
 | the refinement loss L_d | one contribution to the residual term, on this reading | zero iff the pair at that depth is successively refinable |
-| refinability | a property of source, distortion measure and operating point; d is set by whoever types the substrate | 0–1 distortion on a finite alphabet: refinable at every operating point (one natural choice for the program's typed model); configuration- or count-level distortions: not covered; non-0–1 distortions on ordered alphabets: can fail; the declared test (§8) |
+| refinability | a property of source, distortion measure and operating point; d is set by whoever types the substrate | 0–1 distortion on a finite alphabet: refinable at every operating point (one natural choice for the program's typed model); configuration- or count-level distortions: not covered; non-0–1 distortions on ordered alphabets: can fail; the declared test (§8) measures a within-layer analogue, the stack measurement deferred |
 | the horizon count r | Proposition 5 | a readout of budget and branching |
 
 The program's own rung-ladder evaluation reached a compatible reading from
