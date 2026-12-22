@@ -25,8 +25,8 @@ pandoc paper.md \
   --variable=citecolor:NavyBlue \
   --toc \
   --toc-depth=2 \
-  --metadata title='Capacity-Allocation Predicts a Coordination Ceiling at k ≈ 7 ± 2' \
+  --metadata title='Capacity Allocation Predicts Coordination Regimes Across Substrates' \
   --metadata author='Riley Rook' \
-  --metadata date='2026-05-16 (revised 2026-12-21)'
+  --metadata date='2026-05-16 (revised 2026-12-22)'
 
 echo "[convergence] paper.pdf written"

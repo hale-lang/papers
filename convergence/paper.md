@@ -3,10 +3,10 @@ nocite: |
   @*
 ---
 
-# Capacity-Allocation Predicts a Coordination Ceiling at k ≈ 7 ± 2
+# Capacity Allocation Predicts Coordination Regimes Across Substrates
 
 **Author:** Riley Rook (rileyrook@gmail.com)
-**Status:** v0 draft (2026-05-16; revised 2026-12-21)
+**Status:** v0 draft (2026-05-16; revised and retitled 2026-12-22)
 
 ---
 
@@ -33,15 +33,20 @@ commit `708f13f` in the experiment's source repository).
 A capacity-allocation model k_max = B / [(1−φ)c + φσ] predicts the
 transition as a mechanism-3 (open-interface, perimeter) /
 mechanism-2 (formal-interface, middle) projection-class boundary.
-The model produces a structural argument for a coordination ceiling
-k̄ ∈ [4, 10] from the K log₂(K) entropy cost of distinguishing
-rich-state items combined with working-memory-class effective B
-(specific within-band values like Miller's 7 ± 2 or Cowan's 4 are
-substrate-calibrated, not first-principles outputs). The same
-ceiling appears in Miller's working memory (7 ± 2), Cowan's tight
-working memory (4 ± 1), Dunbar's intimate ring (5), span-of-control
-(5–9), surgical OR teams (5–10), mixture-of-experts active experts
-(1–8), and multi-agent LLM orchestration saturation (4–8). The
+The model's structural claim is that sustainable coordination span
+is bounded by the capacity of the coordinating locus and the cost of
+maintaining its task-relevant interfaces, and that formalizing an
+interface lowers that cost. Where a system saturates is not
+universal: the band depends on the substrate, the task and the
+representation. We report an observed cluster of spans near
+k ∈ [4, 10] among open-interface coordinators with rich-state
+coordinatees — Cowan's tight working memory (4 ± 1), Miller's
+chunked working memory (7 ± 2), Dunbar's intimate ring (5),
+span-of-control (5–9), surgical OR teams (5–10), and multi-agent
+LLM orchestration saturation (4–8) — as an empirical finding, with
+the kind of evidence behind each row identified, and give a
+conditional K log₂(K) argument for it. Earlier versions claimed a
+universal ceiling at 7 ± 2; that claim is withdrawn. The
 empirical case is concentrated in this paper; the framework
 extensions (three-mechanism taxonomy, per-direction multi-channel
 form, cross-depth propagation) are developed separately.
@@ -65,26 +70,40 @@ members. Each bound is established within its own domain literature;
 each has its own explanation; the explanations rarely speak to each
 other.
 
-This paper offers one parsimonious account. A capacity-allocation
-bound
+This paper offers one account of what they share. A
+capacity-allocation bound
 
 > **k_max = B / [(1−φ)c + φσ]**                                   (1)
 
-predicts a *substrate-invariant ceiling* k̄ ∈ [4, 10] for systems in
-the projection class *open-interface coordinator with rich-state
-coordinatees* — independent of substrate-specific B-units. The
-ceiling falls out of a K log₂(K) entropy argument combined with
-working-memory-class effective B; specific within-band values
-(Cowan's 4, Miller's 7, span-of-control 5–9) remain
-substrate-calibrated, but the band itself is structural.
+states that the span a locus can sustain is its capacity divided by
+the cost of each attachment, and that formalizing an interface
+lowers that cost. What we propose as common across substrates is
+this constraint and its response to interface formality. The
+numbers are not common. Where a system saturates depends on the
+substrate, on the coordination task, and on how coordinatees are
+represented: the same person holds about four complex items in
+working memory, sustains some fifteen to fifty relationships at
+weaker binding, and recognizes hundreds of individuals
+(Section 3.3). The substrate is unchanged across the three; the
+representation is not.
+
+Earlier versions of this paper claimed more: a substrate-invariant
+ceiling k̄ ∈ [4, 10], under a title naming a ceiling at 7 ± 2. That
+numerical claim is withdrawn (Section 2.5). The cluster of observed
+spans near 4–10 for open-interface coordinators with rich-state
+coordinatees is retained as an empirical finding, with its
+limitations stated (Section 3).
 
 We support the claim with:
 
 1. A simple derivation of (1) from three minimal assumptions
    (Section 2).
-2. A structural argument for the k̄ ∈ [4, 10] band (Section 2.4).
-3. Cross-domain anchoring across coordination-bound contexts that
-   converge on the band (Section 3).
+2. A conditional argument for why rich-state, open-interface
+   coordinators with working-memory-class budgets would saturate
+   near 4–10, and the representation assumption it needs
+   (Section 2.4).
+3. A catalogue of observed spans in eight coordination contexts,
+   with the kind of evidence behind each (Section 3).
 4. An own-collected pre-registered cross-architecture probing
    experiment evaluating four within-model predictions of the
    framework, including a scope-bounded falsification of a
@@ -95,7 +114,8 @@ What this paper does *not* claim: it does not produce novel
 empirics within any single domain. The bound recovers — does not
 re-derive — established results (Miller, Cowan, Dunbar,
 span-of-control, the canonical microcircuit). The contribution is
-the convergence itself + the structural argument for the band.
+the shared constraint, the catalogue, and the conditional argument
+for the band.
 Framework extensions — three-mechanism taxonomy, projection-class
 sub-classification beyond P_3-rich, per-direction multi-channel
 generalization, cross-depth propagation form, the architectural
@@ -153,7 +173,21 @@ Solving for the maximum stable k yields the bound:
 k_max = B / [(1−φ)c + φσ]                                       (1)
 ```
 
-Two limiting cases recover familiar shapes:
+Equation (1) is the linear-cost case of a more general statement.
+Write s for the substrate, t for the coordination task and π for
+the projection or interface regime, and let C(k) be the total cost
+of coordinating k attachments in that setting, nondecreasing in k.
+Then
+
+```
+k_max(s, t, π) = max { k ∈ ℕ : C_{s,t,π}(k) ≤ B_{s,t,π} }        (G)
+```
+
+With C(k) = k · [(1−φ)c + φσ] this is the integer part of (1). The
+paper's central claim (Section 2.5) is stated for (G); results
+specific to (1) inherit its additivity assumption (A1).
+
+Two limiting cases of (1) recover familiar shapes:
 
 - **Open-interface limit (φ = 0):** k_max = B / c. The locus's
   span is set by capacity divided by per-coordinatee full state.
@@ -197,14 +231,16 @@ or escalation.
 
 Combining A1, A2, A3 yields (1).
 
-### 2.4 Structural argument for the ceiling k̄ ∈ [4, 10]
+### 2.4 A conditional argument for a rich-state band near 4–10
 
 The open-interface limit k_max ≈ B/c gives a small bound, but the
-specific magnitude requires an account of why diverse substrates
-land in the same band. The argument below predicts the
-*band-structure* of the ceiling (the existence of a ceiling, its
-K log K form, its location in [4, 10]) rather than specific
-within-band values.
+specific magnitude requires an account of why several substrates
+are observed in a similar band. The argument below gives one,
+under two conditions: a working-memory-class budget, and a
+representation in which each held item carries its own identity
+tag. It predicts a band's form and rough location under those
+conditions, not specific within-band values, and not a band for
+systems that fail either condition.
 
 **Setup: the coordinator's distinguishability budget.** A
 coordinator at locus L manages K rich-state coordinatees through
@@ -230,6 +266,19 @@ The first term is *cross-coordinatee* — it grows super-linearly in
 K because identifying which-of-K is asked of the coordinator each
 time it acts. The second is *per-coordinatee state*.
 
+**The representation assumption.** Selecting one of K under uniform
+selection costs log₂(K) bits once. Equation (2) charges that for
+each of the K coordinatees, which assumes an *addressed*
+representation: each held state carries its own identity tag, and
+binding K states to K identities in an unordered store costs
+log₂(K!) bits, K log₂(K) to leading order. A *positional*
+representation, in which a slot's place encodes whose state it
+holds, makes identity implicit and removes the first term, leaving
+K · h_task ≤ B, which is (1) at φ = 0. The K log₂(K) form is
+therefore a property of one representation, not of coordination as
+such. Representation changes the coordination cost itself, which
+is this paper's point about interfaces.
+
 **The bound.** Setting I_total(K) ≤ B and rearranging:
 
   K · log₂(K) ≤ B − K · h_task
@@ -253,19 +302,20 @@ working memory ≈ 4 chunks × ~4 bits/chunk for distinguishability;
 Miller 1956 ≈ 7 chunks × ~3 bits/chunk for chunked binding —
 both bits-per-chunk values are substrate-calibration estimates,
 not standard literature numbers), K_max lands in the 5–8 range
-(9 at B = 30), recovering the cross-substrate cluster.
+(9 at B = 30), consistent with the observed cluster.
 
 **What this establishes:**
-- The K log₂(K) growth form is substrate-invariant for any
-  coordinator distinguishing K rich-state items at the identity
-  level.
-- The 4–10 numerical band emerges from the form combined with
-  any working-memory-class B.
-- The cross-substrate cluster at k ≈ 7 ± 2 has a structural
-  explanation: same form + similar B/h_task ratios across rich-state
-  coordinators.
+- Under an addressed representation, the K log₂(K) growth form
+  holds for any coordinator distinguishing K rich-state items at
+  the identity level, whatever the substrate.
+- With that form and a working-memory-class B, saturation falls
+  near 4–10.
+- This is a candidate explanation for the observed cluster where
+  both conditions hold: the same form with similar B/h_task ratios.
 
 **What it does not establish:**
+- That coordinators use an addressed representation. Where identity
+  is positional the form is linear in K and the band moves.
 - The specific value ≈ 7 (vs ≈ 4 or ≈ 9) within the band remains
   empirically calibrated. The derivation predicts the band; it
   does not single out 7.
@@ -282,40 +332,72 @@ not standard literature numbers), K_max lands in the 5–8 range
 
 ### 2.5 The conjecture
 
-Combining the derivation with the cross-domain evidence
-catalogued in Section 3:
+> **Conjecture (coordination regimes).** Sustainable coordination
+> span is bounded by the capacity of the coordinating locus and the
+> cost of maintaining its task-relevant interfaces. Numerical
+> saturation bands depend on the substrate, task and
+> representation. The proposed cross-substrate invariant is the
+> structure of the constraint and its response to changes in
+> interface formality.
 
-> **Conjecture (cross-substrate ceiling for open-interface
-> coordinators with rich-state coordinatees).** Any system in which
-> a coordinator with bounded working-memory-class capacity manages
-> rich-state coordinatees through an open interface (φ ≈ 0) will
-> saturate at K_max ∈ [4, 10] regardless of substrate or absolute
-> B-units, because the binding constraint is the entropy cost of
-> distinguishing rich-state items rather than the raw capacity of
-> the coordinator.
+In the notation of (G), the invariant is the form
+k_max = max { k : C(k) ≤ B } together with the direction in which C
+moves when interface formality, per-coordinatee state or the
+representation changes. A band's location and width are properties
+of (s, t, π).
 
-This is testable in three regimes:
+**The empirical prediction.** Systems with comparable capacity
+distributions, coordination requirements and projection regimes
+should exhibit comparable saturation bands, even across different
+substrates. This is falsifiable provided those quantities are
+measured independently of the observed saturation; fitting them to
+the saturation they are meant to predict tests nothing.
 
-1. **Near-term.** Frontier LLMs with very large context windows
-   (10M+ tokens) in role-based orchestration should saturate at
-   K_orch ∈ [4, 10] — *not* at the linear-extrapolation
-   K_max ≈ 333 a simple B/c form would give at 10M context.
-2. **Mid-term.** Any new multi-agent platform that emerges in
-   production with informal sub-agent communication will hit the
-   same band unless explicitly architected with a formal protocol.
-3. **Open-ended.** Any newly-discovered coordination context with
-   the same projection-class structure — a new biological
-   hierarchy; a new human institution; a coordination structure
-   in non-human intelligent systems — will land in the same band.
+**What is structural and what is empirical.**
+
+| Property | Status |
+|---|---|
+| Coordination consumes finite capacity | structural |
+| Capacity constrains sustainable span | structural |
+| Formal interfaces can reduce per-attachment cost | conditional structural result (σ ≤ c) |
+| Richer coordination state increases cost | conditional structural result |
+| Similar systems exhibit saturation bands | empirical hypothesis |
+| Location and width of each band | substrate-, task- and representation-dependent |
+| A universal ceiling of 7 ± 2 | withdrawn |
+
+**What is withdrawn.** Earlier versions conjectured that any
+working-memory-class open-interface coordinator of rich-state
+coordinatees saturates at K_max ∈ [4, 10] regardless of substrate,
+and named a ceiling at k ≈ 7 ± 2 in the title. That universal
+numerical ceiling is withdrawn. The cluster near 4–10 documented
+in Section 3 remains as an empirical finding.
+
+The conjecture is testable in three regimes:
+
+1. **Near-term.** Role-based LLM orchestration currently saturates
+   at 4–8 agents (Anchor 3). If larger context windows go on being
+   spent on richer per-agent state, the regime is unchanged, and
+   saturation should stay in a comparable band — *not* at the
+   linear-extrapolation K_max ≈ 333 a fixed per-agent cost would
+   give at 10M tokens of context.
+2. **Mid-term.** A multi-agent platform that formalizes sub-agent
+   communication (typed protocols in place of conversational
+   history) should move to a higher band; one that does not should
+   stay in the band of today's role-based frameworks.
+3. **Open-ended.** Varying one of capacity, per-coordinatee state
+   and interface formality while holding the other two fixed should
+   move sustainable span in the direction the constraint gives. A
+   software substrate in which all three can be set independently
+   is the natural place to run this (Section 5.4, F5).
 
 ---
 
 ## 3. Cross-domain anchoring
 
-The structural argument predicts that diverse substrates with
-open-interface coordinators and rich-state coordinatees should
-converge on k ≈ 7 ± 2. This section catalogues the empirical
-case.
+This section catalogues observed spans in eight coordination
+contexts that share a projection regime: an open-interface
+coordinator with rich-state coordinatees. The rows differ in the
+kind of evidence behind them, and Table 1 records that.
 
 ### 3.1 Anchors
 
@@ -365,7 +447,11 @@ transformer (Fedus et al. 2022); Mixtral (Jiang et al. 2024).
 Gating networks route tokens to 1–8 active experts at inference.
 The gating selection is informally trained over pre-trained experts
 (open-interface selection from a rich-state pool), consistent
-with the mechanism-3 reading.
+with the mechanism-3 reading. The active-expert count is a routing
+hyperparameter chosen by the architects (one expert per token in
+the Switch transformer, two of eight in Mixtral), not an observed
+saturation; it is listed for context and does not by itself
+establish a coordination limit.
 
 **Anchor 7. Surgical OR teams.** Cross-study evidence on
 operating-room team size at 5–10 members for typical procedures.
@@ -380,7 +466,7 @@ larger rings (15, 50, 150, 500) — discussed below — operate
 under progressively chunked per-relationship state and admit
 correspondingly larger k.
 
-### 3.2 The convergence
+### 3.2 The observed cluster
 
 Eight substrates spanning neural systems, human cognition,
 organizational management, modern ML architecture, multi-agent AI,
@@ -394,19 +480,27 @@ substrate-specific B and c values differ by orders of magnitude
 capacity vs. management-attention units), but the dimensionless
 ratio at saturation lands in a narrow band.
 
+This is an observation about these rows, not a ceiling. The rows
+are not all saturation measurements: four are measured limits,
+optima or saturations, four are observed practice or structure,
+and one is a design choice (Table 1, last column). For most rows B
+and c were not measured independently of k (L1). And the same
+substrate shows other bands under other representations
+(Section 3.3).
+
 Table 1 summarizes:
 
-| Substrate | B units | c units | k observed | Source |
-|---|---|---|---|---|
-| Working memory (tight, Cowan) | discriminability budget | rich items | 4 ± 1 | Cowan 2001 |
-| Working memory (chunked, Miller) | working-memory chunks | bound items | 7 ± 2 | Miller 1956 |
-| Span-of-control | attention budget | per-report state | 5–9 (median 7–8) | Graicunas 1933 |
-| LLM orchestrator (role-based) | context-window tokens | per-agent context | 4–8 | Du et al. 2023; Qian et al. 2024 |
-| Cortical microcircuit | metabolic / signaling budget | per-cell-type contribution | 3–4 | Douglas & Martin 1991; Bastos 2012 |
-| Decision-making group | collective-attention budget | per-participant state | 4–8 | Hackman & Vidmar 1970 |
-| MoE active experts | routing budget | per-expert integration | 1–8 | Fedus 2022; Jiang 2024 |
-| OR team | coordinator attention | per-member state | 5–10 | cross-study (Anchor 7; no single source cited) |
-| Dunbar intimate ring | neocortex social-tracking | per-relationship state | 5 | Hill & Dunbar 2003 |
+| Substrate | B units | c units | k observed | Source | Kind of evidence |
+|---|---|---|---|---|---|
+| Working memory (tight, Cowan) | discriminability budget | rich items | 4 ± 1 | Cowan 2001 | measured limit |
+| Working memory (chunked, Miller) | working-memory chunks | bound items | 7 ± 2 | Miller 1956 | measured limit |
+| Span-of-control | attention budget | per-report state | 5–9 (median 7–8) | Graicunas 1933 | observed practice |
+| LLM orchestrator (role-based) | context-window tokens | per-agent context | 4–8 | Du et al. 2023; Qian et al. 2024 | observed saturation |
+| Cortical microcircuit | metabolic / signaling budget | per-cell-type contribution | 3–4 | Douglas & Martin 1991; Bastos 2012 | anatomical count |
+| Decision-making group | collective-attention budget | per-participant state | 4–8 | Hackman & Vidmar 1970 | measured optimum |
+| MoE active experts | routing budget | per-expert integration | 1–8 | Fedus 2022; Jiang 2024 | design choice |
+| OR team | coordinator attention | per-member state | 5–10 | cross-study (Anchor 7; no single source cited) | observed practice |
+| Dunbar intimate ring | neocortex social-tracking | per-relationship state | 5 | Hill & Dunbar 2003 | observed structure |
 
 ### 3.3 Sub-class extension (briefly)
 
@@ -416,7 +510,11 @@ predicts correspondingly larger k. Dunbar's empirical *nested
 rings* 5/15/50/150/500 are the single clearest demonstration: one
 individual maintains relationships at five binding strengths,
 each with progressively smaller c per relationship, each giving
-progressively larger k_max under (1). ATC controllers manage
+progressively larger k_max under (1). The substrate is the same
+individual in all five; what changes is the representation and
+what each relationship requires. This is the clearest evidence
+that a band belongs to a regime and not to a substrate. ATC
+controllers manage
 10–25 aircraft with chunked per-aircraft state (call-sign +
 altitude + heading + intent + conflict candidates; Loft et al.
 2007 review en route controller workload), well above the
@@ -424,20 +522,25 @@ rich-state band. The full projection-class taxonomy
 (P_3-rich at 4–10; P_3-chunked at 10–30; P_3-recognition at
 100–500) is developed in this paper's framework sibling. We
 report the rich-state band here because it carries the strongest
-cross-substrate signal and the cleanest structural argument.
+cross-substrate signal and the cleanest conditional argument.
 
-### 3.4 What the convergence does and does not show
+### 3.4 What the cluster does and does not show
 
-The convergence supports two claims:
+The cluster supports two claims:
 
 - The *form* of the bound (linear B/c saturation under an
   open-interface coordinator with rich-state coordinatees) is
   substrate-spanning. Eight substrates fit the form.
-- The K log₂(K) structural argument explains *why* the
-  saturation band is narrow across substrates with otherwise
-  unrelated B units.
+- The K log₂(K) argument is a candidate explanation for why these
+  rows fall in a narrow band despite unrelated B units, conditional
+  on its representation assumption and on working-memory-class
+  budgets.
 
 It does not support:
+
+- A *universal ceiling*. The rows cluster; they do not establish
+  that every such system must. Two rows extend below the band, and
+  only four of the nine are measured limits, optima or saturations.
 
 - A *derivation* of any single substrate's bound. Each row's
   observed k is independently established in domain literature;
@@ -456,7 +559,7 @@ It does not support:
 
 ## 4. Pre-registered cross-architecture probing experiment
 
-The convergence in Section 3 is recovery + unification of
+The catalogue in Section 3 is recovery + unification of
 established results. Section 4 reports own-collected forward
 content: a pre-registered cross-architecture probing experiment
 designed before data collection (registration commit `708f13f`
@@ -684,9 +787,9 @@ last-token pooling.
 
 What the experiment does *not* falsify: equation (1); the
 cross-resolution recurrence claim about three-phase structure
-(4.5.3 confirms it); the substrate-invariant ceiling for
-open-interface coordinator systems (which Section 3 develops and
-is not tested by this experiment).
+(4.5.3 confirms it); the observed cluster for open-interface
+coordinator systems (which Section 3 documents and this experiment
+does not test).
 
 The honest reading: the registered prediction was tighter than
 the framework's actual claim, sourced from a literature anchor
@@ -705,15 +808,15 @@ operationalizations.
 
 Three items beyond per-domain restatement:
 
-1. **A cross-substrate convergence with a structural argument.**
+1. **A shared constraint and an observed cluster.**
    Section 3's eight substrates cluster in or adjacent to
-   k ∈ [4, 10];
-   Section 2.4's K log₂(K) argument explains why diverse
-   substrates with otherwise unrelated B units converge on the
-   same dimensionless band. The argument predicts the
-   band-structure rather than specific within-band values; the
-   contribution is the band prediction + the substrate-invariance
-   claim, not a magic-number derivation.
+   k ∈ [4, 10]; Section 2.4 gives a conditional argument for why
+   rich-state, open-interface coordinators with
+   working-memory-class budgets would. The contribution is the
+   constraint and its response to interface formality, with the
+   cluster as an empirical finding. It is not a magic-number
+   derivation, and the universal ceiling that earlier versions
+   claimed is withdrawn.
 
 2. **An own-collected pre-registered cross-architecture probing
    experiment.** Four open-weight transformers; pre-registration
@@ -729,15 +832,15 @@ Three items beyond per-domain restatement:
    falsified, and that we report falsifications honestly when
    they occur.
 
-3. **A forward-prediction handle.** The substrate-invariant
-   ceiling is the framework's hardest forward claim: any
-   newly-discovered coordination context with rich-state
-   coordinatees and open-interface coordination should saturate
-   in the same band. Frontier LLMs at 10M+ context windows; any
-   newly-deployed multi-agent platform with informal sub-agent
-   communication; a yet-to-be-identified biological hierarchy.
-   The framework's track record on these is the empirical case
-   for or against the substrate-invariance claim.
+3. **A forward-prediction handle.** The conjecture's forward claim
+   is comparability: contexts with comparable capacity,
+   coordination requirements and projection regime should saturate
+   in comparable bands, and changing interface formality should
+   move the band. Frontier LLMs at 10M+ context windows;
+   newly-deployed multi-agent platforms with informal or formal
+   sub-agent communication; controlled variation in a software
+   substrate. The framework's track record on these is the
+   empirical case for or against the conjecture.
 
 ### 5.2 What this paper does not claim
 
@@ -745,6 +848,9 @@ Three items beyond per-domain restatement:
   span-of-control, canonical microcircuit, MoE active experts —
   each remains established within its own domain literature. The
   framework recovers them in unified vocabulary.
+
+- **Not a universal ceiling.** Band location and width depend on
+  substrate, task and representation (Section 2.5).
 
 - **Not a derivation of within-band values.** The 4 vs. 7 vs.
   9 distinction is substrate-calibrated, not predicted.
@@ -795,10 +901,10 @@ are extrapolated rather than empirically calibrated.
 probing experiment of Section 4 produces one confirmed
 cross-architecture prediction, one substantive structural finding,
 and one scope-bounded falsification. The framework's broader
-forward content — substrate-invariant saturation at frontier
-context windows; newly-deployed multi-agent platforms at the
-predicted band; cross-substrate replications in biological or
-non-human systems — awaits future evaluation.
+forward content — comparable-band saturation at frontier
+context windows; newly-deployed multi-agent platforms moving with
+their interface formality; controlled variation of capacity, state
+and formality — awaits future evaluation.
 
 ### 5.4 Future work
 
@@ -808,7 +914,7 @@ widths) replicate 4/4 in the current four-model panel. The
 natural pre-registration target — *PR-peak normalized depth
 < 0.50 with peak PR ≥ 1.5× both early and late thirds* — should
 hold on five held-out frontier-class models if the
-projection-class transition is substrate-invariant at this scale.
+projection-class transition holds across architectures at this scale.
 
 **(F2) Encoder-decoder MT probing for per-direction asymmetry.**
 The current operationalization (hidden-state language-identity
@@ -832,23 +938,37 @@ higher k_max within the open-interface regime.
 **(F4) Forward predictions about next-generation LLM
 architectures.** As context windows expand to 10M+ tokens, the
 framework predicts role-based saturation should *not* track the
-linear-extrapolation K ≈ 333 a simple B/c form would give; the
-4–10 band should hold absent architectural changes to the
-projection class. Testable as new model generations release.
+linear-extrapolation K ≈ 333 a simple B/c form would give; a band
+comparable to today's 4–8 should hold absent changes to the
+projection regime. Testable as new model generations release.
+
+**(F5) Controlled variation of capacity, state and formality.**
+The conjecture is about how span responds when capacity,
+per-coordinatee state and interface formality change. A software
+substrate in which the three can be set independently — a
+multi-agent system with a configurable context budget, per-agent
+state, and typed versus conversational interfaces — allows each to
+be varied with the others held fixed and the sustainable span
+measured. This tests the constraint directly and does not depend
+on any particular band.
 
 ---
 
 ## 6. Conclusion
 
-A capacity-allocation bound k_max = B / [(1−φ)c + φσ] predicts a
-substrate-invariant ceiling k̄ ∈ [4, 10] for open-interface
-coordinators with rich-state coordinatees. The ceiling falls out
-of a K log₂(K) entropy argument combined with working-memory-class
-effective B. Eight substrates — human working memory at two
-binding strengths, span-of-control, multi-agent LLM orchestration,
-cortical microcircuit, decision-making groups, MoE active experts,
-surgical OR teams, Dunbar's intimate ring — all cluster in or
-adjacent to this band. An own-collected cross-architecture probing
+A capacity-allocation bound k_max = B / [(1−φ)c + φσ] states that
+sustainable coordination span is set by the capacity of the
+coordinating locus and the cost of maintaining its interfaces. The
+proposed cross-substrate invariant is that constraint and its
+response to interface formality. Where a system saturates depends
+on substrate, task and representation, and the universal ceiling at
+7 ± 2 that earlier versions claimed is withdrawn. Eight
+substrates — human working memory at two binding strengths,
+span-of-control, multi-agent LLM orchestration, cortical
+microcircuit, decision-making groups, MoE active experts, surgical
+OR teams, Dunbar's intimate ring — show an observed cluster in or
+adjacent to k ∈ [4, 10], for which a K log₂(K) argument offers a
+conditional explanation. An own-collected cross-architecture probing
 experiment
 across four open-weight LLMs confirms the framework's within-model
 prediction of a format-agnostic middle in 4/4 models, surfaces a
@@ -856,14 +976,13 @@ structural finding about hidden-state language preservation, and
 reports a scope-bounded falsification of a literature-anchored
 magnitude claim that sharpens what the framework commits to.
 
-The framework's value is the cross-substrate unification and the
-structural argument for the band, not novel empirics within any
-single domain. Specific within-band values (Cowan's 4, Miller's
-7, cortical 3–4) remain substrate-calibrated. The framework's
-forward content — substrate-invariant saturation at frontier
-context windows and in newly-discovered coordination contexts —
-will determine whether the unification has predictive value or
-only descriptive value.
+The framework's value is the shared constraint and the conditional
+argument for the band, not novel empirics within any single
+domain. Specific within-band values (Cowan's 4, Miller's 7,
+cortical 3–4) remain substrate-calibrated. The framework's forward
+content — comparable bands in comparable regimes, and movement of
+the band when interface formality changes — will determine whether
+the unification has predictive value or only descriptive value.
 
 ---
 

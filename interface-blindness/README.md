@@ -41,7 +41,7 @@ Headline results:
   I3's existence form intact. Retracts nothing.
 - **Proposition 5 (horizon count).** r ≤ ⌊log_w(1 + (w−1)B/c_min)⌋ − 1, with log_w(B/c_min) − 2 < r ≤ log_w(B/c_min);
   water-filling stated in standard form with the hop mapping marked as ours.
-- **Leakage ledger.** Hypotheses holding; parameter values; the ceiling (an
+- **Leakage ledger.** Hypotheses holding; parameter values; the open-interface band (an
   empirical ratio, outside the theorems); formalization cost; distortion axis;
   refinement loss; refinability; horizon count.
 - **Declared test (to be pre-registered).** A within-layer refinability

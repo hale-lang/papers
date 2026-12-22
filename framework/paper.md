@@ -26,9 +26,9 @@ distinguishing scaling regimes by where φ sits — mechanism-1
 (formal-interface composition, φ near 1), mechanism-3
 (open-interface coordination, φ near 0); (ii) a *projection-class
 taxonomy* (P_3-rich / P_3-chunked / P_3-recognition) sub-dividing
-mechanism-3 by per-coordinatee state dimensionality and giving
-substrate-invariant ceilings at 4–10, 10–30, and 100–500
-respectively; (iii) a *per-direction multi-channel generalization*
+mechanism-3 by per-coordinatee state dimensionality, with
+class-typical saturation bands observed near 4–10, 10–30, and
+100–500 respectively; (iii) a *per-direction multi-channel generalization*
 in which equation (1) sums over unidirectional channels rather than
 treating an interface as a single bidirectional object, licensing
 asymmetric per-direction formalization without a half-formalization
@@ -44,10 +44,11 @@ cross-mechanism table demonstrates the framework's reach across
 chemistry, biology, neural systems, cognition, software,
 distributed systems, multi-agent AI, organizational management,
 macro policy, and modern ML architectures. The framework's
-empirical core — a substrate-invariant ceiling at k̄ ≈ 7 ± 2 across
-working-memory-class coordinators with rich-state coordinatees,
-with own-collected cross-architecture probing evidence — is
-developed in a companion convergence paper.
+empirical core — an observed cluster of spans near 4–10 for
+open-interface coordinators with rich-state coordinatees, with
+own-collected cross-architecture probing evidence — is developed in
+a companion convergence paper, which treats the cluster as an
+empirical finding and no longer claims a universal ceiling.
 
 ---
 
@@ -74,7 +75,7 @@ The bound is parsimonious enough that a reader can be forgiven
 for skepticism about the breadth of its claims. This paper makes
 the framework's structure explicit: under what *mechanisms* does
 the bound hold; under what *projection-class* does it admit a
-substrate-invariant dimensionless ceiling; how does the bound
+class-typical saturation band; how does the bound
 *decompose per-direction* when interfaces really consist of two
 unidirectional channels with potentially different per-direction
 parameters; how does the bound at one *depth* couple to the bound
@@ -84,11 +85,14 @@ in design.
 
 ### 1.1 Why this paper exists alongside the convergence paper
 
-The convergence paper makes a narrow empirical claim: a
-substrate-invariant ceiling at k̄ ∈ [4, 10] for open-interface
-coordinators with rich-state coordinatees, supported by eight
-substrates with otherwise unrelated B-units and by an
-own-collected cross-architecture probing experiment. The
+The convergence paper makes a narrow claim: sustainable span is
+bounded by the coordinating locus's capacity and the cost of its
+interfaces, with saturation bands whose location depends on
+substrate, task and representation. It reports an observed cluster
+near k ∈ [4, 10] for open-interface coordinators with rich-state
+coordinatees, across eight substrates with otherwise unrelated
+B-units, and an own-collected cross-architecture probing
+experiment. The
 convergence paper is workshop-shaped: a single equation, a
 single conjecture, an own-collected pre-registered experiment, a
 falsification result reported honestly.
@@ -129,7 +133,7 @@ mechanisms. Section 4 derives the φ-bimodality theorem under a
 stylized step-function formalization cost. Section 5 develops
 the projection-class taxonomy with sub-classification by
 per-coordinatee state dimensionality and the structural argument
-for the rich-state ceiling. Section 6 develops the cross-depth
+for the rich-state band. Section 6 develops the cross-depth
 propagation form. Section 7 develops the architectural lever.
 Section 8 presents a 20-row cross-mechanism table. Section 9
 discusses limitations and future work.
@@ -598,11 +602,12 @@ The framework predicts this nesting structure as a consequence of
 c varying continuously across binding strengths within a single
 substrate.
 
-### 5.4 The structural argument for the P_3-rich ceiling
+### 5.4 The conditional argument for the P_3-rich band
 
 Section 2.4 of the convergence paper develops the K log₂(K)
-entropy argument for the P_3-rich ceiling k̄ ∈ [4, 10] in detail.
-We summarize the result here so this paper stands alone.
+entropy argument for a P_3-rich band near 4–10 in detail, with the
+representation assumption it needs. We summarize the result here
+so this paper stands alone.
 
 **Setup.** A coordinator at locus L manages K rich-state
 coordinatees through an open interface (φ ≈ 0). To operate on
@@ -629,14 +634,17 @@ per-coordinatee state cost), and solving K · log₂(K) ≤ B
 numerically: B = 10 bits → K_max = 4; B = 20 → K_max = 7;
 B = 30 → K_max = 9; B = 50 → K_max = 13. For working-memory-class
 effective B ≈ 15–25 bits, K_max lands in the 5–8 range (9 at
-B = 30), recovering the cross-substrate cluster at k ≈ 7 ± 2.
+B = 30), consistent with the observed cluster near 4–10.
 
-**What this establishes.** The K log₂(K) growth form is
-substrate-invariant for any coordinator distinguishing K
-rich-state items at the identity level; the 4–10 numerical band
-emerges from the form combined with any working-memory-class B;
-the substrate-invariance of k̄_mech-3 ≈ 7 ± 2 has a structural
-explanation.
+**What this establishes.** Equation (4) charges log₂(K) identity
+bits for each coordinatee, which assumes an addressed
+representation in which each held item carries its own identity
+tag. Under that representation the K log₂(K) growth form holds for
+any coordinator distinguishing K rich-state items, whatever the
+substrate, and a band near 4–10 follows from the form combined
+with a working-memory-class B. A positional representation removes
+the identity term, so the band's location depends on
+representation as well as on B.
 
 **What it does not establish.** The specific value ≈ 7 (vs ≈ 4 or
 ≈ 9) within the band remains empirically calibrated. The
@@ -675,7 +683,7 @@ cross-depth comparison is developed in Section 6.
 
 ## 6. Cross-depth coupling and the propagation form
 
-Section 5 derived the P_3-rich ceiling from K log₂(K) +
+Section 5 derived the P_3-rich band from K log₂(K) +
 K · h_task information bookkeeping at a single depth, with the
 per-coordinatee state cost h_task treated as a substrate-conditioned
 input. This treatment is sufficient for the bound itself but
@@ -761,9 +769,9 @@ Three regimes of h(d-1):
 
 - **P_3-rich** — h(d-1) is large (full operational state per
   coordinatee). Dominates log₂(k_max(d)). The bound reduces to
-  k_max(d) ≈ B(d) / h(d-1), with the substrate-invariant
-  k̄ ≈ 4–10 emerging when the B / h ratio is class-conditioned in
-  working-memory units (≈ 4–10).
+  k_max(d) ≈ B(d) / h(d-1), with k̄ ≈ 4–10 emerging when the
+  B / h ratio is class-conditioned in working-memory units
+  (≈ 4–10).
 - **P_3-chunked** — h(d-1) is intermediate (compressed header
   state). The same form k_max(d) ≈ B(d) / h(d-1) lands in the
   10–30 range when h(d-1) is ≈ 1–3 bits and B is
@@ -781,15 +789,15 @@ exposes upward* — full state, chunked summary, or recognition
 label. This is a depth-(d-1)-side design choice that propagates
 upward through equation (5).
 
-The substrate-invariance claim of Section 5 sharpens
-correspondingly: k̄ ≈ 4–10 holds across substrates not because B
-is invariant in absolute units but because the *ratio* B / h(d-1)
-is class-conditioned. A human manager's B (working-memory bits)
-and an LLM orchestrator's B (200K–1M tokens) differ by orders of
+The cross-substrate cluster of Section 5 is read correspondingly:
+k̄ ≈ 4–10 recurs across substrates not because B is invariant in
+absolute units but because the *ratio* B / h(d-1) is
+class-conditioned. A human manager's B (working-memory bits) and
+an LLM orchestrator's B (200K–1M tokens) differ by orders of
 magnitude in absolute terms, but their B / h(d-1) ratios are
 both ≈ 4–10 within P_3-rich because h(d-1) scales with B within
-the substrate. The substrate-invariance is a ratio claim, not an
-absolute one.
+the substrate. What is shared is a ratio within a projection
+class, not an absolute quantity and not a universal ceiling.
 
 ### 6.4 Multi-step propagation through the locus tower
 
@@ -1100,8 +1108,9 @@ within).** B is named-as-Miller for human contexts and is not
 derived from first principles; for LLM orchestration B is the
 orchestrator's context window, which is independently measurable.
 c is estimated from per-coordinatee state. The K log₂(K)
-derivation of Section 5.4 explains the substrate-invariant
-clustering at k ≈ 4–10 across rich-state contexts.
+derivation of Section 5.4 offers an explanation, under its
+representation assumption, for the clustering at k ≈ 4–10 across
+rich-state contexts.
 
 **Mixed and architecture-conditional rows (12, 15, 16, 19).**
 Row 12 (monetary policy regime) sits in the mixed region: a
@@ -1342,7 +1351,7 @@ The capacity-allocation bound k_max = B / [(1−φ)c + φσ]
 generalizes to a structured framework: a three-mechanism taxonomy
 distinguishing scaling regimes by where φ sits; a projection-class
 taxonomy sub-dividing mechanism-3 by per-coordinatee state
-dimensionality and giving substrate-invariant ceilings; a
+dimensionality, with class-typical saturation bands; a
 per-direction multi-channel generalization licensing asymmetric
 formalization without a half-formalization penalty; a cross-depth
 propagation form coupling the bound at one depth to the bound at
@@ -1353,10 +1362,12 @@ chemistry, biology, neural systems, cognition, software,
 distributed systems, multi-agent AI, organizational management,
 macro policy, and modern ML architectures.
 
-The framework's empirical core — a substrate-invariant ceiling at
-k̄ ≈ 7 ± 2 across working-memory-class coordinators with
-rich-state coordinatees, with own-collected cross-architecture
-probing evidence — is developed in a companion convergence paper.
+The framework's empirical core — an observed cluster of spans near
+4–10 for open-interface coordinators with rich-state coordinatees,
+with own-collected cross-architecture probing evidence — is
+developed in a companion convergence paper, which treats the
+cluster as an empirical finding and no longer claims a universal
+ceiling.
 This paper is for readers who want the unified structure.
 
 The contribution is unification + structural argument for the

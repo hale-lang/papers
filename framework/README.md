@@ -29,10 +29,12 @@ and modern ML architectures.
 
 ## Relationship to the convergence paper
 
-The convergence paper makes a narrow empirical claim
-(substrate-invariant ceiling k̄ ∈ [4, 10] for open-interface
-coordinators with rich-state coordinatees) supported by eight
-substrates and an own-collected probing experiment. This paper
+The convergence paper makes a narrow claim (span is bounded by
+capacity and interface cost, with saturation bands that depend on
+substrate, task and representation) and reports an observed
+cluster near k ∈ [4, 10] for open-interface coordinators with
+rich-state coordinatees across eight substrates, with an
+own-collected probing experiment. This paper
 develops the structural framework that organizes the convergence:
 the three-mechanism taxonomy, the projection-class extensions
 (P_3-chunked at 10–30, P_3-recognition at 100–500), the
@@ -51,3 +53,10 @@ are recognition-class throughout; band edges unified at 4–10 and
 rows; §8.2 reconciled with L4; gossip removed from the linear-scaling
 consensus lists; the cross-reference to the convergence paper's §2.4.
 The reference list now prints `references.bib` in full.
+
+## Revision note, 2026-12-22
+
+Follows the convergence paper's revision: "substrate-invariant
+ceilings" are now class-typical saturation bands, the K log₂(K)
+argument of §5.4 is stated with its representation assumption, and
+references to the companion paper's claim use its current form.

@@ -64,14 +64,16 @@ architecture, with everything classical cited as such. See
 
 ## convergence/
 
-*Capacity-Allocation Predicts a Coordination Ceiling at k ≈ 7 ± 2.*
-Workshop-shaped (~8 pp excluding
-references). Concentrated empirical core: a single equation
-k_max = B / [(1−φ)c + φσ], a structural argument for the
-substrate-invariant ceiling k̄ ∈ [4, 10] from K log₂(K) entropy
-combined with working-memory-class B, eight substrates clustering
-in the band, and an own-collected pre-registered cross-architecture
-probing experiment across four open-weight LLMs. The experiment
+*Capacity Allocation Predicts Coordination Regimes Across
+Substrates.* Workshop-shaped (~8 pp excluding references).
+Concentrated empirical core: a single equation
+k_max = B / [(1−φ)c + φσ], read as a constraint on sustainable span
+whose saturation bands depend on substrate, task and
+representation; an observed cluster of eight substrates near
+k ∈ [4, 10] with a conditional K log₂(K) argument for it (the
+universal 7 ± 2 ceiling of earlier versions is withdrawn); and an
+own-collected pre-registered cross-architecture probing experiment
+across four open-weight LLMs. The experiment
 returns a mixed verdict (one cross-architecture confirmation of
 the concept-probe middle peak in 4/4 models; a scope-bounded
 falsification of a literature-anchored magnitude band that
