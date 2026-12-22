@@ -2,7 +2,7 @@
 
 *The Interface Cannot See the Substrate: information-theoretic blindness and
 leakage in capacity-bounded recursive hypergraphs* — draft v0.2.1, November
-2026 (v0.1 same day; three review passes folded; withdrawn claims listed in paper §10; §8 rewritten after the v0.2.1 fold and a consistency pass applied in December 2026). **Not yet submitted anywhere; treat as a working draft. This note makes
+2026 (v0.1 same day; three review passes and a pre-publication read folded; the record and the withdrawn claims are in the paper's Appendix A; §8 rewritten after the v0.2.1 fold; revised December 2026). **Not yet submitted anywhere; treat as a working draft. This note makes
 no claim that the recursive hypergraph is or is not information theory; it
 claims only that two of its statements, the span bound and T3, admit
 exact information-theoretic readings under a stated mapping, and that under those
@@ -17,7 +17,8 @@ statements plus a leakage ledger.
 
 Headline results:
 
-- **Theorem 1 (achievability).** The span bound k_max = B/[(1−φ)c + φσ] is a
+- **Theorem 1 (achievability).** For memoryless sources, the span bound
+  k_max = B/[(1−φ)c + φσ] is a
   time-sharing achievability theorem of rate–distortion theory: c and σ are
   two points on one source's R(D) curve, φ a chord position, and the bound a
   *lower* bound on the rate–distortion-optimal span at interior φ. Classified
@@ -35,8 +36,9 @@ Headline results:
   finite-alphabet 0–1-distortion problem is refinable, so under that choice of
   distortion the condition cannot bind in the program's typed model; under
   other distortions it is a substrate-indexed leak. Conditional
-  statement about I1 ∧ (I3 read as RD optimality) ∧ zero loss; retracts
-  nothing.
+  statement about I1 ∧ (I3 read as per-depth RD optimality), which forces
+  zero refinement loss; positive loss relaxes that optimality and leaves
+  I3's existence form intact. Retracts nothing.
 - **Proposition 5 (horizon count).** r ≤ ⌊log_w(1 + (w−1)B/c_min)⌋ − 1, with log_w(B/c_min) − 2 < r ≤ log_w(B/c_min);
   water-filling stated in standard form with the hop mapping marked as ours.
 - **Leakage ledger.** Hypotheses holding; parameter values; the ceiling (an
@@ -51,6 +53,6 @@ Headline results:
   a cascade. Design draft (not locked) in the originating program at
   `papers/capacity_allocation/experiments/layer_refinability/PRE_REGISTRATION_DRAFT.md`.
 
-Files: `paper.md` (source; §10 lists what v0.1 withdrew), `references.bib`,
+Files: `paper.md` (source; Appendix A holds the review record and the withdrawn claims), `references.bib`,
 `RETRIEVAL.md` (what was read; FLAG rows are cited by name only), `build.sh` (pandoc + xelatex; untested on
 the authoring machine, which lacks both).

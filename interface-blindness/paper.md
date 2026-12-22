@@ -7,48 +7,46 @@ date: "Draft v0.2.1 — November 2026, revised December 2026"
 
 **Abstract.** A capacity-bounded recursive hypergraph is a tower of loci,
 each holding internal content under a finite capacity and exposing to its
-parent only an interface carried by the depth edge. The program that studies
-these objects states two invariants, I1 (the form is portable across
-substrates) and I2 (parameters are substrate-local), and a universality
-theorem T3 (cross-depth couplings factor through the exposed interface). This
-note reads three of its statements, and one of its structures, through
-information theory, under a stated mapping. (1) The program's span bound,
-k_max = B / [(1−φ)c + φσ], is a time-sharing achievability theorem of
-rate–distortion theory: c and σ are two points on one source's
-rate–distortion curve, φ a position on the chord between them, and the bound
-the span reachable by separate per-child coding over that two-point menu; it
-is a lower bound on the rate–distortion-optimal span at interior φ. (2) T3 is
-a Markov statement: the parent's information about the joint content of the
-children it reads is bounded by the entropy of their exposed interfaces, by
-the data-processing inequality. (3) And a readout computed through the form depends on the substrate only through the values of its parameters and through the hypotheses holding there: form invariance is a property of the form, and the substrate information in such a readout is in its arguments and in whether the substrate meets the hypotheses, which is I1 and I2 read literally.
-(4) A chain of depth edges describing one source is a cascade of
-descriptions, and Equitz and Cover proved that two stages can both be
-rate–distortion optimal if and only if their optimal test channels are
-Markov-compatible, with an explicit counterexample; so *if* the program's
-per-depth stability tuple is read as rate–distortion optimality (an added
-assumption; the program's own Corollary 3.4 already shows the unconditional
-form is not derivable) *and* zero refinement loss is demanded, the combination fails at operating points from which refinement is not achievable. Equitz and Cover also proved every finite-alphabet source with 0–1 distortion successively refinable, which covers one natural choice of distortion for the program's typed-alphabet model, so under that choice the condition cannot bind there; where it binds depends on the distortion in force; §8 declares a test of a within-layer analogue of this leak and defers the layer-stack measurement. The cascade form of the two-stage result is this note's transfer; the theorem is Equitz and Cover's. A fixed-cost horizon count
-closes the list, and a leakage ledger records where the interface does see
-the substrate. **This is a reading of the program's invariants, not a
-refutation; it retracts nothing. No claim about any substrate is made.**
-Everything classical is cited as such.
+parent only an interface carried by the depth edge. Under a stated mapping
+to rate–distortion theory, this note establishes four readings of the
+program that studies these objects. (1) Its span bound,
+k_max = B / [(1−φ)c + φσ], is a time-sharing achievability theorem: c and σ
+are two points on one source's rate–distortion curve, φ is a position on
+the chord between them, and the bound is the span reached by separate
+per-child coding over that two-point menu, a lower bound on the
+rate–distortion-optimal span at interior φ. (2) Its universality theorem
+T3, that cross-depth couplings factor through the exposed interface, is a
+Markov statement: by the data-processing inequality, the parent's
+information about the joint content of the children it reads is at most
+the entropy of their exposed interfaces. (3) A readout computed through the
+form depends on the substrate only through its parameter values and through
+whether the substrate meets the hypotheses, which is the program's
+invariants I1 (the form is portable across substrates) and I2 (parameters
+are substrate-local) read literally. (4) A chain of depth edges describing
+one source is a cascade of descriptions, and by Equitz and Cover's theorem
+two stages can both be rate–distortion optimal if and only if their optimal
+test channels are Markov-compatible. Reading the program's per-depth
+stability condition as rate–distortion optimality therefore fails at
+operating points from which refinement is not achievable; the condition's
+existence form is unaffected. Every finite-alphabet source under 0–1
+distortion is successively refinable, so under that distortion the
+condition cannot bind in the program's typed-alphabet model; under other
+distortions it can, and where it binds is a property of the substrate. A
+fixed-cost horizon count and a ledger of where the interface does see the
+substrate complete the note, and §8 declares a test of a within-layer
+analogue of the refinability condition. The results hold for memoryless
+sources in the asymptotic regime and depend on the mapping; the cascade
+result is the two-stage case. They are readings of the program's
+statements, not refutations of them, they make no claim about any
+particular substrate, and every theorem of information theory used is
+classical and cited.
 
-## 0. Status, what is ours, and what is not claimed
+## 0. What is ours, and what is not claimed
 
-Draft v0.2.1, not submitted. v0.1 (same day) was reviewed by two agents, a
-mathematics review returning 7 BLOCKER / 8 DENT / 11 NOTE and a methodology
-review returning 4 / 13 / 9; every item is folded here, a math re-check of v0.2 (1 / 9 / 13) is folded as v0.2.1, and the withdrawn claims are listed in §10. After that fold §8 was rewritten (the layer-stack test deferred, a within-layer analogue declared) and a consistency pass was applied in December 2026. Sibling in register to *The Tangent Space Cannot
-See the Discriminant* and *The Prime Torus Cannot See the Critical Line* in
-this repository: blindness statements, a leakage ledger, an explicit "no
-claim" clause.
-
-| result | status |
-|---|---|
-| Theorem 1 | mapping and derivation same-author; classified blind twice in the originating program (second read a confirmation after a math-review fold); math-reviewed there; N+1 on the *form* of the bound only |
-| Theorem 2 | N=1; unwinding of T3's definitions against the data-processing inequality; corrected after review (joint-content hypothesis) |
-| Theorem 3 | N=1; definitional, both directions proved |
-| Theorem 4 | N=1; transfer of Equitz–Cover's two-stage theorem to a two-edge cascade (reduction sketched and cited, not re-proved); multi-stage case stated, not proved |
-| Proposition 5 | N=1; a counting bound; the water-filling statement is standard, the hop-to-component mapping is ours |
+Draft v0.2.1, not submitted; the review and revision record is Appendix A.
+Sibling in register to *The Tangent Space Cannot See the Discriminant* and
+*The Prime Torus Cannot See the Critical Line* in this repository: blindness
+statements, a leakage ledger, an explicit "no claim" clause.
 
 Ours: the mapping of §1 (from the originating program), the reading of T3 as
 a Markov statement, the form/parameter restatement of Theorem 3, the cascade
@@ -109,32 +107,46 @@ designer's tolerance; n and D₀ are the analyst's symbolization and resolution,
 
 ## 2. Theorem 1 — the span bound is time-sharing achievability
 
-**Hypotheses** (the derivation's list, verbatim in substance): memoryless or
-stationary ergodic sources; per-letter additive distortion with an average
-criterion; bounded distortion or the Gaussian case; asymptotic blocklength,
-so every rate is R + ε and B scales with n; exchangeable children (same R(·),
-D₀, D_f, n); separate coding per child with no cross-child correlation
-exploited and no decoder side information; integer span k = ⌊B/r⌋; a
-tolerance D_i ≥ d(φ) so that the achieved span counts as stable.
+**Hypotheses** (the derivation's list, restricted here to memoryless
+sources): memoryless sources, as in §1; per-letter additive distortion with
+an average criterion; bounded distortion or the Gaussian case; asymptotic
+blocklength, so every rate is R + ε and the budget scales as B = nb;
+exchangeable children (same R(·), D₀, D_f, n); separate coding per child
+with no cross-child correlation exploited and no decoder side information; a
+tolerance D_i ≥ d(φ) so that the achieved span counts as stable. The
+originating derivation also admits stationary ergodic sources. Those need
+the block rate–distortion function in place of the single-letter R(D) of §1
+and are not treated in this draft.
 
 **Theorem 1.** Under these hypotheses the span
 
 $$ k(\varphi) \;=\; \frac{B}{(1-\varphi)\,n R(D_0) + \varphi\, n R(D_f)} $$
 
-is achievable for every φ ∈ [0,1], with achieved distortion
-d(φ) = (1−φ)D₀ + φD_f. Equation (1) is therefore an achievability theorem of
-rate–distortion theory, with limits k(0) = B/nR(D₀) and k(1) = B/nR(D_f).
+is achievable for every φ ∈ [0,1] in the asymptotic sense: every integer
+k < k(φ) is sustained for all sufficiently large n, at distortion
+approaching d(φ) = (1−φ)D₀ + φD_f. Equation (1) is therefore an
+achievability theorem of rate–distortion theory, with limits
+k(0) = B/nR(D₀) and k(1) = B/nR(D_f).
 
 *Proof.* Time-sharing: rate and distortion are both linear in the fraction φ
 of the block coded at the second operating point; rational φ, then closure
-[@coverthomas2006]. ∎
+[@coverthomas2006]. An integer k < k(φ) leaves slack in the budget for the
+code's excess rate at large n. ∎
+
+**Asymptotic span and integer span.** k(φ) is a continuous quantity, a ratio
+of rates, and is reached only in the limit. Under a hard budget at a fixed
+finite blocklength the attainable span is the integer
+⌊B / (n(r(φ) + ε_n))⌋, which is at most ⌊k(φ)⌋, where
+r(φ) = (1−φ)R(D₀) + φR(D_f) and ε_n > 0 is the excess rate of the code at
+that blocklength.
 
 **Not tight.** By convexity R(d(φ)) ≤ (1−φ)R(D₀) + φR(D_f), strictly where R
 is not affine on [D₀, D_f]; a locus using the curve point at d(φ) achieves
 k_curve = B/nR(d(φ)) ≥ k(φ). Equation (1) is a lower bound on the
 rate–distortion-optimal span at interior φ, with equality at the endpoints.
-Gaussian illustration with n = 1 and B = 100 bits per symbol, D₀ = 0.01,
-D_f = 0.25, unit variance: k(½) = 46.3 against k_curve = 68.0.
+Both spans are asymptotic in the sense above. Gaussian illustration at
+B/n = 100 bits per symbol, D₀ = 0.01, D_f = 0.25, unit variance:
+k(½) = 46.3 against k_curve = 68.0, that is, integer spans of 46 and 67.
 
 **What φ is not.** It is not the weight β of a β-weighted rate–distortion
 objective of the kind the variational-autoencoder literature uses
@@ -146,12 +158,9 @@ evidence lower bound [@chen2026, §3.2] is real at the level of "rate paid per
 child" and no deeper: the ELBO is the k = 1 soft-budget case, (1) the
 sum-rate allocation case.
 
-**Record.** The question, classes and protocol were pre-registered in the
-originating program; the derivation was written after the lock and
-math-reviewed; two fresh readers classified it blind as "SHAPE / core-exact"
-(the bound and its limits are theorems under the mapping; the program's
-bimodality result is not; the residual lists are non-empty both ways). The
-residuals are ledger rows 4 and 5.
+**Residuals.** The derivation leaves a residual list in each direction;
+they are ledger rows 4 and 5. Its pre-registration and classification record
+is in Appendix A.
 
 ## 3. Theorem 2 — T3 is a Markov statement
 
@@ -159,7 +168,7 @@ Let X be the **joint** internal content of all the children a parent reads,
 and E(X) the tuple of their exposed interfaces, deterministic and finite-valued. (The joint
 variable is needed: with correlated siblings and a per-child E, a parent
 statistic built from two interfaces can carry more than one child's
-interface entropy about that child; taking X joint, or assuming the exogenous streams independent across loci as the program's §2.2 theorem model does [@rook2026ahgr] (its §6 computational model correlates siblings), removes this.)
+interface entropy about that child; taking X joint, or assuming the exogenous streams independent across loci as the program's §2.2 theorem model does [@rook2026ahgr] (that draft's own §6 computational model correlates siblings), removes this.)
 
 **Theorem 2.** T3(a) (g factors through E) and T3(b) (g is invariant under every per-child internal automorphism) are equivalent with no further assumption: the orbits of the per-child automorphisms on ∏ P(Σ_i) are exactly the fibers of the tuple E, so both imply H(g(X) | E(X)) = 0. The exposed-interface assumption and E-closure are what make (a) hold for *every* coupling the parent can form.
 Hence X → E(X) → g(X) is a Markov chain, and by the data-processing
@@ -239,9 +248,19 @@ not Markov-compatible [@equitzcover1991, §IV]. Their Theorem 3 characterizes th
 asserts existence of a per-depth stable set, and its unconditional form is
 already shown not derivable [@rook2026ahgr, Cor. 3.4]. Read I3's stability
 tuple as rate–distortion optimality of that depth's interface, an *added
-assumption*. Then: I1 together with that reading and with a demand for zero refinement loss fails at operating points from which refinement is not achievable. With nonzero loss permitted, I1 and the reading are compatible, and on this reading the loss contributes n·L per edge, summed over the Δd edges, to the residual term of the program's cross-depth cost, "log₂(\@spanMax(d)) + h_task(d−1) + residual_structural(Δd)" [@rook2026acframework];
-the originating derivation record typed that residual as "not RD content" and
-this reading extends, not replaces, that typing. Nothing here retracts a
+assumption*. Then I1 together with that reading fails at operating points
+from which refinement is not achievable, because both edges are optimal
+exactly when the refinement loss is zero. With nonzero refinement loss
+permitted, the cascade remains feasible at the cost of relaxing per-depth
+rate–distortion optimality. The original existence reading of I3 remains
+compatible with this outcome. As a proposed interpretation, a loss of n·L
+per edge, summed over the Δd edges, would then sit in the residual term of
+the program's cross-depth cost,
+"log₂(\@spanMax(d)) + h_task(d−1) + residual_structural(Δd)"
+[@rook2026acframework]. Additivity across more than two stages is not
+established here and needs a joint multistage argument [@rimoldi1994]. The
+originating derivation record typed that residual as "not RD content", and
+this interpretation extends, not replaces, that typing. Nothing here retracts a
 statement of the formal working draft [@rook2026ahgr] or the framework paper.
 
 ## 6. Proposition 5 — the horizon count
@@ -285,7 +304,7 @@ Each row is a quantity whose substrate dependence does not sit in the form.
 | the open-interface ceiling k̄ ≈ 7 ± 2 | reported empirically [@rook2026convergence]; = B/nR(D₀) under Theorem 1's mapping | a ratio of substrate-local quantities whose cross-substrate constancy is an empirical report; the framework paper calls it "a calibration, not a derivation" [@rook2026framework]; the originating derivation placed it outside the mapping; no theorem here implies or denies it |
 | the formalization implementation cost | the program's bimodality argument | no rate–distortion counterpart (Theorem 1's residual) |
 | the distortion axis D, λ, d(·,·) | absent from the program's tuple | rate–distortion content the program is silent about (Theorem 1's residual, other direction) |
-| the refinement loss L_d | one contribution to the residual term, on this reading | zero iff the pair at that depth is successively refinable |
+| the refinement loss L_d | one contribution to the residual term, as a proposed interpretation (§5) | zero iff the pair at that depth is successively refinable |
 | refinability | a property of source, distortion measure and operating point; d is set by whoever types the substrate | 0–1 distortion on a finite alphabet: refinable at every operating point (one natural choice for the program's typed model); configuration- or count-level distortions: not covered; non-0–1 distortions on ordered alphabets: can fail; the declared test (§8) measures a within-layer analogue, the stack measurement deferred |
 | the horizon count r | Proposition 5 | a readout of budget and branching |
 
@@ -311,7 +330,43 @@ evidence lives, in their parameter values and in their hypotheses holding.
 No bearing on any dimensionful anchor elsewhere in the program; under ledger
 row 2 a parameter-value readout is exactly where evidence sits.
 
-## 10. Withdrawn from v0.1 after review
+## References
+
+::: {#refs}
+:::
+
+## Appendix A. Methodological record
+
+**Review and revision history.** v0.1 (November 2026) was reviewed by two
+agents the same day, a mathematics review returning 7 BLOCKER / 8 DENT /
+11 NOTE and a methodology review returning 4 / 13 / 9; every item is folded
+in v0.2. A math re-check of v0.2 (1 / 9 / 13) is folded as v0.2.1. After
+that fold §8 was rewritten (the layer-stack test deferred, a within-layer
+analogue declared). In December 2026 a consistency pass was applied and a
+pre-publication read was folded: Theorem 1 was restricted to memoryless
+sources and its asymptotic span distinguished from the integer span; the
+loss branch of §5 was corrected; the per-edge loss accounting was marked as
+a proposed interpretation; and the abstract was rewritten, with this record
+moved out of the front matter.
+
+**Status of each result.**
+
+| result | status |
+|---|---|
+| Theorem 1 | mapping and derivation same-author; classified blind twice in the originating program (second read a confirmation after a math-review fold); math-reviewed there; N+1 on the *form* of the bound only |
+| Theorem 2 | N=1; unwinding of T3's definitions against the data-processing inequality; corrected after review (joint-content hypothesis) |
+| Theorem 3 | N=1; definitional, both directions proved |
+| Theorem 4 | N=1; transfer of Equitz–Cover's two-stage theorem to a two-edge cascade (reduction sketched and cited, not re-proved); multi-stage case stated, not proved |
+| Proposition 5 | N=1; a counting bound; the water-filling statement is standard, the hop-to-component mapping is ours |
+
+**Theorem 1's record.** The question, classes and protocol were
+pre-registered in the originating program; the derivation was written after
+the lock and math-reviewed; two fresh readers classified it blind as
+"SHAPE / core-exact" (the bound and its limits are theorems under the
+mapping; the program's bimodality result is not; the residual lists are
+non-empty both ways).
+
+**Withdrawn after review.**
 
 - "Universality is blindness" as the claim that any interface-computable
   readout is substrate-free: false for B/nR(D₀); replaced by the
@@ -331,5 +386,10 @@ row 2 a parameter-value readout is exactly where evidence sits.
 - "Would have recovered it at any five substrates" and "their evidential
   content is in the parameter values, not in the recovery": overclaims about
   substrates; replaced by §4's statement.
-
-## References
+- (December 2026) "With nonzero loss permitted, I1 and the reading are
+  compatible": contradictory, since positive refinement loss means a stage
+  is not rate–distortion optimal; it is the existence form of I3 that
+  remains compatible. Replaced in §5.
+- (December 2026) Theorem 1 for stationary ergodic sources: the
+  single-letter R(D) of §1 does not cover them; restricted to memoryless
+  sources in §2.
