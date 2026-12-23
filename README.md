@@ -1,8 +1,9 @@
 # Papers
 
 Two papers on capacity-allocation bounds in coordinated systems, two
-standalone mathematics papers, and one information-theoretic note on the
-hypergraph form the first two rest on.
+standalone mathematics papers, one information-theoretic note on the
+hypergraph form the first two rest on, and one compiler and
+verification paper applying that model to Hale and Lean 4.
 
 **Author.** Riley Rook <rileyrook@gmail.com>
 
@@ -119,25 +120,54 @@ ledger lists where the interface does see the substrate; a within-layer
 refinability test is declared for pre-registration, the layer-stack
 version deferred. See `interface-blindness/README.md`.
 
+## multiperspective-stability/
+
+*Compilers as Multiperspective Stability: A unified application model
+for systems programming, automatic verification, and knowledge-guided
+optimization* (draft v0.9, December 2026, not submitted). Applies the
+capacity-allocation and interface-blindness model to the Hale systems
+compiler (pinned at tag `v0.56.0` `e1a9392a40` and verification mainline
+`cfa17bcf7b`) and Lean 4 (`v4.36.0`). Separates simultaneous attachment
+span from cumulative lifetime setup amortization and interface entropy
+from internal computational cost; shows how vertical single-owner state
+(*every state has one owner*) removes author-facing heap-aliasing
+obligations while leaving physical byte-disjointness and frame checks to
+the compiler and artifact verifier; follows one arbitrary-key retry
+worker (`session_keys.hl`) from source through its emitted model theorem
+(`records_2.keys`), open native/Wasm target matrix, narrower
+three-target fixed-key comparison (`session.hl`), restart refutation
+(`counterexample_2`), and three-step `hale ingest-lean` dependency audit
+and `leanchecker` / `lean4lean` term replay; reports dated interactive
+Depot edit-cycle latencies alongside pinned Run A (`e0e8ad87ba`) and Run
+B (`c882cf4bb1`) verification sweeps with an exact ordinal-to-record
+reconciliation; and proposes a weight-free three-view Move snapshot in
+the optimizer separating ex-ante discovery from ex-post sunk-discovery
+retention under five ordered falsification gates. See
+`multiperspective-stability/README.md`.
+
 ## Reading order
 
 For the capacity-allocation pair: the convergence paper stands
 alone and is the recommended entry point. The framework paper
 assumes the empirical convergence is real and develops the
-structural framework that organizes it. Each paper cross-references
-the other where appropriate but does not require it.
+structural framework that organizes it. For the systems and
+verification application, `multiperspective-stability/` draws on the
+capacity-allocation pair and `interface-blindness/` while standing
+alone. Each paper cross-references the others where appropriate without
+requiring them.
 
 ## Building PDFs
 
 All papers are authored in Markdown. To build PDFs:
 
 ```
-./build.sh                       # builds all five papers
+./build.sh                       # builds all six papers
 ./convergence/build.sh           # builds one paper; likewise for
 ./framework/build.sh             # each of the others
 ./residue-ledger/build.sh
 ./prime-torus/build.sh
 ./interface-blindness/build.sh
+./multiperspective-stability/build.sh
 ```
 
 Requires `pandoc` and a LaTeX engine that handles Unicode well
@@ -169,6 +199,7 @@ These papers are released under the Apache License 2.0; see
 - `residue-ledger/`: draft v0.16, August 2026.
 - `prime-torus/`: draft v0.3, August 2026.
 - `interface-blindness/`: draft v0.2.1, November 2026.
+- `multiperspective-stability/`: draft v0.9, December 2026.
 
 All five were revised in a consistency pass on 2026-12-21 without a
 version change; each paper's README records what changed.
