@@ -86,7 +86,9 @@ is invariant under internal automorphisms.
 
 The span bound, from the framework paper [@rook2026framework]:
 
-$$ k_{\max} \;=\; \frac{B}{(1-\varphi)\,c + \varphi\,\sigma}, \tag{1} $$
+$$
+k_{\max} = \frac{B}{(1-\varphi)c + \varphi\sigma}, \qquad \text{(1)}
+$$
 
 B the locus capacity, c the full per-child cost, σ the summary cost under a
 formal interface, φ ∈ [0,1] the interface formality.
@@ -120,7 +122,9 @@ and are not treated in this draft.
 
 **Theorem 1.** Under these hypotheses the span
 
-$$ k(\varphi) \;=\; \frac{B}{(1-\varphi)\,n R(D_0) + \varphi\, n R(D_f)} $$
+$$
+k(\varphi) = \frac{B}{(1-\varphi) n R(D_0) + \varphi n R(D_f)}
+$$
 
 is achievable for every φ ∈ [0,1] in the asymptotic sense: every integer
 k < k(φ) is sustained for all sufficiently large n, at distortion
@@ -174,7 +178,9 @@ interface entropy about that child; taking X joint, or assuming the exogenous st
 Hence X → E(X) → g(X) is a Markov chain, and by the data-processing
 inequality
 
-$$ I(X; g(X)) \;\le\; I(X; E(X)) \;=\; H(E(X)). $$
+$$
+I(X; g(X)) \le I(X; E(X)) = H(E(X)).
+$$
 
 More generally, for any Y jointly distributed with X (a task target, say; for a statistic computed at the parent the equality is automatic), I(E(X); Y) ≤ I(X; Y) with equality if and only if X → E(X) → Y, i.e. iff E(X) is sufficient for Y. T3(c), that a coupling depending on
 unexposed content is a modeling error, is the program's typing rule I4 and
@@ -270,8 +276,9 @@ including itself at hop 0, each costing at least c_min to represent.
 
 **Proposition 5.** Let w be a whole number ≥ 2. The deepest hop fully representable is at most
 
-$$ r \;=\; \big\lfloor \log_w\!\big(1 + (w-1)\,B/c_{\min}\big) \big\rfloor - 1
-\, $$
+$$
+r = \big\lfloor \log_w\big(1 + (w-1) B/c_{\min}\big) \big\rfloor - 1
+$$
 
 with equality when every node costs exactly c_min, and log_w(B/c_min) − 2 < r ≤ log_w(B/c_min); the additive gap does not shrink with B (for w = 10 and B/c_min = 100, r = 1 against 2.0).
 
