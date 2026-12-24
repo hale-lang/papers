@@ -7,28 +7,26 @@ date: "Draft v0.9 — December 23, 2026"
 
 **Abstract.** Conventional toolchains distribute one software system across
 unlinked source files, wire schemas, deployment manifests, and external proof
-scripts. Changes that are locally valid in one artifact silently break
-assumptions in another, a failure mode we call *perspective drift*. This paper
-presents **Hale** (tagged release `v0.56.0`, commit `e1a9392a40`; verification
-mainline `cfa17bcf7b`), a systems language and compiler that elaborates a small
-surface syntax into one typed recursive hypergraph (`ApplicationModel`) driving
-native and WebAssembly code generation, arena lifecycles, protocol contracts,
-deterministic replay, and standalone **Lean 4** proof packages. Under the rule
-*every state has one owner*, vertical locus ownership removes author-facing
-heap-aliasing obligations, gives $O(1)$ arena dissolution without a garbage
-collector or borrow checker, and lowers formalization setup cost from
-architectural laws down to per-artifact translation validation on supported
-x86-64 ELF, ARM64 Mach-O, and Wasm32 entries. Across 35 recorded Depot sessions,
-75 of 100 edit cycles passed their first qualifying Hale check (22 of 28 in the
-later observational cohort). Standalone median latency was `211 ms` for
-`hale check` (`n = 37`) and `419 ms` for internal `hale verify` (`n = 40`);
-together, Hale's compiler, verification, test, build, and documentation tools
-accounted for `2.56%` of recorded wall time, while multi-second Lean package
-builds and dual-kernel (`leanchecker`, `lean4lean`) proof replays sign off
-generated certificates offline. Finally, we propose placing **a small math model
-in the optimizer**—a weight-free snapshot of verified transformation moves
-queried across three views by sparse Boolean joins—and report preliminary trials
-alongside five ordered falsification gates.
+scripts. Locally valid edits in one artifact silently break assumptions in
+another, a failure mode we call *perspective drift*. We study perspective drift
+through three linked questions: when formalizing an interface repays its setup
+cost for a capacity-bounded coordinator; whether one compiler can hold systems
+execution, architectural topology, and machine-code proofs in checked agreement
+across an application; and whether verified mathematical transformations can be
+retained offline to discover faster implementations soundly. We present
+**Hale**, a systems language and compiler that elaborates a small surface syntax
+into one typed recursive hypergraph (`ApplicationModel`) driving native and
+WebAssembly code generation, deterministic replay, and standalone **Lean 4**
+proof packages. Under the rule *every state has one owner*, vertical locus
+ownership removes author-facing heap-aliasing obligations, yields $O(1)$ arena
+dissolution without a garbage collector or borrow checker, and pairs sub-second
+internal architectural checks during interactive development with offline
+dual-kernel (`leanchecker`, `lean4lean`) signoff of generated model theorems and
+supported ELF, Mach-O, and WebAssembly entry proofs. Finally, we formulate an
+economic retention law, a three-view candidate-retrieval model, and five ordered
+falsification gates for **a small math model in the optimizer**: an offline
+library of verified transformation moves queried under a strict work cap and
+accepted only by independent kernel replay.
 
 ---
 
@@ -47,35 +45,36 @@ prior to tagging `v0.57.0`.
   verification sweeps **Run A** (`e0e8ad87ba`, 2026-12-21) and **Run B**
   (`c882cf4bb1`, 2026-12-21) in §5.2, and `depot` telemetry commit `af524fa`
   (2026-12-18) in §5.1.
-- **§6 (proposal and micro-trials):** specifies a proposed optimizer
-  architecture and small-scale retrieval and scheduling trials not deployed in
-  the compiler.
+- **§6 (proposal and micro-trials):** specifies a proposed Move engine,
+  retention criterion, and budgeted micro-trials not deployed in the compiler.
 
 **Ours:** the `%DESIGN v1` `ApplicationModel` and Hale compiler; the
 compiler-level reading of the formalization threshold and per-channel asymmetry
 (§2); the integration of single-owner systems semantics, zero-script Lean 4
 model proofs, per-entry native/Wasm32 translation validation, and
-dependency-graph proof ingestion (§3, §4); and the proposed three-view move
-library and ex-post retention criterion (§6).
+dependency-graph proof ingestion (§3, §4); and the proposed verified Move
+engine, three-view `(V, C, D)` retrieval model, and congestion-priced retention
+law (§6).
 
 **Not ours:** classical theorems of rate–distortion theory, data processing, and
 successive refinement (§2); region memory, actor supervision, deterministic
 replay, translation validation, equality saturation, superoptimization, library
-learning, and sparse semiring rule joins (§7).
+learning, and sparse matrix rule joins (§7).
 
 **Provenance (2026-12-23):** the multiperspective stability framing, the
-move-retention equations charging unrelated-lookup tax, the three-view `(V, C,
-D)` discrepancy readout, the `256`- versus `2,048`-unit budget trials, and the
-donor-removal ablation gates in §6 were developed from internal Hale compiler
-experiments before the December 23, 2026 literature audit in §7. Publication
-priority belongs unconditionally to earlier authors where mechanisms overlap.
+three-view Move engine, the move-retention equations charging unrelated-lookup
+tax, the `256`- versus `2,048`-unit budget trials, and the donor-removal
+ablation gates in §6 were developed from internal Hale compiler experiments
+before the December 23, 2026 literature audit in §7. Publication priority
+belongs unconditionally to earlier authors where mechanisms overlap.
 
 **Not claimed:** that Hale is feature-stable (it is pre-`1.0`); that general
 program equivalence or unrestricted optimization is decidable; that `hale`
 itself is a verified compiler (Lean trusts Hale's front-end projection, and
 linked proofs cover selected entries rather than whole programs; §4.4); that
 Lean compilation and kernel replay run in sub-second interactive time (§5.1); or
-that §6.4 justifies a GPU-backed tensor engine today.
+that §6.4 justifies GPU-resident retrieval before sparse CPU baselines and
+donor-removal ablations pass.
 
 ---
 
@@ -130,8 +129,8 @@ concurrency, and proof projections follow vertical ownership rather than aliased
 shared state (§3). At the verification boundary, Hale pairs sub-second internal
 model checks during editing with deterministic emission of standalone Lean 4
 model and per-entry machine proofs checked offline by independent kernels (§4,
-§5). At the optimization frontier, the same typed boundary defines a weight-free
-library of verified transformation moves inside the compiler (§6).
+§5). At the optimization frontier, the same typed boundary defines an offline
+library of verified transformation moves queried across three sparse views (§6).
 
 ---
 
@@ -146,7 +145,7 @@ or conjectural hypotheses, drawing on three companion drafts
 
 Every Hale build elaborates source into one relational `ApplicationModel`
 (`%DESIGN v1`, invariant `I7`). Four projections are implemented on
-`cfa17bcf7b`; two belong to the §6 optimizer proposal:
+`cfa17bcf7b`; two belong to the §6 proposal:
 
 | Representation | Preserved structure | Status & role |
 |---|---|---|
@@ -154,8 +153,8 @@ Every Hale build elaborates source into one relational `ApplicationModel`
 | **2. Typed program graph** | Binders, word width/signedness/overflow, units, vertical ownership, effect frontiers, message histories, ingested Lean DAGs | Boundary where Hale code and Lean 4 statements meet (*Implemented*) |
 | **3. Checked evidence** | Fixed-point invariants, scoped substitutions, premise witnesses, audit and replay records | Certifies or refutes architectural, state, and functional claims (*Implemented*) |
 | **4. Target correspondence** | Lowering choices, allocator contracts, linked ELF / Mach-O / Wasm32 bytes, ABI, API contracts | Connects model theorems to supported compiled entries (*Implemented; §4, §5.2*) |
-| **5. Move interface** | Exposed inputs, ordered premise slots, side conditions, yielded relation, derivation DAG, costs | Reusable unit of proof or program rewrite (*Proposed; §6*) |
-| **6. Multi-view projections** | Sparse descriptors over *Structure*, *Semantics*, and *Applicability* | Bulk candidate retrieval and worklist scheduling (*Proposed; §6*) |
+| **5. Move interface** | Exposed inputs, ordered premise slots, E-closed side conditions, yielded relation, derivation DAG, cost records | Reusable unit of verified proof or program rewrite (*Proposed; §6.1*) |
+| **6. Multi-view projections** | *Structure* (heads, variable repetition), *Semantics* (symbols, widths, units), *Applicability* (premise & producer slots) | Candidate retrieval and discrepancy readout (*Proposed; §6.2*) |
 
 ### 2.2 Simultaneous capacity span versus lifetime formalization amortization
 
@@ -174,7 +173,9 @@ $w(\varphi) = (1-\varphi)c + \varphi\sigma > 0$. Under additive per-child load
 span bound $k_{\max}(\varphi)$ and greatest whole attachment count
 $m_{\max}(\varphi)$ satisfy
 
-$$k_{\max}(\varphi) \;=\; \frac{B}{(1-\varphi)\,c + \varphi\,\sigma}, \qquad m_{\max}(\varphi) \;=\; \big\lfloor k_{\max}(\varphi) \big\rfloor. \tag{1}$$
+$$
+k_{\max}(\varphi) = \frac{B}{(1-\varphi)c + \varphi\sigma}, \qquad m_{\max}(\varphi) = \big\lfloor k_{\max}(\varphi) \big\rfloor. \qquad \text{(1)}
+$$
 
 `HaleCore.Budget.limit_iff` and `sharp` (`Language/Budget.lean`, `#2568`) prove
 in exact rational arithmetic over $B, c, \sigma \ge 0$, $\varphi \in [0, 1]$,
@@ -187,41 +188,47 @@ per-letter distortion $d$ with Shannon rate–distortion curve
 $R(D) = \min I(X; \hat{X})$ [@shannon1959; @coverthomas2006]. With $c = nR(D_0)$
 at native resolution $D_0$ and $\sigma = nR(D_f)$ at summary tolerance
 $D_f > D_0$, $k_{\max}(\varphi)$ in (1) is an exact time-sharing achievability
-bound over $\{D_0, D_f\}$ [@rook2026blindness, Theorem 1]. By convexity of
-$R(D)$, $k_{\max}(\varphi)$ lower-bounds $B / nR((1-\varphi)D_0 + \varphi D_f)$
-on $\varphi \in (0, 1)$ and equals it at $\varphi \in \{0, 1\}$.
+bound over $\lbrace D_0, D_f \rbrace$ [@rook2026blindness, Theorem 1]. By
+convexity of $R(D)$, $k_{\max}(\varphi)$ lower-bounds
+$B / nR((1-\varphi)D_0 + \varphi D_f)$ on $\varphi \in (0, 1)$ and equals it at
+$\varphi \in \lbrace 0, 1 \rbrace$.
 
 **Lifetime setup amortization ($\varphi$-bimodality).** Now track one interface
 across $N \ge 0$ cumulative uses (edits, calls, or proof applications). Let
 $c, \sigma \ge 0$ measure per-use coordination work (work units/use). Let
 $\iota_{\text{raw}} > 0$ measure one-time setup effort (schema, glue, or proof
 construction) required whenever $\varphi > 0$, converted to per-use work units
-by an explicit exchange rate $\lambda > 0$ via $\iota = \lambda\,\iota_{\text{raw}} > 0$.
-Under fixed setup cost and linear per-use accumulation (`A4`), total horizon
-work is
+by an explicit exchange rate $\lambda > 0$ via
+$\iota = \lambda \iota_{\text{raw}} > 0$. Under fixed setup cost and linear
+per-use accumulation (`A4`), total horizon work is
 
-$$R(\varphi; N) \;=\; N\big[(1-\varphi)c + \varphi\sigma\big] + \iota\,\mathbf{1}[\varphi > 0] \;=\; Nc - N\varphi(c-\sigma) + \iota\,\mathbf{1}[\varphi > 0]. \tag{2}$$
+$$
+R(\varphi; N) = N\big[(1-\varphi)c + \varphi\sigma\big] + \iota \mathbf{1}[\varphi > 0] = Nc - N\varphi(c-\sigma) + \iota \mathbf{1}[\varphi > 0]. \qquad \text{(2)}
+$$
 
 Minimizing $R(\varphi; N)$ over $\varphi \in [0, 1]$ for $\iota > 0$ splits into
-two cases:
+two cases.
 
-- **No per-use savings ($c \le \sigma$):** $-N\varphi(c-\sigma) \ge 0$ while
-  $\iota > 0$, so $\varphi^* = 0$ is uniquely optimal for all $N \ge 0$; no
-  finite threshold exists.
-- **Positive per-use savings ($c > \sigma$):** Every interior $\varphi \in (0, 1)$
-  is strictly dominated, paying full setup $\iota$ for fraction $\varphi$ of the
-  savings [@rook2026framework, §4]. Only $\varphi \in \{0, 1\}$ can be optimal,
-  separated by
+**Case 1 — No per-use savings ($c \le \sigma$).** Here $-N\varphi(c-\sigma) \ge 0$
+while $\iota > 0$, so $\varphi^* = 0$ is uniquely optimal for all $N \ge 0$; no
+finite threshold exists.
 
-$$N^* \;=\; \frac{\iota}{c - \sigma} \qquad (c > \sigma,\; \iota > 0). \tag{3}$$
+**Case 2 — Positive per-use savings ($c > \sigma$).** Every interior
+$\varphi \in (0, 1)$ is strictly dominated, paying full setup $\iota$ for
+fraction $\varphi$ of the savings [@rook2026framework, §4]. Only
+$\varphi \in \lbrace 0, 1 \rbrace$ can be optimal, separated by
 
-  Here $\varphi^* = 0$ for $N < N^*$; $\varphi = 0$ and $\varphi = 1$ tie at
-  $N = N^*$ ($R(0; N^*) = R(1; N^*) = N^* c$); and $\varphi^* = 1$ for $N > N^*$,
-  i.e., integer uses $N \ge \lfloor N^* \rfloor + 1$.
+$$
+N^* = \frac{\iota}{c - \sigma} \qquad (c > \sigma, \quad \iota > 0). \qquad \text{(3)}
+$$
+
+Here $\varphi^* = 0$ for $N < N^*$; $\varphi = 0$ and $\varphi = 1$ tie at
+$N = N^*$ ($R(0; N^*) = R(1; N^*) = N^* c$); and $\varphi^* = 1$ for $N > N^*$,
+i.e., integer uses $N \ge \lfloor N^* \rfloor + 1$.
 
 **Derivation versus empirical hypothesis.** Equation (3) follows algebraically
 from (2). Whether real software and proof workflows obey a step setup cost
-$\iota\,\mathbf{1}[\varphi > 0]$ and linear marginal savings $c - \sigma$ is an
+$\iota \mathbf{1}[\varphi > 0]$ and linear marginal savings $c - \sigma$ is an
 empirical hypothesis, not a theorem. As a baseline, (3) isolates two compiler
 levers: (i) driving author-side $\iota$ down by projecting ownership, wire
 contracts, and Lean obligations from one declaration (§3, §4), and
@@ -231,18 +238,21 @@ whose reuse exceeds the post-tax threshold (§6.1).
 ### 2.3 Per-channel decomposition
 
 Splitting an attachment into directed channels
-$d \in \{\text{forward}, \text{reverse}\}$ gives the continuous bound
+$d \in \lbrace \text{forward}, \text{reverse} \rbrace$ gives the continuous
+bound
 
-$$k_{\max} \;=\; \frac{B}{\sum_d \big[(1-\varphi_d)c_d + \varphi_d\sigma_d\big]}. \tag{4}$$
+$$
+k_{\max} = \frac{B}{\sum_d \big[(1-\varphi_d)c_d + \varphi_d\sigma_d\big]}. \qquad \text{(4)}
+$$
 
-Under (2) applied per channel, each direction chooses $\varphi_d \in \{0, 1\}$
-independently [@rook2026framework, §4.3]. Conventional signatures type forward
-arguments ($\varphi_f = 1$) while leaving reverse effects—blocking I/O, arena
-retention, transport failure—informal ($\varphi_r \approx 0$); Hale's `@effects`,
-`@budget`, and `seam` rules raise $\varphi_r \to 1$. Between search and a proof
-kernel (§6), the same split pairs an unconstrained proposal channel
-($\varphi_{\text{propose}} = 0$) with a formal acceptance gate
-($\varphi_{\text{accept}} = 1$).
+Under (2) applied per channel, each direction chooses
+$\varphi_d \in \lbrace 0, 1 \rbrace$ independently [@rook2026framework, §4.3].
+Conventional signatures type forward arguments ($\varphi_f = 1$) while leaving
+reverse effects—blocking I/O, arena retention, transport failure—informal
+($\varphi_r \approx 0$); Hale's `@effects`, `@budget`, and `seam` rules raise
+$\varphi_r \to 1$. Between search and a proof kernel (§6), the same split pairs
+an unconstrained proposal channel ($\varphi_{\text{propose}} = 0$) with a formal
+acceptance gate ($\varphi_{\text{accept}} = 1$).
 
 ### 2.4 Interface blindness, computational cost, and terminal-depth physics
 
@@ -252,7 +262,9 @@ joint child state $X$ and any parent readout $g$ factoring through $E(X)$,
 $X \to E(X) \to g(X)$ is a Markov chain, so by the data-processing inequality
 [@coverthomas2006; @rook2026blindness, Theorem 2]
 
-$$I\big(X;\, g(X)\big) \;\le\; I\big(X;\, E(X)\big) \;=\; H\big(E(X)\big). \tag{5}$$
+$$
+I\big(X; g(X)\big) \le I\big(X; E(X)\big) = H\big(E(X)\big). \qquad \text{(5)}
+$$
 
 Equitz and Cover [@equitzcover1991, Theorem 2] showed that a coarse-to-fine
 description of a probabilistic source $X \sim P_X$ under distortions $(d_1, d_2)$
@@ -278,7 +290,7 @@ two's-complement wrapping, byte offsets, ELF/Mach-O/Wasm32 instruction
 encodings, and bus latencies. Because a portable model (`I1`) sees target facts
 only through explicit target parameters (`I2`) and hypotheses
 [@rook2026blindness, Theorem 3], end-to-end assurance requires per-artifact
-machine checks (§4.3) and target cost models (§6.3).
+machine checks (§4.3) and target cost models (§6.2).
 
 ---
 
@@ -327,21 +339,23 @@ in `v0.56.0` / `cfa17bcf7b` appear in Appendix A.
 
 ---
 
-## 4. Following one program from source to refutation
+## 4. Following one program from source to linked binary and refutation
 
 Sections 4.1–4.4 follow **one exact file** at commit `cfa17bcf7b`—the
-arbitrary-key retry worker `tests/lean/verification/session_keys.hl` (SHA-256
-`fa93d4a7e29421f10a0d8e8103bae20930282db695af1b1956dad711fbdd1f06`)—through
-source, model proof, per-target artifact status, premise refutation, and
-dependency auditing. Section 4.3 contrasts it separately with the narrower
-single-key fixture `tests/lean/verification/session.hl` (SHA-256
-`c51600a4ed2d300324c801da67da85a1fb43d96e5ecd1d87f06b861122222599`).
+arbitrary-key retry worker `tests/lean/regressions/wasm-runtime-keys.hl`
+(SHA-256 `06d5d066c1a6866a4e66c54031c8fb8680f8264bf91c2cd4c2b92ed1408a2e63`)—through
+source, model proof, linked Wasm32 instruction verification and open native
+targets, premise refutation, and dependency auditing. Section 4.3 contrasts it
+separately with the narrower single-key fixture `tests/lean/verification/session.hl`
+(SHA-256 `c51600a4ed2d300324c801da67da85a1fb43d96e5ecd1d87f06b861122222599`).
 
-### 4.1 Source program (`tests/lean/verification/session_keys.hl`)
+### 4.1 Source program (`tests/lean/regressions/wasm-runtime-keys.hl`)
 
-Subscribers accept arbitrary 64-bit `Int` keys (`where key == _`), `Worker`
-records seen IDs in a private `@form(set)` pool `Sent`, and `Demo` states three
-claims (`c_0`, `c_1`, `c_2`):
+Subscribers accept arbitrary signed 64-bit `Int` keys (`where key == _`),
+`Worker` records seen IDs in a private `@form(set)` pool `Sent`, and `Demo`
+states three claims (`c_0`, `c_1`, `c_2`; the sibling CLI driver
+`tests/lean/verification/session_keys.hl`, SHA-256 `fa93d4a7e294…`, differs only
+by reading `a` and `b` from `std::env::arg(1..2)`):
 
 ```hale
 type Message { id: Int = 0; }
@@ -384,8 +398,8 @@ main locus Demo {
         gateway: Gateway = Gateway { };
     }
     run() {
-        let a = std::str::parse_int(std::env::arg(1)) or raise;
-        let b = std::str::parse_int(std::env::arg(2)) or raise;
+        let a = 83;
+        let b = -7;
         self.gateway.send(a); self.gateway.send(b);
         self.gateway.send(a); self.gateway.send(b);
     }
@@ -400,7 +414,7 @@ fn main() { Demo { }; }
 
 ### 4.2 Model projection and verbatim emitted proof (`c_2`)
 
-Running `hale verify session_keys.hl --lean pkg --lean-derive --check-lean pkg`
+Running `hale verify wasm-runtime-keys.hl --lean pkg --lean-derive --check-lean pkg`
 checks `routed` (`c_0`) and `replies` (`c_1`) on the route graph and projects
 `once` (ordinal `2`) via `crates/hale-cli/src/verbs/check/lean/replay/records.rs`.
 Because `Sent` sits in `Worker.params`, any external mutation path or added RPC
@@ -426,36 +440,30 @@ one. This assumes a single live worker, serialized handling, sufficient ledger
 space, and no interruption between publication and recording the ID. Subscriber
 receipt and recovery after restart are separate obligations.
 
-### 4.3 Target matrix for `session_keys.hl` versus the fixed-key `session.hl`
+### 4.3 Target matrix for `wasm-runtime-keys.hl` versus the fixed-key `session.hl`
 
-Table 4.1 records every target strictly for source digest `fa93d4a7e294…`
-(`session_keys.hl`) and claim ordinal `2` (`once`) at `cfa17bcf7b`, leaving
-unvalidated targets open:
+Table 4.1 records every target strictly for source digest `06d5d066c1a6…`
+(`wasm-runtime-keys.hl`) and claim ordinal `2` (`once`) at `cfa17bcf7b`. On
+freestanding Wasm32 (`#2665`, `wasm_keyed.rs`), `--lean-artifact` decodes both
+`Gateway::send` (`keyed-sender`) and `Worker::handle` (`keyed-handler`,
+`ledger.slot = "sent"`, `storage = "set"`) at instruction level and binds
+ordinal `2` via `c_2_bytes` (while leaving route claims `[0, 1]` in
+`model_only_ordinals`); native ELF and Mach-O targets remain open for
+runtime-keyed sets:
 
-| Target (`fa93d4a7e294…`, ord. `2`) | Binary digest | Theorem(s) | Assumptions | Status at `cfa17bcf7b` |
+| Target (`06d5d066c1a6…`, ord. `2`) | Binary digest | Emitted theorem(s) | Explicit assumptions | Status at `cfa17bcf7b` |
 |---|---|---|---|---|
-| **`ApplicationModel`** (`--lean-derive`) | `N/A` *(model)* | `records_2`, `c_2` *(+ `c_0`, `c_1`; `term_proofs: [2]`)* | Faithful front-end projection; single live worker; serialized `handle`; sufficient `Sent` capacity; no interruption between send and `insert`; local session | **Checked:** `lake build` (`lean4:v4.36.0`) passes in `session.rs` |
+| **`ApplicationModel`** (`--lean-derive`) | `N/A` *(model)* | `records_2`, `c_2` *(+ `c_0`, `c_1`; `term_proofs: [2]`)* | Faithful front-end projection; single live worker; serialized `handle`; sufficient `Sent` capacity; no interruption between send and `insert`; local session | **Checked:** `lake build` (`lean4:v4.36.0`) |
+| **Freestanding Wasm32** (`--target wasm32 --lean-artifact`) | *Unarchived host `.wasm` embedded in `Artifact.lean`* | Sender: `c_2_submit`, `c_2_arguments`, `c_2_queue`; Worker: `c_2_runs`, `c_2_possible`, `c_2_paired`; Binding: **`c_2_bytes`** | Validated Wasm module, defined accesses, non-aliasing receiver & queue copy, `4096` B private shadow stack, arena calls preserving observations, intact subject data, local queue delivery without remote fanout, one live serialized receiver without reentry, private empty set, `Int` membership/insertion, no interruption between send and insert, paired queue copy & delivery | **Checked:** `lake build` (`lean4:v4.36.0`) + 4 valid-Wasm byte-tamper refusals in `wasm_session.rs` |
 | **Linux x86-64 ELF** (`--lean-artifact`) | `—` *(open)* | *Open (`artifact` omitted; no `c_2_runs`)* | — | **Open:** native reader does not yet decode `@form(set)` membership/insertion |
 | **macOS ARM64 Mach-O** (`--lean-artifact`) | `—` *(open)* | *Open (`artifact` omitted; no `c_2_runs`)* | — | **Open:** same native `@form(set)` gap as x86-64 |
-| **Freestanding Wasm32** (`--lean-artifact`) | `—` *(not built)* | *Open for `fa93d4a7e294…`* | — | **Open:** `run()` calls `std::env::arg(1..2)`, rejected on freestanding Wasm32 |
 
-**Runtime-key Wasm reader (`#2665`).** Commit `40bad5b6b` (`wasm_keyed.rs`)
-adds an instruction-semantics Wasm32 reader for runtime-keyed `@form(set)` and
-`@form(hashmap)` handlers. Replacing the two `std::env::arg` reads in `run()`
-with integer literals produces a *different* source file,
-`tests/lean/regressions/wasm-runtime-keys.hl` (SHA-256 `06d5d066c1a6…`), where
-Wasm32 `--lean-artifact` checks ordinal `2` via `c_2_submit`, `c_2_queue`,
-`c_2_runs`, `c_2_possible`, `c_2_paired`, and `c_2_bytes` (leaving `[0, 1]`
-model-only). Because its source digest differs from `fa93d4a7e294…` and its
-manifest/binary digest is not yet archived in a release bundle, Table 4.1 gives
-`session_keys.hl` no Wasm32 credit.
-
-**Separate, narrower three-target comparison (`session.hl`).** Three-target
-linked session proofs on `cfa17bcf7b` cover the narrower fixture
+**Separate, narrower three-target comparison (`session.hl`).** Cross-ISA native
+and Wasm32 session proofs on `cfa17bcf7b` cover the narrower fixture
 `tests/lean/verification/session.hl` (SHA-256 `c51600a4ed2d…`), where the only
 key is `7`, the marker is `sent: Bool = false`, `on_unmatched` is `fail`, and
 `once` is the sole claim (ordinal `0`). A Boolean slot cannot distinguish key
-`7` from other keys, so `session.hl` cannot establish `session_keys.hl`'s
+`7` from other keys, so `session.hl` cannot establish `wasm-runtime-keys.hl`'s
 multi-key guarantee. For its single-key specification (`profile:
 "hale-session-v1"`, `"evidence": "instruction-semantics"`), `--lean-artifact`
 interprets the compiled wrapper across all three targets:
@@ -468,8 +476,8 @@ interprets the compiled wrapper across all three targets:
 
 ### 4.4 Premise refutation (`counterexample_2`), three-step audit, and TCB
 
-**Removing `session` from `session_keys.hl`.** Deleting `, session` from claim
-`once` (ordinal `2`) asks for `require exactly_once(topic Requests, topic
+**Removing `session` from `wasm-runtime-keys.hl`.** Deleting `, session` from
+claim `once` (ordinal `2`) asks for `require exactly_once(topic Requests, topic
 Replies, id)` across worker restarts. With `session`, traces run against one
 live `Sent` set, so `insert` blocks later duplicates. Without `session`, the
 transition system includes crash recovery over volatile memory
@@ -479,7 +487,7 @@ in-flight retries (`retryAfterRestart`). Since `Keyed.recovery_iff` requires
 counterexample for any id: deliver, lose acknowledgement, restart with the
 private ledger cleared, retry. Two replies are published`), marks ordinal `2`
 `"violated"` under `not_emitted`, and emits `counterexample_2` in `Proofs.lean`
-(`replay.rs:406–414`, built by `lake` in `session.rs:267–276`):
+(`replay.rs:406–414`):
 
 ```lean
 open HaleHistory HaleHistory.Keyed in
@@ -512,12 +520,12 @@ x86-64/ARM64/Wasm32 semantics, and remaining `"template"` records (§5.2); and
 
 ## 5. Measurements
 
-### 5.1 Interactive tool latencies and observational edit cycles (`depot`)
+### 5.1 Interactive tool latencies and edit-cycle convergence (`depot`)
 
-Telemetry was collected on December 18, 2026 across 35 recorded `wand` sessions
-(`c1`–`c35`, `18.17 h` combined LLM and tool wall time, `2,637` rounds) on
-`depot` at commit `af524fa` (`10,087` LOC across 12 seeds, 49 loci, 24 `@sealed`
-loci, 2 native binaries `gateway`/`node`, 11 constitutional laws, `0`
+Telemetry was collected on December 18, 2026 across all 35 consecutive `wand`
+sessions (`c1`–`c35`, `18.17 h` combined LLM and tool wall time, `2,637` rounds)
+on `depot` at commit `af524fa` (`10,087` LOC across 12 seeds, 49 loci, 24
+`@sealed` loci, 2 native binaries `gateway`/`node`, 11 constitutional laws, `0`
 `hale verify` findings, `262/262` two-node Docker+NATS assertions; later grown
 to `16,658` LOC at `f0b7d46`). Standalone rows exclude compound shell chains
 (`&&`, `;`, `|`), and failure parsing reads inner exit codes and error markers
@@ -536,26 +544,33 @@ verifier; no `--lean` or `lake build` jobs ran during `c1`–`c35`.
 | `hale check --matrix .` | `3` *(75)* | `1.53 s` | `1.63 s` | `90.7%` *(all)* | Repository constitution matrix |
 | `hale build` *(LLVM 18)* | `6` *(37)* | `2.44 s` | `3.56 s` | `100.0%` *(`89.2%` all)* | Native optimized binary |
 
-Across 35 recorded Depot sessions, 75 of 100 edit cycles (from file edit to
-first passing qualifying gate among `check`, `check --matrix`, `check --units`,
-`verify`, `test`, or `build`) passed their first qualifying Hale check. That
-cycle convergence metric differs from standalone per-call pass rates (`43.2%`
-for `hale check`, `60.0%` for `hale verify`), which include iterative repair
-calls inside the 25 multi-check cycles:
+**Pooled edit-cycle convergence.** Across the full unsplit 35-session corpus,
+**75 of 100 edit cycles** (from file edit to first passing qualifying gate among
+`check`, `check --matrix`, `check --units`, `verify`, `test`, or `build`) passed
+their first qualifying Hale check (`97 / 100` within three gates; mean `1.44`).
+That cycle convergence metric differs from standalone per-call pass rates
+(`43.2%` for `hale check`, `60.0%` for `hale verify`), which include iterative
+repair calls inside the 25 multi-check cycles:
 
-| Observational cohort | Cycles (`n`) | 1st gate | $\le 2$ | $\le 3$ | Mean | Max | Median cycle | p90 cycle |
+| Corpus slice | Cycles (`n`) | 1st gate | $\le 2$ | $\le 3$ | Mean | Max | Median cycle | p90 cycle |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **All (`c1`–`c35`)** | `100` | **`75.0%`** (`75/100`) | `88.0%` | **`97.0%`** | `1.44` | `8` | `27.0 s` | `239.0 s` |
-| Earlier (`c1`–`c17`) | `72` | `73.6%` (`53/72`) | `86.1%` | `95.8%` | `1.50` | `8` | `28.6 s` | `243.3 s` |
-| Later (`c18`–`c35`) | `28` | **`78.6%`** (`22/28`) | `92.9%` | **`100.0%`** | `1.29` | `3` | `27.0 s` | `120.9 s` |
+| **Pooled total (`c1`–`c35`, primary)** | `100` | **`75.0%`** (`75/100`) | `88.0%` | **`97.0%`** | `1.44` | `8` | `27.0 s` | `239.0 s` |
+| Phase 1 (`c1`–`c17`, descriptive) | `72` | `73.6%` (`53/72`) | `86.1%` | `95.8%` | `1.50` | `8` | `28.6 s` | `243.3 s` |
+| Phase 2 (`c18`–`c35`, descriptive) | `28` | `78.6%` (`22/28`) | `92.9%` | `100.0%` | `1.29` | `3` | `27.0 s` | `120.9 s` |
 
-The `c1`–`c17` versus `c18`–`c35` split is **observational**: later sessions
-added a verified handbook, `0 ms` embedded docs, and specialist prompts on
-different tasks without controlled assignment. Syntax errors accounted for
-`5.8%` of failed tool calls; the rest were type, effect, claim, boundedness, or
-unit-test failures across tools spanning `211 ms` to `2.24 s`. Together, Hale's
-compiler, verification, test, build, and documentation tools accounted for
-`2.56%` (`0.47 h`) of recorded wall time (`96.2%` / `17.48 h` in LLM inference).
+**Why no treatment or improvement claim rests on the `c17`/`c18` split.** Only
+the pooled `75 / 100` rate is used as an empirical claim. The `5.0`-point
+difference between `c1`–`c17` (`53/72`) and `c18`–`c35` (`22/28`) is
+statistically indistinguishable from binomial sampling variation (two-sided
+Fisher's exact $p = 0.80$), and task mix, codebase size, embedded `0 ms`
+documentation, and workflow prompts co-varied after `c17` without experimental
+control. The two phase rows are retained solely to show that first-gate
+convergence did not degrade as `depot` grew from initial scaffolding to `10,087`
+LOC. Syntax errors accounted for `5.8%` of failed tool calls; the rest were
+type, effect, claim, boundedness, or unit-test failures across tools spanning
+`211 ms` to `2.24 s`. Together, Hale's compiler, verification, test, build, and
+documentation tools accounted for `2.56%` (`0.47 h`) of recorded wall time
+(`96.2%` / `17.48 h` in LLM inference).
 
 **Offline Lean timings.** Writing a Lean package (`--lean`) takes under a
 second, whereas `lake build`, `--lean-artifact` decoding, and dual-kernel replay
@@ -618,9 +633,9 @@ compiler.*
 
 Bounding interface entropy $H(E(X))$ (§2.4) does not bound the search needed to
 prove obligations or schedule instructions inside a module. Over
-`ApplicationModel`, the per-channel split ($\varphi_{\text{propose}} = 0,
-\varphi_{\text{accept}} = 1$; §2.3) supports an internal search engine under one
-rule:
+`ApplicationModel`, the per-channel split
+($\varphi_{\text{propose}} = 0, \varphi_{\text{accept}} = 1$; §2.3) supports an
+internal search engine under one rule:
 
 > **Optimizer design rule.** *Approximate search may decide where to spend
 > computation. A checked derivation decides which facts are available and which
@@ -680,7 +695,9 @@ cumulative slowdown added to unrelated lookups over $H$ beats online
 reconstruction $c_{\text{reconstruct}}$ (with replay cost
 $\sigma_{\text{use}} < c_{\text{reconstruct}}$) only when
 
-$$\mathbb{E}[N_H]\big(c_{\text{reconstruct}} - \sigma_{\text{use}}\big) \;>\; \iota_{\text{discover}} + \iota_{\text{index}} + \iota_{\text{storage}}(H) + \iota_{\text{lookup tax}}(H). \tag{6a}$$
+$$
+\mathbb{E}[N_H]\big(c_{\text{reconstruct}} - \sigma_{\text{use}}\big) > \iota_{\text{discover}} + \iota_{\text{index}} + \iota_{\text{storage}}(H) + \iota_{\text{lookup tax}}(H). \qquad \text{(6a)}
+$$
 
 When $\iota_{\text{discover}} \ge c_{\text{reconstruct}}$ (e.g., $10^6$ units of
 offline search plus $10^2$ of replay versus $10^6$ of online reconstruction),
@@ -693,7 +710,9 @@ has already been constructed—during an ordinary build or a completed offline
 pass—$\iota_{\text{discover}}$ is sunk. Retaining the cut over horizon $H$
 requires positive post-discovery net value:
 
-$$\text{net retention value}(\text{cut}; H) \;=\; \mathbb{E}[N_H]\big(c_{\text{reconstruct}} - \sigma_{\text{use}}\big) \;-\; \iota_{\text{index}} \;-\; \iota_{\text{storage}}(H) \;-\; \iota_{\text{lookup tax}}(H) \;>\; 0. \tag{6b}$$
+$$
+\text{net retention value}(\text{cut}; H) = \mathbb{E}[N_H]\big(c_{\text{reconstruct}} - \sigma_{\text{use}}\big) - \iota_{\text{index}} - \iota_{\text{storage}}(H) - \iota_{\text{lookup tax}}(H) > 0. \qquad \text{(6b)}
+$$
 
 Under (6b), an expensive already-found derivation ($c_{\text{reconstruct}} = 10^6$,
 $\sigma_{\text{use}} = 10^2$) with small indexing, storage, and congestion cost
@@ -712,18 +731,23 @@ binders), and **Applicability** (in-scope premises and producer signatures). Let
 $O[i, h]$ mark Move $i$ producing signature $h$ and $R[j, s, h]$ mark **premise
 slot $s$** of Move $j$ requesting $h$:
 
-$$\text{possible}[i, j, s] \;=\; \bigvee_h \big(O[i, h] \;\wedge\; R[j, s, h]\big). \tag{7}$$
+$$
+\text{possible}[i, j, s] = \bigvee_h \big(O[i, h] \wedge R[j, s, h]\big). \qquad \text{(7)}
+$$
 
 Keeping slot $s$ prevents merging distinct premises on multi-premise rules. A
-dense four-byte square over $6,218,541$ pattern IDs would take `~155 TB` before
-slots or views, so storage uses sparse postings, selective-first intersections,
-and paged domain shards with project-local overlays.
+dense four-byte pair table over $10^6$–$10^7$ pattern IDs would require tens to
+hundreds of terabytes before slots or views, so storage uses sparse postings,
+selective-first intersections, and paged domain shards with project-local
+overlays.
 
 For $r \ge 0$ requested checks, $k$ known/evaluated checks ($0 \le k \le r$),
 and $m$ mismatches ($0 \le m \le k$), each view reports disagreement $V$,
 coverage $C$, and ordered discrepancies $D$:
 
-$$V \;=\; \begin{cases} m / k & \text{if } k > 0, \\ \bot \text{ (undefined)} & \text{if } k = 0, \end{cases} \qquad C \;=\; \begin{cases} k / r & \text{if } r > 0, \\ \bot \text{ (undefined)} & \text{if } r = 0. \end{cases} \tag{8}$$
+$$
+V = \begin{cases} m / k & \text{if } k > 0, \\ \bot \text{ (undefined)} & \text{if } k = 0, \end{cases} \qquad C = \begin{cases} k / r & \text{if } r > 0, \\ \bot \text{ (undefined)} & \text{if } r = 0. \end{cases} \qquad \text{(8)}
+$$
 
 Leaving $V$ undefined at $k = 0$ and $C$ undefined at $r = 0$ prevents empty
 views from reading as zero disagreement or full coverage; $D$ names missing
@@ -735,7 +759,7 @@ Optimization uses the same Move engine as proof search but commits a rewrite
 only when deployment net benefit
 ($\text{executions} \times \Delta\text{runtime} - \Delta\text{compile/verify}$)
 is positive. Parallelizing or vectorizing a sequential fold over an immutable
-slice of wrapping `u64` words requires six linked obligations: (1) $\bmod\,2^{64}$
+slice of wrapping `u64` words requires six linked obligations: (1) $\bmod 2^{64}$
 associativity and identity; (2) exact slice partition and tail bounds (**sum
 wrapping never licenses index or pointer wrapping**); (3) locus ownership and
 buffer survival across workers; (4) target-local (`I2`) transfer and sync cost
@@ -746,7 +770,9 @@ Replacing wrapping `u64` with IEEE-754 `binary64` (`Float`) blocks obligation
 (1) directly because **rounded floating-point addition is not associative**. In
 `binary64` round-to-nearest, ties-to-even:
 
-$$\big(2^{54} + (-2^{54})\big) + 1 \;=\; 0 + 1 \;=\; 1 \;\ne\; 0 \;=\; 2^{54} + (-2^{54}) \;=\; 2^{54} + \big((-2^{54}) + 1\big),$$
+$$
+\big(2^{54} + (-2^{54})\big) + 1 = 0 + 1 = 1 \ne 0 = 2^{54} + (-2^{54}) = 2^{54} + \big((-2^{54}) + 1\big),
+$$
 
 because at $2^{54}$ one ulp is $2$, so $(-2^{54}) + 1$ rounds to-even back to
 $-2^{54}$. Regrouping `Float` terms changes results on valid inputs unless the
@@ -809,35 +835,36 @@ pinned prior compiler before recursive self-optimization.
   deployment-separated services [@ghemawat2023], and deterministic replay
   [@ocallahan2017] address single axes; Hale unifies them so single-owner arenas
   and effect frontiers structure replay inputs and proof obligations together.
-- **Superoptimization, equality saturation, and library learning.** Massalin
-  [@massalin1987] and `STOKE` [@schkufza2013] established propose/verify
-  superoptimization; `Herbie` [@panchekha2015] and `Exo` [@ikarashi2022]
-  separate numerical regimes or schedules from equivalence checks; `egg`
-  [@willsey2021] and `egglog` [@zhang2023] join equality saturation with
-  Datalog; and `Aqueduct` [@ye2026aqueduct] translates C/C++/Go/Rust into native
-  Lean 4 for agentic optimization. Hale's proposed Move engine keeps programs as
-  zero-GC native/Wasm services and treats rewrites from a weight-free snapshot
-  as untrusted hints gated by kernel replay and ownership contracts, without LLM
-  calls inside compilation. `DreamCoder` [@ellis2021], `Stitch` [@bowers2023],
-  and `Babble` [@cao2023] extract equational libraries, while Berlot-Attwell,
-  Rudzicz & Si [@berlotattwell2024] exposed single-use bloat under
-  compute-matched budgets, motivating (6a)–(6b). Sparse rule joins build on
-  `GraphBLAS` [@kepner2016] and `TensorLog` [@cohen2020]; `Loogle`
-  [@breitner2023], `LeanDojo` [@yang2023], and `Sledgehammer` [@blanchette2016]
-  precede §6's budgeted premise-selection trials.
+- **Superoptimization, equality saturation, library learning, and sparse rule
+  joins.** Massalin [@massalin1987] and `STOKE` [@schkufza2013] established
+  propose/verify superoptimization; `Herbie` [@panchekha2015] and `Exo`
+  [@ikarashi2022] separate numerical regimes or schedules from equivalence
+  checks; `egg` [@willsey2021] and `egglog` [@zhang2023] join equality
+  saturation with Datalog; and `Aqueduct` [@ye2026aqueduct] translates
+  C/C++/Go/Rust into native Lean 4 for agentic optimization. Hale's proposed
+  Move engine keeps programs as zero-GC native/Wasm services and treats rewrites
+  from an offline Move library as untrusted proposals gated by kernel replay and
+  ownership contracts, without LLM calls inside compilation. `DreamCoder`
+  [@ellis2021], `Stitch` [@bowers2023], and `Babble` [@cao2023] extract
+  equational libraries, while Berlot-Attwell, Rudzicz & Si [@berlotattwell2024]
+  exposed single-use bloat under compute-matched budgets, motivating (6a)–(6b);
+  `GraphBLAS` [@kepner2016] and `TensorLog` [@cohen2020] formalize sparse matrix
+  rule joins, and `Loogle` [@breitner2023], `LeanDojo` [@yang2023], and
+  `Sledgehammer` [@blanchette2016] precede §6.2–§6.4's slot-preserving three-view
+  retrieval and budgeted premise selection.
 
 ### 7.2 Open problems
 
 Five problems remain open: (1) native x86-64/ARM64 `--lean-artifact` proofs for
-runtime-keyed `@form(set)`/`@form(hashmap)` handlers such as `session_keys.hl`
-(§4.3) and `whole_program` startup-to-exit composition; (2) archiving a
-reproducible `--linked --replay-terms` bundle (with pinned `leanexport` and
-`lean4lean` revisions and separate emission, `lake build`, artifact, and replay
-latency distributions) across the 112-file `cfa17bcf7b` corpus; (3) scaling
-`refines`, `invariant`, and `@idempotent` proofs across $10^4$–$10^5$ LOC
-multi-seed trees; (4) testing §6's CPU-first three-view Move index under Gate 2
-donor-removal ablations; and (5) discharging end-to-end §6.3 optimizations with
-linked target proofs and mutation-failure tests.
+runtime-keyed `@form(set)`/`@form(hashmap)` handlers (bringing native parity to
+`wasm-runtime-keys.hl`; §4.3) and `whole_program` startup-to-exit composition;
+(2) archiving a reproducible `--linked --replay-terms` bundle (with pinned
+`leanexport` and `lean4lean` revisions and separate emission, `lake build`,
+artifact, and replay latency distributions) across the 112-file `cfa17bcf7b`
+corpus; (3) scaling `refines`, `invariant`, and `@idempotent` proofs across
+$10^4$–$10^5$ LOC multi-seed trees; (4) passing Gate 2 donor-removal ablations
+on real proof and optimization workloads; and (5) discharging end-to-end §6.3
+optimizations with linked target proofs and mutation-failure tests.
 
 ### 7.3 Conclusion
 

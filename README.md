@@ -133,17 +133,18 @@ from internal computational cost; shows how vertical single-owner state
 (*every state has one owner*) removes author-facing heap-aliasing
 obligations while leaving physical byte-disjointness and frame checks to
 the compiler and artifact verifier; follows one arbitrary-key retry
-worker (`session_keys.hl`) from source through its emitted model theorem
-(`records_2.keys`), open native/Wasm target matrix, narrower
-three-target fixed-key comparison (`session.hl`), restart refutation
+worker (`wasm-runtime-keys.hl`) from source through its emitted model
+theorem (`records_2.keys`), instruction-semantics Wasm32 linked binary
+proofs (`c_2_bytes`) and open native targets, narrower three-target
+fixed-key comparison (`session.hl`), restart refutation
 (`counterexample_2`), and three-step `hale ingest-lean` dependency audit
 and `leanchecker` / `lean4lean` term replay; reports dated interactive
 Depot edit-cycle latencies alongside pinned Run A (`e0e8ad87ba`) and Run
 B (`c882cf4bb1`) verification sweeps with an exact ordinal-to-record
-reconciliation; and proposes a weight-free three-view Move snapshot in
-the optimizer separating ex-ante discovery from ex-post sunk-discovery
-retention under five ordered falsification gates. See
-`multiperspective-stability/README.md`.
+reconciliation; and formulates a three-view Move proposal and
+congestion-priced retention law separating ex-ante discovery from
+ex-post sunk-discovery retention under five ordered falsification gates.
+See `multiperspective-stability/README.md`.
 
 ## Reading order
 
