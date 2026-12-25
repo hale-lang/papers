@@ -1,61 +1,76 @@
 # multiperspective-stability
 
-*Compilers as Multiperspective Stability: A unified application model for
-systems programming, automatic verification, and knowledge-guided optimization*
-— draft v0.9, December 23, 2026. **Not yet submitted anywhere; treat as a
-working draft.**
+*Compilers as Multiperspective Stability: Automatic formal verification,
+single-source systems derivation, and knowledge-guided optimization from a
+unified application model* — draft v0.95, December 25, 2026 (v0.9 December 23,
+2026). **Not yet submitted anywhere; treat as a working draft.**
 
-Applies the capacity-allocation and interface-blindness framework in this
-repository (`convergence/`, `framework/`, `interface-blindness/`) to a systems
-compiler (**Hale**, pinned at tag `v0.56.0` `e1a9392a40` and verification
-mainline `cfa17bcf7b`) and **Lean 4** (`leanprover/lean4:v4.36.0`).
+Connects the **Hale** systems language and compiler (pinned at release tag
+`v0.56.0` `e1a9392a40` and `hale 0.57.0` verification mainline `e6fb7c945`) and
+**Lean 4** (`leanprover/lean4:v4.36.0`) to the capacity-allocation and
+interface-blindness framework in this repository (`convergence/`, `framework/`,
+`interface-blindness/`).
 
 Headline structure and boundaries:
 
-- **§1–§2 (Analytical model).** Three linked questions—when interface
-  formalization pays back setup cost, whether one compiler can hold systems
-  execution and machine-code proofs in checked agreement, and whether verified
-  mathematical knowledge can be retained offline—under one representation-economics
-  constraint. Separates simultaneous capacity span
+- **§1–§2 (Single-source systems derivation).** Frames *perspective drift* as a
+  consequence of repeating overlapping facts across code, wire schemas,
+  lifecycle glue, formal spec models, and handwritten proof scripts. Shows how
+  `ApplicationModel` and *every state has one owner* (`%DESIGN v1` vertical
+  loci) eliminate separate wire/lifecycle/spec files and author-facing
+  heap-aliasing setup while leaving physical byte-disjointness and frame checks
+  to the compiler and artifact verifier.
+- **§3 (Compiler-driven formal verification & optional bidirectional Lean 4).**
+  Follows the verifier rule *"a predicate specifies a property, never a proof
+  strategy"* across all 14 verification domains in the two-lane `#2555` program
+  (architecture/effects, resource & step budgets, word/bit algebra, numerical
+  quantization/clamp & sampling bounds, recursive algorithms & ADTs with `#2666`
+  backward continuation-lemma synthesis, byte-level memory safety &
+  `MappedWeights`, `old(...)` state invariants, concurrent/mutex execution,
+  keyed delivery/retries/recovery, implementation & `zlib` codec refinement,
+  fact & `@ffi` accelerator pipeline composition, compiler transformations,
+  runtime/ISA semantics, and linked binaries). Presents four verbatim
+  **0-proof-LOC** micro-examples (`expression.hl` with synthesized `induction_0`,
+  `rotation.hl`, `zlib.hl`/`rays.hl`, `finite_positions.hl`), demonstrates
+  symbolic Lean preservation (`HaleFunctions`, `HaleTopics`, `HaleSessionRules`,
+  `HaleClaims`, `HaleLinked`, `HaleCounterexamples` in `Main.lean` checked by
+  two-way definitional equality against `Proofs.lean`, `#2691`/`#2699`), states
+  `#2555`'s out-of-sample generalization rule, and distinguishes the five
+  bidirectional Lean operations (`mathematics.lean`).
+- **§4 (End-to-end vertical trace).** Follows `wasm-runtime-keys.hl`
+  (`06d5d066c1a6…`, ordinal `2`) verbatim from source through `Proofs.lean`
+  (`records_2.keys`) and symbolic `Main.lean` (`HaleClaims.Demo.once`), linked
+  Wasm32 `HaleLinked.Demo.once.c_2_bytes` and open native `@form(set)` rows,
+  narrower three-target `session.hl` (`c51600a4ed2d…`, key `7`) and
+  `routines.lean` ARM64/x86-64/AVX semantics, `HaleCounterexamples.Demo.once`
+  (`counterexample_2`) refutation, three-step `ingest-lean` / `leanchecker` /
+  `lean4lean` audit, and the four-item TCB.
+- **§5 (Empirical evaluation) & Appendix B.** Separates handwritten code,
+  declarative claims (`0` handwritten proof-script LOC), derived integration
+  contracts, and shared compiler/runtime crates on `depot` (`af524fa` /
+  `f0b7d46`); reports `211 ms` `check`, `419 ms` `verify`, `2.56%` tool share,
+  and `75 / 100` pooled first-gate convergence (Fisher's exact $p = 0.80$); and
+  pins Run A (`e0e8ad87ba`), Run B (`c882cf4bb1`, reconciled in Appendix B), and
+  the `169`-`.hl` / `41`-`.lean` `#2555` mainline census (`e6fb7c945`, archival
+  sweep queued on `#2555` close).
+- **§6 (Analytical model).** Separates simultaneous attachment span
   $m_{\max}(\varphi) = \lfloor B / ((1-\varphi)c + \varphi\sigma) \rfloor$ from
   cumulative lifetime amortization $N^* = \iota / (c - \sigma)$ ($c > \sigma$,
-  $\iota = \lambda \iota_{\text{raw}}$) and distinguishes interface entropy
-  $H(E(X))$ from computational search cost.
-- **§3 (Single-owner state).** *Every state has one owner* (`%DESIGN v1`
-  vertical loci) removes author-facing heap-aliasing obligations while leaving
-  physical byte-disjointness and frame-preservation obligations to the compiler
-  and artifact verifier, and fixes the exact input tuple required for
-  deterministic replay of stateful loci.
-- **§4 (Unbroken running example).** Follows `tests/lean/regressions/wasm-runtime-keys.hl`
-  (`06d5d066c1a6…`, ordinal `2`) verbatim through its model theorem
-  (`records_2` / `c_2 := records_2.keys`) and instruction-semantics Wasm32
-  linked binary proofs (`c_2_submit`, `c_2_runs`, `c_2_paired`, `c_2_bytes`),
-  leaves unvalidated native targets explicitly open for runtime-keyed sets,
-  contrasts the narrower single-key fixture `session.hl` (`c51600a4ed2d…`, key
-  `7`, ordinal `0`) across x86-64 ELF, ARM64 Mach-O, and Wasm32, shows
-  `counterexample_2` when `session` is removed, and separates the three
-  `hale ingest-lean` / 5-policy / `leanchecker` + `lean4lean` term-replay steps
-  alongside the explicit TCB.
-- **§5 (Dated measurements).**
-  - *§5.1 (`depot` `af524fa`, 35 sessions):* `75 of 100` pooled edit cycles
-    passed their first qualifying Hale check (with the `c1`–`c17` vs. `c18`–`c35`
-    phase breakdown reported purely descriptively; two-sided Fisher's exact
-    $p = 0.80$, confounded by task/workflow evolution); standalone medians
-    `211 ms` `hale check` (`n = 37`) and `419 ms` internal `hale verify`
-    (`n = 40`); `2.56%` wall time across all Hale tools, separated explicitly
-    from multi-second offline Lean package builds and dual-kernel replays.
-  - *§5.2 (Historical verification runs):* **Run A** (`e0e8ad87ba`, 14 model
-    packages, `14/14` policy audits, `71/71` roots replayed in `leanchecker` and
-    `lean4lean`), **Run B** (`c882cf4bb1`, 19 fixtures / 36 packages, `59/68`
-    native and `60/66` Wasm32 linked ordinals reconciled with zero remainder
-    against `57` and `55` evidence records, `36/36` policy audits), and the
-    `112`-file discovery census on `cfa17bcf7b`.
-- **§6 (Proposal: a small math model in the optimizer).** Separates ex-ante
-  discovery funding (6a) from ex-post sunk-discovery retention (6b) over horizon
-  $H$, specifies slot-preserving three-view (`(V, C, D)`) joins with explicit
-  zero-check `undefined` boundaries, contrasts wrapping `u64` reduction with
-  non-associative `binary64` rounding, and reports four preliminary micro-trials
-  plus five ordered falsification gates.
+  $\iota = \lambda \iota_{\text{raw}}$), showing why collapsing author setup
+  cost $\iota$ crosses the formalization threshold for ordinary systems code.
+- **§7–§8 (Move proposal & contemporary positioning).** Formulates `(6a)`/`(6b)`
+  discovery vs. sunk-discovery retention, three-view `(V, C, D)` slot-preserving
+  joins, `u64` vs. `binary64` obligations, four preliminary trials, five
+  falsification gates, and a comparison against `Rattle`, `Verus`/`Dafny`, and
+  `CompCert`/`CakeML`.
+
+**Revision record.** `v0.9` (2026-12-23): initial draft pinned to `v0.56.0` /
+`cfa17bcf7b`. `v0.95` (2026-12-25): reordered so single-source derivation and
+compiler-driven proof discovery precede the §6 capacity-allocation model;
+expanded §3 across the 14-domain `#2555` surface (`e6fb7c945`, `169` `.hl` +
+`41` `.lean` fixtures); regenerated Lean examples with `hale 0.57.0` symbolic
+preservation (`#2691`, `#2699`); moved Run B ordinal-to-record reconciliation to
+Appendix B; added §8.1 positioning table.
 
 Files: `paper.md`, `references.bib`, `build.sh` (Pandoc + XeLaTeX, matching
 sibling directories in `hale-lang/papers`).

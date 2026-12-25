@@ -122,28 +122,34 @@ version deferred. See `interface-blindness/README.md`.
 
 ## multiperspective-stability/
 
-*Compilers as Multiperspective Stability: A unified application model
-for systems programming, automatic verification, and knowledge-guided
-optimization* (draft v0.9, December 2026, not submitted). Applies the
-capacity-allocation and interface-blindness model to the Hale systems
-compiler (pinned at tag `v0.56.0` `e1a9392a40` and verification mainline
-`cfa17bcf7b`) and Lean 4 (`v4.36.0`). Separates simultaneous attachment
-span from cumulative lifetime setup amortization and interface entropy
-from internal computational cost; shows how vertical single-owner state
-(*every state has one owner*) removes author-facing heap-aliasing
-obligations while leaving physical byte-disjointness and frame checks to
-the compiler and artifact verifier; follows one arbitrary-key retry
-worker (`wasm-runtime-keys.hl`) from source through its emitted model
-theorem (`records_2.keys`), instruction-semantics Wasm32 linked binary
-proofs (`c_2_bytes`) and open native targets, narrower three-target
-fixed-key comparison (`session.hl`), restart refutation
-(`counterexample_2`), and three-step `hale ingest-lean` dependency audit
-and `leanchecker` / `lean4lean` term replay; reports dated interactive
-Depot edit-cycle latencies alongside pinned Run A (`e0e8ad87ba`) and Run
-B (`c882cf4bb1`) verification sweeps with an exact ordinal-to-record
-reconciliation; and formulates a three-view Move proposal and
-congestion-priced retention law separating ex-ante discovery from
-ex-post sunk-discovery retention under five ordered falsification gates.
+*Compilers as Multiperspective Stability: Automatic formal verification,
+single-source systems derivation, and knowledge-guided optimization from
+a unified application model* (draft v0.95, December 2026, not
+submitted). Connects the Hale systems language and compiler (pinned at
+tag `v0.56.0` `e1a9392a40` and `hale 0.57.0` verification mainline
+`e6fb7c945`) and Lean 4 (`v4.36.0`) to the capacity-allocation and
+interface-blindness model. Shows how `ApplicationModel` and vertical
+single-owner state (*every state has one owner*) eliminate separate
+wire/lifecycle/spec files and author-facing heap-aliasing setup while
+leaving physical byte-disjointness and frame checks to the compiler and
+artifact verifier; details deterministic zero-script proof discovery
+(*"a predicate specifies a property, never a proof strategy"*) across 14
+domains in the `#2555` two-lane program (`expression.hl` synthesized
+continuation-stack induction, `rotation.hl` parent/child `old(...)`
+frames, `zlib.hl` DEFLATE refinement, `rays.hl`/M4b numerical
+quantization & `@ffi` accelerator bounds, `finite_positions.hl`
+unbounded `Nat`/`Fin<n>`, and symbolic `Main.lean` preservation via
+`HaleFunctions`, `HaleClaims`, `HaleLinked`, and `HaleCounterexamples`
+checked by two-way definitional equality in Lean 4); follows
+`wasm-runtime-keys.hl` end-to-end through model, linked Wasm32
+(`HaleLinked.Demo.once.c_2_bytes`), open native targets, narrower
+three-target `session.hl`, `HaleCounterexamples.Demo.once` refutation,
+and three-step `hale ingest-lean` / `leanchecker` / `lean4lean` replay;
+reports dated interactive Depot telemetry alongside pinned Run A
+(`e0e8ad87ba`), Run B (`c882cf4bb1`), and the `169`-fixture `e6fb7c945`
+census; explains why collapsing author setup cost crosses the
+formalization threshold; and formulates a three-view Move proposal and
+ex-ante/ex-post retention law under five ordered falsification gates.
 See `multiperspective-stability/README.md`.
 
 ## Reading order
@@ -200,7 +206,7 @@ These papers are released under the Apache License 2.0; see
 - `residue-ledger/`: draft v0.16, August 2026.
 - `prime-torus/`: draft v0.3, August 2026.
 - `interface-blindness/`: draft v0.2.1, November 2026.
-- `multiperspective-stability/`: draft v0.9, December 2026.
+- `multiperspective-stability/`: draft v0.95, December 2026.
 
 All five were revised in a consistency pass on 2026-12-21 without a
 version change; each paper's README records what changed.
