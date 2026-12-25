@@ -1,9 +1,9 @@
 # multiperspective-stability
 
 *Compilers as Multiperspective Stability: Automatic formal verification,
-single-source systems derivation, and knowledge-guided optimization from a
-unified application model* — draft v0.95, December 25, 2026 (v0.9 December 23,
-2026). **Not yet submitted anywhere; treat as a working draft.**
+semantic compression, and knowledge-guided optimization from a unified
+application model* — draft v0.95, December 25, 2026 (v0.9 December 23, 2026).
+**Not yet submitted anywhere; treat as a working draft.**
 
 Connects the **Hale** systems language and compiler (pinned at release tag
 `v0.56.0` `e1a9392a40` and `hale 0.57.0` verification mainline `e6fb7c945`) and
@@ -13,11 +13,13 @@ interface-blindness framework in this repository (`convergence/`, `framework/`,
 
 Headline structure and boundaries:
 
-- **§1–§2 (Single-source systems derivation).** Frames *perspective drift* as a
-  consequence of repeating overlapping facts across code, wire schemas,
-  lifecycle glue, formal spec models, and handwritten proof scripts. Shows how
-  `ApplicationModel` and *every state has one owner* (`%DESIGN v1` vertical
-  loci) eliminate separate wire/lifecycle/spec files and author-facing
+- **§1–§2 (Semantic compression & single-owner state).** Frames *perspective
+  drift* as the failure mode of repeating overlapping facts across code, wire
+  schemas, lifecycle glue, formal spec models, and handwritten proof scripts,
+  and defines *semantic compression* as reducing independently maintained
+  descriptions and edit fan-out by stating shared facts once in
+  `ApplicationModel`. Shows how *every state has one owner* (`%DESIGN v1`
+  vertical loci) eliminates separate wire/lifecycle/spec files and author-facing
   heap-aliasing setup while leaving physical byte-disjointness and frame checks
   to the compiler and artifact verifier.
 - **§3 (Compiler-driven formal verification & optional bidirectional Lean 4).**
@@ -65,7 +67,7 @@ Headline structure and boundaries:
   `CompCert`/`CakeML`.
 
 **Revision record.** `v0.9` (2026-12-23): initial draft pinned to `v0.56.0` /
-`cfa17bcf7b`. `v0.95` (2026-12-25): reordered so single-source derivation and
+`cfa17bcf7b`. `v0.95` (2026-12-25): reordered so semantic compression and
 compiler-driven proof discovery precede the §6 capacity-allocation model;
 expanded §3 across the 14-domain `#2555` surface (`e6fb7c945`, `169` `.hl` +
 `41` `.lean` fixtures); regenerated Lean examples with `hale 0.57.0` symbolic

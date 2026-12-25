@@ -123,17 +123,18 @@ version deferred. See `interface-blindness/README.md`.
 ## multiperspective-stability/
 
 *Compilers as Multiperspective Stability: Automatic formal verification,
-single-source systems derivation, and knowledge-guided optimization from
-a unified application model* (draft v0.95, December 2026, not
-submitted). Connects the Hale systems language and compiler (pinned at
-tag `v0.56.0` `e1a9392a40` and `hale 0.57.0` verification mainline
-`e6fb7c945`) and Lean 4 (`v4.36.0`) to the capacity-allocation and
-interface-blindness model. Shows how `ApplicationModel` and vertical
-single-owner state (*every state has one owner*) eliminate separate
-wire/lifecycle/spec files and author-facing heap-aliasing setup while
-leaving physical byte-disjointness and frame checks to the compiler and
-artifact verifier; details deterministic zero-script proof discovery
-(*"a predicate specifies a property, never a proof strategy"*) across 14
+semantic compression, and knowledge-guided optimization from a unified
+application model* (draft v0.95, December 2026, not submitted). Connects
+the Hale systems language and compiler (pinned at tag `v0.56.0`
+`e1a9392a40` and `hale 0.57.0` verification mainline `e6fb7c945`) and
+Lean 4 (`v4.36.0`) to the capacity-allocation and interface-blindness
+model. Defines *semantic compression*—eliminating duplicate wire
+schemas, lifecycle glue, shadow spec models, handwritten proof scripts,
+and multi-file edit fan-out by expressing shared facts once in
+`ApplicationModel` under *every state has one owner* while leaving
+physical byte-disjointness and frame checks to the compiler and artifact
+verifier; details deterministic zero-script proof discovery (*"a
+predicate specifies a property, never a proof strategy"*) across 14
 domains in the `#2555` two-lane program (`expression.hl` synthesized
 continuation-stack induction, `rotation.hl` parent/child `old(...)`
 frames, `zlib.hl` DEFLATE refinement, `rays.hl`/M4b numerical
