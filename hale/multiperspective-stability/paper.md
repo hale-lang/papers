@@ -1,6 +1,6 @@
 ---
 title: "Compilers as Multiperspective Stability"
-subtitle: "Automatic formal verification, semantic compression, and knowledge-guided optimization from a unified application model"
+subtitle: "Automatic formal verification, single-source systems derivation, and knowledge-guided optimization from a unified application model"
 author: Riley Rook
 date: "Draft v0.95 — December 25, 2026"
 ---
@@ -14,11 +14,8 @@ without the others. We present **Hale**, a systems language and compiler that
 elaborates ordinary application code, structural declarations, and declarative
 `claims` into one typed recursive hypergraph (`ApplicationModel`) driving native
 (ELF, Mach-O) and freestanding WebAssembly code generation, wire contracts,
-deterministic replay, and compiler-driven formal verification. By stating shared
-facts once and deriving their executable, wire, operational, and proof
-consequences—a property we call *semantic compression*—Hale eliminates duplicate
-schemas, lifecycle plumbing, shadow specification models, and manual proof
-scripts alongside the drift between them. Hale's declarative claims span architectural constraints, effect isolation, resource
+deterministic replay, and compiler-driven formal verification. Hale's
+declarative claims span architectural constraints, effect isolation, resource
 budgets, functional correctness, algebraic identities, numerical error bounds,
 recursive algorithms, memory safety properties, state invariants, concurrent
 execution, message delivery, retries, recovery, and refinement between
@@ -66,13 +63,13 @@ while the `#2555` verification stream finishes landing ahead of tagging
 - **§7 (proposal and micro-trials):** specifies a proposed Move engine,
   retention criterion, and budgeted micro-trials not deployed in the compiler.
 
-**Ours:** the `%DESIGN v1` `ApplicationModel` and Hale compiler; semantic
-compression of systems and verification machinery alongside zero-script Lean 4
-proof discovery, compositional per-claim evidence, bidirectional Lean statement
-ingestion and reproving, and per-entry native/Wasm32 translation validation
-(§§2–5); the compiler-level reading of the formalization threshold and
-per-channel asymmetry (§6); and the proposed verified Move engine, three-view
-`(V, C, D)` retrieval model, and congestion-priced retention law (§7).
+**Ours:** the `%DESIGN v1` `ApplicationModel` and Hale compiler; single-source
+derivation of systems machinery alongside zero-script Lean 4 proof discovery,
+compositional per-claim evidence, bidirectional Lean statement ingestion and
+reproving, and per-entry native/Wasm32 translation validation (§§2–5); the
+compiler-level reading of the formalization threshold and per-channel asymmetry
+(§6); and the proposed verified Move engine, three-view `(V, C, D)` retrieval
+model, and congestion-priced retention law (§7).
 
 **Not ours:** classical theorems of rate–distortion theory, data processing, and
 successive refinement (§6); region memory, actor supervision, deterministic
@@ -93,15 +90,16 @@ itself is a verified compiler (Lean trusts Hale's front-end projection, and
 linked binary proofs cover selected entries rather than whole programs; §4.4);
 that Lean compilation and kernel replay run in sub-second interactive time
 (§5.1); that the expanded `e6fb7c945` `#2555` corpus (`169` `.hl` fixtures) has
-completed its full archival `--linked --replay-terms` sweep yet (§5.2); that
-single-application semantic-compression counts establish quantitative ratios over
-conventional stacks prior to matched-control benchmarks (§8.2); or that §7.4
-justifies GPU-resident retrieval before sparse CPU baselines and donor-removal
-ablations pass.
+completed its full archival `--linked --replay-terms` sweep yet (§5.2); or that
+§7.4 justifies GPU-resident retrieval before sparse CPU baselines and
+donor-removal ablations pass. (Quantitative cross-language *semantic
+compression*—maintained description size, edit fan-out, and proof-burden ratios
+against conventional stacks—is treated separately in a companion paper
+[@rook2026compression].)
 
 ---
 
-## 1. Semantic compression, perspective drift, and three linked questions
+## 1. Redundant software descriptions, perspective drift, and three linked questions
 
 A compiler turns human intent and compute into an executable machine. Mainstream
 toolchains organize that job around a linear lowering pipeline from one source
@@ -124,12 +122,9 @@ Conventional software stacks fail because they require authors to restate
 overlapping semantic facts across unlinked artifacts. A locally valid edit—adding
 a retry loop, changing an integer width, logging on a deterministic path—silently
 invalidates invariants assumed elsewhere, a failure mode we call **perspective
-drift**. Perspective drift can occur only where overlapping facts live in
-independently mutable artifacts. Its structural remedy is **semantic
-compression**: reducing the independently authored representations—and the
-number of independent manual edit sites per semantic change—by expressing shared
-facts once and deriving their executable, architectural, operational, and
-verification consequences mechanically:
+drift**. Eliminating those duplicate descriptions at their source (*semantic
+compression*, studied empirically in [@rook2026compression]) replaces manual
+reconciliation with projections of one checked model:
 
 ```text
            CONVENTIONAL STACK (INDEPENDENTLY MAINTAINED ARTIFACTS)
@@ -176,7 +171,7 @@ linked questions:
 
 | Contribution | Research question | Section |
 |---|---|---|
-| **Semantic compression** | Can one typed application model eliminate duplicate schemas, lifecycle glue, shadow spec models, and multi-file edit fan-out without runtime garbage collection? | §2, §5.1 |
+| **Systems & representation** | Can one typed application model derive execution, lifecycle, wire contracts, and replay without separate glue or garbage collection? | §2, §5.1 |
 | **Automatic verification** | How much formal verification—from functional and inductive proofs to linked machine-code checks—can a compiler discover automatically from ordinary code and declarative claims? | §3, §4, §5.2 |
 | **Theory & reuse** | When does formalizing an interface or retaining a verified mathematical move repay its setup and lookup costs under bounded capacity? | §6, §7 |
 
@@ -189,23 +184,23 @@ One constraint governs all three:
 > the cost of constructing that representation is justified by its future use.*
 
 Hale's central premise is that **developers should be able to write ordinary
-application code, describe what must be true, and leave both semantic
-compression across the stack and proof engineering to the compiler**. At the
-language layer (§2), one rule—*every state has one owner*—lets the compiler
-derive arena lifetimes, effect frontiers, and message topology without
-author-written lifetime annotations or runtime garbage collection. At the
-verification layer (§§3–5), the compiler extracts obligations directly from
-`ApplicationModel`, discovers proofs across application logic, selected compiler
-transformations, runtime machinery, and linked native/WebAssembly entries
-without author-written proof scripts, and optionally pairs bidirectionally with
-Lean 4 [@demoura2021] for mathematical ingestion, independent reproving, and
-offline dual-kernel replay. Section 6 formalizes why semantic compression shifts
-interface formalization across its lifetime break-even threshold, and §7 extends
-the same typed boundary to an offline Move library for verified optimization.
+application code, describe what must be true, and leave both cross-stack
+derivation and proof engineering to the compiler**. At the language layer (§2),
+one rule—*every state has one owner*—lets the compiler derive arena lifetimes,
+effect frontiers, and message topology without author-written lifetime
+annotations or runtime garbage collection. At the verification layer (§§3–5),
+the compiler extracts obligations directly from `ApplicationModel`, discovers
+proofs across application logic, selected compiler transformations, runtime
+machinery, and linked native/WebAssembly entries without author-written proof
+scripts, and optionally pairs bidirectionally with Lean 4 [@demoura2021] for
+mathematical ingestion, independent reproving, and offline dual-kernel replay.
+Section 6 formalizes why collapsing author setup cost shifts interface
+formalization across its lifetime break-even threshold, and §7 extends the same
+typed boundary to an offline Move library for verified optimization.
 
 ---
 
-## 2. Unified application model, single-owner state, and semantic compression
+## 2. Unified application model, single-owner state, and eliminated machinery
 
 ### 2.1 One application model, six representations
 
@@ -222,14 +217,7 @@ Every Hale build elaborates source into one relational `ApplicationModel`
 | **5. Move interface** | Exposed inputs, ordered premise slots, E-closed side conditions, yielded relation, derivation DAG, cost records | Reusable unit of verified proof or program rewrite (*Proposed; §7.1*) |
 | **6. Multi-view projections** | *Structure* (heads, variable repetition), *Semantics* (symbols, widths, units), *Applicability* (premise & producer slots) | Candidate retrieval and discrepancy readout (*Proposed; §7.2*) |
 
-### 2.2 Single-owner state and semantic compression across the stack
-
-Hale does not pursue compression through terse or cryptic surface syntax—Hale
-functions and types read like ordinary systems code. **Semantic compression** in
-Hale operates at the representation and maintenance level, eliminating duplicate
-descriptions along three axes: (i) *lifecycle and ownership plumbing*,
-(ii) *interface schemas and multi-file edit fan-out*, and (iii) *shadow
-specification models and handwritten proof scripts*.
+### 2.2 Single-owner state and what disappears from application repositories
 
 Hale's core language rule—*every state has one owner*—governs memory lifetimes,
 concurrency, and proof obligations together. Every stateful component is a
@@ -871,14 +859,14 @@ Appendix B); and (4) `@ffi` calls and external brokers (`Hole` rows).
 
 ## 5. Empirical evaluation
 
-### 5.1 Semantic-compression footprint and interactive telemetry (`depot`)
+### 5.1 Single-source application footprint and interactive telemetry (`depot`)
 
-Semantic compression moves shared machinery out of per-application repositories
-and into a reusable compiler and runtime; honest accounting must therefore track
-both sides rather than pretending the machinery vanished. Table 5.1 separates
-four quantities on `depot`—a multi-binary artifact and build-cache service built
-in Hale (`10,087` LOC across `12` seeds at telemetry commit `af524fa` on
-December 18, 2026; `16,658` LOC at `f0b7d46`):
+To avoid conflating application conciseness with complexity hidden inside the
+compiler (analyzed further under matched-control baselines in
+[@rook2026compression]), Table 5.1 separates four quantities on `depot`—a
+multi-binary artifact and build-cache service built in Hale (`10,087` LOC across
+`12` seeds at telemetry commit `af524fa` on December 18, 2026; `16,658` LOC at
+`f0b7d46`):
 
 | Accounting category (`depot` at `af524fa`) | Measured artifact / count | Independently maintained duplicates |
 |---|---|---|
@@ -1037,19 +1025,19 @@ Here $\varphi^* = 0$ for $N < N^*$; $\varphi = 0$ and $\varphi = 1$ tie at
 $N = N^*$ ($R(0; N^*) = R(1; N^*) = N^* c$); and $\varphi^* = 1$ for $N > N^*$,
 i.e., integer uses $N \ge \lfloor N^* \rfloor + 1$.
 
-**Derivation versus empirical hypothesis—semantic compression as the compiler's lever.**
-Equation (3) follows algebraically from (2); whether real software workflows
-obey step setup cost $\iota \mathbf{1}[\varphi > 0]$ and linear marginal savings
+**Derivation versus empirical hypothesis—and the compiler's lever.** Equation
+(3) follows algebraically from (2); whether real software workflows obey step
+setup cost $\iota \mathbf{1}[\varphi > 0]$ and linear marginal savings
 $c - \sigma$ is an empirical hypothesis. In conventional formal verification,
 authors must maintain a separate specification model and write manual tactic
 scripts, making $\iota$ large enough that $N^*$ exceeds the lifetime edit count
 of ordinary application code (leaving verification confined to high-reuse
-kernels and cryptographic primitives). Semantic compression (§§2–4) attacks both
-the numerator $\iota$ and the unformalized per-edit fan-out cost $c$: deriving
-wire contracts, lifecycle safety, and Lean proofs from one declaration drives
-author-side $\iota$ down toward the cost of writing a one-line claim, while §7
-amortizes offline discovery across future builds whose reuse exceeds the
-post-tax threshold.
+kernels and cryptographic primitives). Sections 2–4 attack the numerator
+$\iota$ directly (a mechanism studied empirically as *semantic compression* in
+[@rook2026compression]): deriving wire contracts, lifecycle safety, and Lean
+proofs from one declaration drives author-side $\iota$ down toward the cost of
+writing a one-line claim, while §7 amortizes offline discovery across future
+builds whose reuse exceeds the post-tax threshold.
 
 ### 6.2 Per-channel decomposition
 
@@ -1301,7 +1289,7 @@ between author effort, architectural scope, and backend assurance:
 
 | Dimension | CompCert / CakeML [@leroy2009; @kumar2014] | Verus / Dafny [@lattuada2023; @leino2010] | Rattle [@rattle2026] | Hale (`v0.56.0` / `e6fb7c945`) |
 |---|---|---|---|---|
-| **Primary optimization target** | Once-verified compiler backend | SMT-assisted deductive program proofs | Dependent-type systems code + verified x86-64 backend | Semantic compression (minimize authored stack & proof LOC) under kernel-checked compositional evidence |
+| **Primary optimization target** | Once-verified compiler backend | SMT-assisted deductive program proofs | Dependent-type systems code + verified x86-64 backend | Minimize independently authored stack & proof LOC under kernel-checked compositional evidence |
 | **Author proof-script burden** | Manual Coq / HOL4 proofs for application logic | Ghost code, loop invariants, lemma annotations | AnTT types & multi-round proof obligations | **`0` proof-script lines** in supported domains (predicates state properties, never tactics) |
 | **Multi-binary topology & wire derivation** | Outside compiler scope | Outside verifier scope | Single-process focus | First-class (`ApplicationModel` loci, topics, seams, OpenAPI/MCP/`.proto`, replay) |
 | **Machine-code assurance** | End-to-end verified compiler passes | Trusts Rust / target backend | End-to-end verified optimizing x86-64 backend | Per-entry ELF/Mach-O/Wasm32 translation validation (`whole_program = false`; front-end trusted) |
@@ -1357,28 +1345,27 @@ runtime-keyed `@form(set)`/`@form(hashmap)` handlers (bringing native parity to
 (2) archiving the full `--linked --replay-terms` bundle (with pinned
 `leanexport` and `lean4lean` revisions and separate emission, `lake build`,
 artifact, and replay latency distributions) once `#2555` closes across the
-`169`-fixture `e6fb7c945` corpus; (3) matched-control full-application
-comparisons quantifying semantic-compression ratios (maintained description size,
-independent edit sites per change, and defect escape) against conventional
-stacks; (4) passing Gate 2 donor-removal ablations on real proof and
-optimization workloads; and (5) discharging end-to-end §7.3 optimizations with
-linked target proofs and mutation-failure tests.
+`169`-fixture `e6fb7c945` corpus; (3) executing the pre-registered
+matched-control semantic-compression benchmark [@rook2026compression] across
+conventional baselines; (4) passing Gate 2 donor-removal ablations on real proof
+and optimization workloads; and (5) discharging end-to-end §7.3 optimizations
+with linked target proofs and mutation-failure tests.
 
 ### 8.3 Conclusion
 
 Software engineering repeats overlapping semantic facts across code, schemas,
 lifecycle plumbing, formal models, and proof scripts, paying both the authoring
 cost of those duplicates and the perspective-drift cost when they diverge.
-Semantic compression—expressing shared structure once in `ApplicationModel`
-under *every state has one owner* and *a predicate specifies a property, never a
-proof strategy*—lets one compiler derive native and WebAssembly execution,
-sub-second interactive architectural checks (`211 ms` `check`, `419 ms`
-`verify`), and zero-script Lean 4 model and per-entry machine proofs checked
-offline by independent kernels. In the capacity-allocation model, collapsing
-that author-side setup cost $\iota$ is what moves formal verification across its
-lifetime break-even threshold for everyday systems code; at the optimization
-frontier, the same typed boundary defines the cut needed to retain verified
-mathematical moves whose reuse repays their indexing and lookup tax.
+Representing shared structure once in `ApplicationModel`—under *every state has
+one owner* and *a predicate specifies a property, never a proof strategy*—lets
+one compiler derive native and WebAssembly execution, sub-second interactive
+architectural checks (`211 ms` `check`, `419 ms` `verify`), and zero-script
+Lean 4 model and per-entry machine proofs checked offline by independent
+kernels. In the capacity-allocation model, collapsing that author-side setup
+cost $\iota$ is what moves formal verification across its lifetime break-even
+threshold for everyday systems code; at the optimization frontier, the same
+typed boundary defines the cut needed to retain verified mathematical moves
+whose reuse repays their indexing and lookup tax.
 
 ---
 

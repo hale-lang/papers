@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build multiperspective-stability/paper.pdf from multiperspective-stability/paper.md.
+# Build semantic-compression/paper.pdf from semantic-compression/paper.md.
 #
 # Requires: pandoc, xelatex (or lualatex). Unicode requires a
 # Unicode-capable engine.
@@ -26,9 +26,9 @@ pandoc paper.md \
   --variable=citecolor:NavyBlue \
   --toc \
   --toc-depth=2 \
-  --metadata title='Compilers as Multiperspective Stability' \
-  --metadata subtitle='A unified application model for systems programming, automatic verification, and knowledge-guided optimization' \
+  --metadata title='Semantic Compression in Software Construction' \
+  --metadata subtitle='Measuring maintained description, edit fan-out, and verification burden under a unified application model' \
   --metadata author='Riley Rook' \
   --metadata date="$DRAFT_DATE"
 
-echo "[multiperspective-stability] paper.pdf written"
+echo "[semantic-compression] paper.pdf written"

@@ -2,8 +2,9 @@
 
 Two papers on capacity-allocation bounds in coordinated systems, two
 standalone mathematics papers, one information-theoretic note on the
-hypergraph form the first two rest on, and one compiler and
-verification paper applying that model to Hale and Lean 4.
+hypergraph form the first two rest on, and a `hale/` directory of
+compiler, formal-verification, and software-construction papers applying
+that model to Hale and Lean 4.
 
 **Author.** Riley Rook <rileyrook@gmail.com>
 
@@ -120,46 +121,53 @@ ledger lists where the interface does see the substrate; a within-layer
 refinability test is declared for pre-registration, the layer-stack
 version deferred. See `interface-blindness/README.md`.
 
-## multiperspective-stability/
+## hale/
 
-*Compilers as Multiperspective Stability: Automatic formal verification,
-semantic compression, and knowledge-guided optimization from a unified
-application model* (draft v0.95, December 2026, not submitted). Connects
-the Hale systems language and compiler (pinned at tag `v0.56.0`
-`e1a9392a40` and `hale 0.57.0` verification mainline `e6fb7c945`) and
-Lean 4 (`v4.36.0`) to the capacity-allocation and interface-blindness
-model. Defines *semantic compression*—eliminating duplicate wire
-schemas, lifecycle glue, shadow spec models, handwritten proof scripts,
-and multi-file edit fan-out by expressing shared facts once in
-`ApplicationModel` under *every state has one owner* while leaving
-physical byte-disjointness and frame checks to the compiler and artifact
-verifier; details deterministic zero-script proof discovery (*"a
-predicate specifies a property, never a proof strategy"*) across 14
-domains in the `#2555` two-lane program (`expression.hl` synthesized
-continuation-stack induction, `rotation.hl` parent/child `old(...)`
-frames, `zlib.hl` DEFLATE refinement, `rays.hl`/M4b numerical
-quantization & `@ffi` accelerator bounds, `finite_positions.hl`
-unbounded `Nat`/`Fin<n>`, and symbolic `Main.lean` preservation via
-`HaleFunctions`, `HaleClaims`, `HaleLinked`, and `HaleCounterexamples`
-checked by two-way definitional equality in Lean 4); follows
-`wasm-runtime-keys.hl` end-to-end through model, linked Wasm32
-(`HaleLinked.Demo.once.c_2_bytes`), open native targets, narrower
-three-target `session.hl`, `HaleCounterexamples.Demo.once` refutation,
-and three-step `hale ingest-lean` / `leanchecker` / `lean4lean` replay;
-reports dated interactive Depot telemetry alongside pinned Run A
-(`e0e8ad87ba`), Run B (`c882cf4bb1`), and the `169`-fixture `e6fb7c945`
-census; explains why collapsing author setup cost crosses the
-formalization threshold; and formulates a three-view Move proposal and
-ex-ante/ex-post retention law under five ordered falsification gates.
-See `multiperspective-stability/README.md`.
+Umbrella directory for papers directly on the **Hale** language,
+`ApplicationModel`, compiler-driven Lean 4 formal verification, and
+software construction (see `hale/README.md`):
+
+- **`hale/multiperspective-stability/`** — *Compilers as
+  Multiperspective Stability: Automatic formal verification,
+  single-source systems derivation, and knowledge-guided optimization
+  from a unified application model* (draft v0.95, December 2026, not
+  submitted). Connects Hale (pinned at tag `v0.56.0` `e1a9392a40` and
+  `hale 0.57.0` verification mainline `e6fb7c945`) and Lean 4
+  (`v4.36.0`) to the capacity-allocation and interface-blindness model:
+  single-owner `ApplicationModel` (*every state has one owner*),
+  zero-script proof discovery (*"a predicate specifies a property, never
+  a proof strategy"*) across 14 `#2555` domains with symbolic
+  `Main.lean` preservation (`HaleFunctions`, `HaleClaims`, `HaleLinked`,
+  `HaleCounterexamples`), end-to-end `wasm-runtime-keys.hl` model and
+  Wasm32 binary proofs plus `session.hl` cross-ISA comparison and
+  `hale ingest-lean` / `leanchecker` / `lean4lean` replay, interactive
+  Depot telemetry and dated verification sweeps, and a three-view Move
+  proposal with ex-ante/ex-post retention under five falsification
+  gates. See `hale/multiperspective-stability/README.md`.
+- **`hale/semantic-compression/`** — *Semantic Compression in Software
+  Construction: Measuring maintained description, edit fan-out, and
+  verification burden under a unified application model* (draft v0.1,
+  December 2026, not submitted). Separates syntactic brevity from
+  structural *semantic compression* across lifecycle/ownership plumbing,
+  interface schemas, multi-file edit fan-out, and zero-script proof
+  authoring; audits full-stack representation and change fan-out on
+  `depot` (`10,087`–`16,658` LOC), zero-script proof compression across
+  `169` `.hl` verification fixtures, and a controlled clean-room local
+  agent matrix including a within-model representation ablation; and
+  declares a pre-registered 4-cell, 3-gate matched-control protocol
+  (`hale-eval`) against conventional stacks. See
+  `hale/semantic-compression/README.md`.
 
 ## Reading order
 
 For the capacity-allocation pair: the convergence paper stands
 alone and is the recommended entry point. The framework paper
 assumes the empirical convergence is real and develops the
-structural framework that organizes it. For the systems and
-verification application, `multiperspective-stability/` draws on the
+structural framework that organizes it. For the Hale systems and
+verification papers, `hale/multiperspective-stability/` introduces the
+language, `ApplicationModel`, and verification architecture, while
+`hale/semantic-compression/` develops the empirical representation,
+edit-fanout, and bounded-compute evaluation; both draw on the
 capacity-allocation pair and `interface-blindness/` while standing
 alone. Each paper cross-references the others where appropriate without
 requiring them.
@@ -169,13 +177,14 @@ requiring them.
 All papers are authored in Markdown. To build PDFs:
 
 ```
-./build.sh                       # builds all six papers
-./convergence/build.sh           # builds one paper; likewise for
-./framework/build.sh             # each of the others
+./build.sh                                     # builds all seven papers
+./convergence/build.sh                         # builds one paper; likewise
+./framework/build.sh                           # for each of the others
 ./residue-ledger/build.sh
 ./prime-torus/build.sh
 ./interface-blindness/build.sh
-./multiperspective-stability/build.sh
+./hale/multiperspective-stability/build.sh
+./hale/semantic-compression/build.sh
 ```
 
 Requires `pandoc` and a LaTeX engine that handles Unicode well
@@ -207,7 +216,8 @@ These papers are released under the Apache License 2.0; see
 - `residue-ledger/`: draft v0.16, August 2026.
 - `prime-torus/`: draft v0.3, August 2026.
 - `interface-blindness/`: draft v0.2.1, November 2026.
-- `multiperspective-stability/`: draft v0.95, December 2026.
+- `hale/multiperspective-stability/`: draft v0.95, December 2026.
+- `hale/semantic-compression/`: draft v0.1, December 2026.
 
 All five were revised in a consistency pass on 2026-12-21 without a
 version change; each paper's README records what changed.
